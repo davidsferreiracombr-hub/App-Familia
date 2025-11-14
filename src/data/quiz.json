@@ -1,0 +1,256 @@
+{
+  "categories": [
+    {
+      "id": "ciencias",
+      "title": "Ciências",
+      "icon": "Atom",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Qual é o maior planeta do nosso sistema solar?",
+          "options": ["Terra", "Marte", "Júpiter", "Saturno"],
+          "answer": "Júpiter",
+          "difficulty": "easy"
+        },
+        {
+          "id": 2,
+          "question": "Qual é o processo pelo qual as plantas produzem seu próprio alimento?",
+          "options": ["Respiração", "Fotossíntese", "Transpiração", "Digestão"],
+          "answer": "Fotossíntese",
+          "difficulty": "easy"
+        },
+        {
+          "id": 3,
+          "question": "Qual elemento químico tem o símbolo 'O'?",
+          "options": ["Ouro", "Oxigênio", "Ozônio", "Ósmio"],
+          "answer": "Oxigênio",
+          "difficulty": "medium"
+        },
+        {
+          "id": 4,
+          "question": "Quantos ossos um ser humano adulto tem, aproximadamente?",
+          "options": ["152", "206", "254", "301"],
+          "answer": "206",
+          "difficulty": "hard"
+        },
+        {
+          "id": 5,
+          "question": "Qual é a velocidade da luz no vácuo?",
+          "options": ["300.000 km/h", "300.000 km/s", "150.000 km/s", "500.000 km/s"],
+          "answer": "300.000 km/s",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "title": "História",
+      "icon": "Scroll",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Quem descobriu o Brasil?",
+          "options": ["Cristóvão Colombo", "Vasco da Gama", "Pedro Álvares Cabral", "Américo Vespúcio"],
+          "answer": "Pedro Álvares Cabral",
+          "difficulty": "easy"
+        },
+        {
+          "id": 2,
+          "question": "Em que ano começou a Segunda Guerra Mundial?",
+          "options": ["1914", "1929", "1939", "1945"],
+          "answer": "1939",
+          "difficulty": "medium"
+        },
+        {
+          "id": 3,
+          "question": "Quem foi o primeiro homem a pisar na Lua?",
+          "options": ["Yuri Gagarin", "Buzz Aldrin", "Michael Collins", "Neil Armstrong"],
+          "answer": "Neil Armstrong",
+          "difficulty": "medium"
+        },
+        {
+          "id": 4,
+          "question": "A construção do Muro de Berlim começou em qual década?",
+          "options": ["1950", "1960", "1970", "1980"],
+          "answer": "1960",
+          "difficulty": "hard"
+        },
+        {
+          "id": 5,
+          "question": "Qual civilização antiga construiu as pirâmides de Gizé?",
+          "options": ["Grega", "Romana", "Egípcia", "Maia"],
+          "answer": "Egípcia",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "esportes",
+      "title": "Esportes",
+      "icon": "Trophy",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Qual país ganhou mais Copas do Mundo de Futebol?",
+          "options": ["Alemanha", "Argentina", "Itália", "Brasil"],
+          "answer": "Brasil",
+          "difficulty": "easy"
+        },
+        {
+          "id": 2,
+          "question": "Em qual esporte Michael Jordan se destacou?",
+          "options": ["Basquete", "Beisebol", "Futebol Americano", "Golfe"],
+          "answer": "Basquete",
+          "difficulty": "easy"
+        },
+        {
+          "id": 3,
+          "question": "Quantos anéis olímpicos existem?",
+          "options": ["4", "5", "6", "7"],
+          "answer": "5",
+          "difficulty": "medium"
+        },
+        {
+          "id": 4,
+          "question": "Qual é o nome do esporte que usa um 'taco' para rebater uma 'peteca'?",
+          "options": ["Tênis", "Críquete", "Badminton", "Hóquei"],
+          "answer": "Badminton",
+          "difficulty": "hard"
+        },
+        {
+          "id": 5,
+          "question": "Usain Bolt é um atleta famoso de qual modalidade?",
+          "options": ["Natação", "Salto em distância", "Arremesso de peso", "Corrida (velocista)"],
+          "answer": "Corrida (velocista)",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "cultura-pop",
+      "title": "Cultura Pop",
+      "icon": "Popcorn",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Qual o nome do bruxo protagonista da saga 'Harry Potter'?",
+          "options": ["Rony Weasley", "Harry Potter", "Draco Malfoy", "Neville Longbottom"],
+          "answer": "Harry Potter",
+          "difficulty": "easy"
+        },
+        {
+          "id": 2,
+          "question": "Qual é a cor do personagem Hulk?",
+          "options": ["Azul", "Vermelho", "Amarelo", "Verde"],
+          "answer": "Verde",
+          "difficulty": "easy"
+        },
+        {
+          "id": 3,
+          "question": "No universo Star Wars, qual é a arma característica dos Jedi?",
+          "options": ["Pistola Laser", "Besta", "Sabre de Luz", "Canhão de Plasma"],
+          "answer": "Sabre de Luz",
+          "difficulty": "medium"
+        },
+        {
+          "id": 4,
+          "question": "Qual destes não é um membro da banda The Beatles?",
+          "options": ["John Lennon", "Mick Jagger", "Paul McCartney", "Ringo Starr"],
+          "answer": "Mick Jagger",
+          "difficulty": "hard"
+        },
+        {
+          "id": 5,
+          "question": "Qual é o nome da cidade onde se passa a série 'Stranger Things'?",
+          "options": ["Sunnyvale", "Hawkins", "Hill Valley", "Riverdale"],
+          "answer": "Hawkins",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "id": "geografia",
+      "title": "Geografia",
+      "icon": "Globe",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Qual é a capital da França?",
+          "options": ["Londres", "Berlim", "Madri", "Paris"],
+          "answer": "Paris",
+          "difficulty": "easy"
+        },
+        {
+          "id": 2,
+          "question": "Qual é o maior rio do mundo em volume de água?",
+          "options": ["Nilo", "Amazonas", "Mississipi", "Yangtzé"],
+          "answer": "Amazonas",
+          "difficulty": "medium"
+        },
+        {
+          "id": 3,
+          "question": "Em qual continente fica o deserto do Saara?",
+          "options": ["Ásia", "América do Sul", "África", "Austrália"],
+          "answer": "África",
+          "difficulty": "easy"
+        },
+        {
+          "id": 4,
+          "question": "Qual é o país mais populoso do mundo?",
+          "options": ["Estados Unidos", "Índia", "China", "Brasil"],
+          "answer": "Índia",
+          "difficulty": "hard"
+        },
+        {
+          "id": 5,
+          "question": "O Monte Everest, a montanha mais alta do mundo, fica em qual cordilheira?",
+          "options": ["Andes", "Himalaia", "Alpes", "Montanhas Rochosas"],
+          "answer": "Himalaia",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "variedades",
+      "title": "Variedades",
+      "icon": "BrainCircuit",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Qual é o animal terrestre mais rápido?",
+          "options": ["Leão", "Guepardo", "Cavalo", "Antílope"],
+          "answer": "Guepardo",
+          "difficulty": "easy"
+        },
+        {
+          "id": 2,
+          "question": "Quantos lados tem um hexágono?",
+          "options": ["5", "6", "7", "8"],
+          "answer": "6",
+          "difficulty": "easy"
+        },
+        {
+          "id": 3,
+          "question": "Qual é o prato principal da culinária japonesa, geralmente feito com arroz e peixe cru?",
+          "options": ["Yakisoba", "Tempura", "Sushi", "Guioza"],
+          "answer": "Sushi",
+          "difficulty": "medium"
+        },
+        {
+          "id": 4,
+          "question": "A Mona Lisa, de Leonardo da Vinci, está exposta em qual museu?",
+          "options": ["Museu do Prado", "Galeria Uffizi", "Museu do Louvre", "Museu Britânico"],
+          "answer": "Museu do Louvre",
+          "difficulty": "hard"
+        },
+        {
+          "id": 5,
+          "question": "Qual é o nome da moeda oficial do Japão?",
+          "options": ["Yuan", "Won", "Iene", "Rupia"],
+          "answer": "Iene",
+          "difficulty": "medium"
+        }
+      ]
+    }
+  ]
+}
