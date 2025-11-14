@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import type { QuizCategory, Question } from '@/types';
+import type { QuizCategory } from '@/types';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import quizData from '@/data/quiz.json';
@@ -17,7 +17,11 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
 
   const handleCategorySelect = (category: QuizCategory) => {
-    setSelectedCategory(category);
+    // Shuffle questions and select the first 5
+    const shuffledQuestions = [...category.questions].sort(() => 0.5 - Math.random());
+    const gameQuestions = shuffledQuestions.slice(0, 30);
+    
+    setSelectedCategory({ ...category, questions: gameQuestions });
     setGameState('playing');
     setScore(0);
   };
@@ -37,7 +41,7 @@ export default function QuizPage() {
     <div className="min-h-screen bg-background text-foreground font-body flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-2xl mx-auto">
         <header className="relative flex justify-center items-center mb-10 h-10">
-          <Link href="/" className="absolute left-0 flex items-center gap-2 text-primary hover:underline">
+          <Link href="/home" className="absolute left-0 flex items-center gap-2 text-primary hover:underline">
             <ArrowLeft className="w-5 h-5" />
             Voltar
           </Link>

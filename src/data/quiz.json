@@ -39,6 +39,181 @@
           "options": ["300.000 km/h", "300.000 km/s", "150.000 km/s", "500.000 km/s"],
           "answer": "300.000 km/s",
           "difficulty": "hard"
+        },
+        {
+          "id": 6,
+          "question": "Qual gás é essencial para a respiração humana?",
+          "options": ["Nitrogênio", "Dióxido de Carbono", "Oxigênio", "Hélio"],
+          "answer": "Oxigênio",
+          "difficulty": "easy"
+        },
+        {
+          "id": 7,
+          "question": "Como é chamada a mudança do estado líquido para o gasoso?",
+          "options": ["Solidificação", "Fusão", "Condensação", "Vaporização"],
+          "answer": "Vaporização",
+          "difficulty": "medium"
+        },
+        {
+          "id": 8,
+          "question": "Qual é a principal função dos glóbulos vermelhos no sangue?",
+          "options": ["Combater infecções", "Transportar oxigênio", "Coagular o sangue", "Produzir anticorpos"],
+          "answer": "Transportar oxigênio",
+          "difficulty": "medium"
+        },
+        {
+          "id": 9,
+          "question": "Qual cientista desenvolveu a teoria da relatividade?",
+          "options": ["Isaac Newton", "Galileu Galilei", "Nikola Tesla", "Albert Einstein"],
+          "answer": "Albert Einstein",
+          "difficulty": "hard"
+        },
+        {
+          "id": 10,
+          "question": "A camada de ozônio nos protege de qual tipo de radiação?",
+          "options": ["Infravermelha", "Ultravioleta", "Raios X", "Gama"],
+          "answer": "Ultravioleta",
+          "difficulty": "hard"
+        },
+        {
+          "id": 11,
+          "question": "O que causa as marés?",
+          "options": ["O vento", "A rotação da Terra", "A força gravitacional da Lua e do Sol", "As correntes marítimas"],
+          "answer": "A força gravitacional da Lua e do Sol",
+          "difficulty": "hard"
+        },
+        {
+          "id": 12,
+          "question": "Qual é o nome do maior osso do corpo humano?",
+          "options": ["Tíbia", "Crânio", "Fêmur", "Úmero"],
+          "answer": "Fêmur",
+          "difficulty": "medium"
+        },
+        {
+          "id": 13,
+          "question": "A água é composta por quais dois elementos?",
+          "options": ["Hidrogênio e Nitrogênio", "Oxigênio e Carbono", "Hidrogênio e Oxigênio", "Nitrogênio e Carbono"],
+          "answer": "Hidrogênio e Oxigênio",
+          "difficulty": "easy"
+        },
+        {
+          "id": 14,
+          "question": "Qual é a unidade de medida de força no Sistema Internacional?",
+          "options": ["Watt", "Joule", "Pascal", "Newton"],
+          "answer": "Newton",
+          "difficulty": "hard"
+        },
+        {
+          "id": 15,
+          "question": "Qual órgão do corpo humano produz a insulina?",
+          "options": ["Fígado", "Pâncreas", "Baço", "Rim"],
+          "answer": "Pâncreas",
+          "difficulty": "medium"
+        },
+        {
+          "id": 16,
+          "question": "Como se chama o centro de um átomo?",
+          "options": ["Elétron", "Nêutron", "Núcleo", "Próton"],
+          "answer": "Núcleo",
+          "difficulty": "easy"
+        },
+        {
+          "id": 17,
+          "question": "Qual é a fórmula química da água?",
+          "options": ["CO2", "O2", "H2O2", "H2O"],
+          "answer": "H2O",
+          "difficulty": "easy"
+        },
+        {
+          "id": 18,
+          "question": "Qual destes animais é um mamífero que bota ovos?",
+          "options": ["Golfinho", "Morcego", "Pinguim", "Ornitorrinco"],
+          "answer": "Ornitorrinco",
+          "difficulty": "hard"
+        },
+        {
+          "id": 19,
+          "question": "O som se propaga mais rápido em qual meio?",
+          "options": ["Ar", "Água", "Vácuo", "Aço"],
+          "answer": "Aço",
+          "difficulty": "hard"
+        },
+        {
+          "id": 20,
+          "question": "O que é um ano-luz?",
+          "options": ["Uma medida de tempo", "A distância que a luz percorre em um ano", "A velocidade de um foguete", "O tempo que o Sol leva para dar uma volta na galáxia"],
+          "answer": "A distância que a luz percorre em um ano",
+          "difficulty": "medium"
+        },
+        {
+          "id": 21,
+          "question": "Qual é a principal função da mitocôndria na célula?",
+          "options": ["Armazenar informações genéticas", "Produzir proteínas", "Respiração celular e produção de energia", "Digestão celular"],
+          "answer": "Respiração celular e produção de energia",
+          "difficulty": "hard"
+        },
+        {
+          "id": 22,
+          "question": "De que cor é uma esmeralda?",
+          "options": ["Vermelho", "Azul", "Amarelo", "Verde"],
+          "answer": "Verde",
+          "difficulty": "easy"
+        },
+        {
+          "id": 23,
+          "question": "Qual planeta é conhecido como 'Estrela D'Alva'?",
+          "options": ["Marte", "Vênus", "Mercúrio", "Júpiter"],
+          "answer": "Vênus",
+          "difficulty": "medium"
+        },
+        {
+          "id": 24,
+          "question": "Como são chamados os animais que se alimentam tanto de plantas quanto de carne?",
+          "options": ["Herbívoros", "Carnívoros", "Onívoros", "Detritívoros"],
+          "answer": "Onívoros",
+          "difficulty": "medium"
+        },
+        {
+          "id": 25,
+          "question": "Qual é o metal mais leve?",
+          "options": ["Alumínio", "Lítio", "Titânio", "Magnésio"],
+          "answer": "Lítio",
+          "difficulty": "hard"
+        },
+        {
+          "id": 26,
+          "question": "A que família de instrumentos pertence o saxofone?",
+          "options": ["Cordas", "Metais", "Percussão", "Madeiras"],
+          "answer": "Madeiras",
+          "difficulty": "hard"
+        },
+        {
+          "id": 27,
+          "question": "Qual é o maior órgão do corpo humano?",
+          "options": ["Cérebro", "Fígado", "Intestino", "Pele"],
+          "answer": "Pele",
+          "difficulty": "medium"
+        },
+        {
+          "id": 28,
+          "question": "Qual fenômeno natural é medido pela Escala Richter?",
+          "options": ["Tornados", "Furacões", "Tsunamis", "Terremotos"],
+          "answer": "Terremotos",
+          "difficulty": "easy"
+        },
+        {
+          "id": 29,
+          "question": "O que é a clorofila?",
+          "options": ["Um tipo de bactéria", "O pigmento que dá cor verde às plantas", "O hormônio do crescimento das plantas", "Um tipo de açúcar"],
+          "answer": "O pigmento que dá cor verde às plantas",
+          "difficulty": "medium"
+        },
+        {
+          "id": 30,
+          "question": "Quantos corações tem um polvo?",
+          "options": ["Um", "Dois", "Três", "Quatro"],
+          "answer": "Três",
+          "difficulty": "hard"
         }
       ]
     },
@@ -81,7 +256,158 @@
           "options": ["Grega", "Romana", "Egípcia", "Maia"],
           "answer": "Egípcia",
           "difficulty": "easy"
-        }
+        },
+        {
+          "id": 6,
+          "question": "Qual foi a primeira capital do Brasil?",
+          "options": ["Rio de Janeiro", "São Paulo", "Salvador", "Brasília"],
+          "answer": "Salvador",
+          "difficulty": "easy"
+        },
+        {
+          "id": 7,
+          "question": "Quem foi a princesa que assinou a Lei Áurea, abolindo a escravidão no Brasil?",
+          "options": ["Princesa Leopoldina", "Princesa Isabel", "Rainha Carlota Joaquina", "Imperatriz Teresa Cristina"],
+          "answer": "Princesa Isabel",
+          "difficulty": "medium"
+        },
+        {
+          "id": 8,
+          "question": "A 'Guerra Fria' foi um conflito ideológico entre quais duas superpotências?",
+          "options": ["Alemanha e Japão", "Inglaterra e França", "Estados Unidos e União Soviética", "China e Índia"],
+          "answer": "Estados Unidos e União Soviética",
+          "difficulty": "medium"
+        },
+        {
+          "id": 9,
+          "question": "Em que ano o Brasil proclamou sua independência?",
+          "options": ["1500", "1808", "1822", "1889"],
+          "answer": "1822",
+          "difficulty": "hard"
+        },
+        {
+          "id": 10,
+          "question": "Qual imperador romano é famoso por supostamente ter incendiado Roma?",
+          "options": ["Júlio César", "Augusto", "Calígula", "Nero"],
+          "answer": "Nero",
+          "difficulty": "hard"
+        },
+        {
+          "id": 11,
+          "question": "Quem foi Joana d'Arc?",
+          "options": ["Uma rainha da Inglaterra", "Uma pintora renascentista", "Uma heroína francesa da Guerra dos Cem Anos", "Uma deusa grega"],
+          "answer": "Uma heroína francesa da Guerra dos Cem Anos",
+          "difficulty": "medium"
+        },
+        {
+          "id": 12,
+          "question": "Qual evento marcou o início da Idade Média?",
+          "options": ["A queda do Império Romano do Ocidente", "A descoberta da América", "A Revolução Francesa", "O início da Reforma Protestante"],
+          "answer": "A queda do Império Romano do Ocidente",
+          "difficulty": "hard"
+        },
+        {
+          "id": 13,
+          "question": "Leonardo da Vinci é um famoso artista de qual período histórico?",
+          "options": ["Idade Média", "Barroco", "Renascimento", "Idade Moderna"],
+          "answer": "Renascimento",
+          "difficulty": "easy"
+        },
+        {
+          "id": 14,
+          "question": "Em qual país começou a Revolução Industrial?",
+          "options": ["França", "Alemanha", "Estados Unidos", "Inglaterra"],
+          "answer": "Inglaterra",
+          "difficulty": "medium"
+        },
+        {
+          "id": 15,
+          "question": "Quem liderou a Revolução Cubana de 1959?",
+          "options": ["Che Guevara", "Fulgencio Batista", "Fidel Castro", "Raúl Castro"],
+          "answer": "Fidel Castro",
+          "difficulty": "hard"
+        },
+        {
+          "id": 16,
+          "question": "Qual foi a principal causa da Guerra de Secessão nos Estados Unidos?",
+          "options": ["Disputas religiosas", "A questão da escravidão", "Expansão territorial", "Impostos sobre o chá"],
+          "answer": "A questão da escravidão",
+          "difficulty": "medium"
+        },
+        {
+          "id": 17,
+          "question": "Qual antigo império tinha sua capital em Constantinopla?",
+          "options": ["Império Persa", "Império Mongol", "Império Bizantino", "Império Otomano"],
+          "answer": "Império Bizantino",
+          "difficulty": "hard"
+        },
+        {
+          "id": 18,
+          "question": "O Tratado de Tordesilhas dividiu o 'Novo Mundo' entre quais dois países?",
+          "options": ["Inglaterra e França", "Holanda e Bélgica", "Espanha e Portugal", "Itália e Alemanha"],
+          "answer": "Espanha e Portugal",
+          "difficulty": "medium"
+        },
+        {
+          "id": 19,
+          "question": "Qual era o nome do navio em que Charles Darwin viajou em sua famosa expedição?",
+          "options": ["Santa Maria", "HMS Beagle", "Endurance", "Mayflower"],
+          "answer": "HMS Beagle",
+          "difficulty": "hard"
+        },
+        {
+          "id": 20,
+          "question": "Qual presidente americano aboliu a escravidão no país?",
+          "options": ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "Theodore Roosevelt"],
+          "answer": "Abraham Lincoln",
+          "difficulty": "easy"
+        },
+        {
+          "id": 21,
+          "question": "Quem foi o primeiro presidente do Brasil?",
+          "options": ["Dom Pedro I", "Getúlio Vargas", "Deodoro da Fonseca", "Prudente de Morais"],
+          "answer": "Deodoro da Fonseca",
+          "difficulty": "medium"
+        },
+        {
+          "id": 22,
+          "question": "Em que cidade ocorreu o assassinato que serviu de estopim para a Primeira Guerra Mundial?",
+          "options": ["Berlim", "Paris", "Viena", "Sarajevo"],
+          "answer": "Sarajevo",
+          "difficulty": "hard"
+        },
+        {
+          "id": 23,
+          "question": "Qual civilização pré-colombiana vivia na região do atual México e era conhecida por seus sacrifícios humanos?",
+          "options": ["Incas", "Maias", "Astecas", "Tupis"],
+          "answer": "Astecas",
+          "difficulty": "medium"
+        },
+        {
+          "id": 24,
+          "question": "Qual líder sul-africano lutou contra o apartheid e se tornou o primeiro presidente negro do país?",
+          "options": ["Desmond Tutu", "Nelson Mandela", "F.W. de Klerk", "Robert Mugabe"],
+          "answer": "Nelson Mandela",
+          "difficulty": "easy"
+        },
+        {
+          "id": 25,
+          "question": "A 'Queda da Bastilha' é o evento simbólico de qual revolução?",
+          "options": ["Revolução Russa", "Revolução Americana", "Revolução Gloriosa", "Revolução Francesa"],
+          "answer": "Revolução Francesa",
+          "difficulty": "easy"
+        },
+        {
+          "id": 26,
+          "question": "Qual foi o faraó egípcio cuja tumba foi encontrada quase intacta em 1922?",
+          "options": ["Ramsés II", "Cleópatra", "Akhenaton", "Tutancâmon"],
+          "answer": "Tutancâmon",
+          "difficulty": "medium"
+        },
+        { id: 27, "question": "Quem escreveu 'O Manifesto Comunista' junto com Karl Marx?", "options": ["Vladimir Lenin", "Leon Trotsky", "Friedrich Engels", "Mikhail Bakunin"], "answer": "Friedrich Engels", "difficulty": "hard" },
+        { id: 28, "question": "Qual movimento artístico do século XX é caracterizado por formas geométricas e múltiplas perspectivas, com Pablo Picasso sendo um de seus maiores expoentes?", "options": ["Surrealismo", "Dadaísmo", "Cubismo", "Impressionismo"], "answer": "Cubismo", "difficulty": "medium" },
+        { id: 29, "question": "Qual era o principal produto econômico do Brasil durante o período colonial?", "options": ["Ouro", "Café", "Borracha", "Cana-de-açúcar"], "answer": "Cana-de-açúcar", "difficulty": "medium" },
+        { id: 30, "question": "Martin Luther King Jr. foi um líder proeminente de qual movimento social nos EUA?", "options": ["Movimento sufragista", "Movimento pelos direitos civis", "Movimento anti-guerra", "Movimento ambientalista"], "answer": "Movimento pelos direitos civis", "difficulty": "easy" }
       ]
     },
     {
@@ -123,6 +449,181 @@
           "options": ["Natação", "Salto em distância", "Arremesso de peso", "Corrida (velocista)"],
           "answer": "Corrida (velocista)",
           "difficulty": "medium"
+        },
+        {
+          "id": 6,
+          "question": "De quantos em quantos anos acontecem os Jogos Olímpicos de Verão?",
+          "options": ["2 anos", "3 anos", "4 anos", "5 anos"],
+          "answer": "4 anos",
+          "difficulty": "easy"
+        },
+        {
+          "id": 7,
+          "question": "No vôlei, qual o número máximo de toques que um time pode dar na bola antes de passá-la para o outro lado?",
+          "options": ["2", "3", "4", "5"],
+          "answer": "3",
+          "difficulty": "medium"
+        },
+        {
+          "id": 8,
+          "question": "Qual o nome do piloto brasileiro de Fórmula 1 que foi tricampeão mundial?",
+          "options": ["Rubens Barrichello", "Felipe Massa", "Emerson Fittipaldi", "Ayrton Senna"],
+          "answer": "Ayrton Senna",
+          "difficulty": "medium"
+        },
+        {
+          "id": 9,
+          "question": "Qual arte marcial é conhecida como 'o caminho suave'?",
+          "options": ["Karatê", "Judô", "Taekwondo", "Boxe"],
+          "answer": "Judô",
+          "difficulty": "hard"
+        },
+        {
+          "id": 10,
+          "question": "No xadrez, qual é a única peça que pode pular sobre as outras?",
+          "options": ["Torre", "Bispo", "Rainha", "Cavalo"],
+          "answer": "Cavalo",
+          "difficulty": "hard"
+        },
+        {
+          "id": 11,
+          "question": "Qual tenista tem mais títulos de Grand Slam na categoria masculina (até 2023)?",
+          "options": ["Roger Federer", "Rafael Nadal", "Novak Djokovic", "Pete Sampras"],
+          "answer": "Novak Djokovic",
+          "difficulty": "hard"
+        },
+        {
+          "id": 12,
+          "question": "Como se chama um gol marcado por um jogador contra sua própria equipe no futebol?",
+          "options": ["Gol contra", "Gol de placa", "Gol olímpico", "Gol de bicicleta"],
+          "answer": "Gol contra",
+          "difficulty": "easy"
+        },
+        {
+          "id": 13,
+          "question": "Qual é o esporte nacional do Japão?",
+          "options": ["Karatê", "Beisebol", "Judô", "Sumô"],
+          "answer": "Sumô",
+          "difficulty": "medium"
+        },
+        {
+          "id": 14,
+          "question": "No basquete, quantos pontos vale um arremesso de lance livre?",
+          "options": ["1 ponto", "2 pontos", "3 pontos", "4 pontos"],
+          "answer": "1 ponto",
+          "difficulty": "easy"
+        },
+        {
+          "id": 15,
+          "question": "A corrida 'Tour de France' é de qual modalidade esportiva?",
+          "options": ["Atletismo", "Ciclismo", "Automobilismo", "Motociclismo"],
+          "answer": "Ciclismo",
+          "difficulty": "medium"
+        },
+        {
+          "id": 16,
+          "question": "Quantos jogadores um time de futebol de campo tem em jogo?",
+          "options": ["9", "10", "11", "12"],
+          "answer": "11",
+          "difficulty": "easy"
+        },
+        {
+          "id": 17,
+          "question": "Qual o nome da principal liga de futebol americano dos EUA?",
+          "options": ["NBA", "MLB", "NHL", "NFL"],
+          "answer": "NFL",
+          "difficulty": "medium"
+        },
+        {
+          "id": 18,
+          "question": "No tênis, como se chama a pontuação '40-40'?",
+          "options": ["Match Point", "Game Point", "Deuce (Iguais)", "Break Point"],
+          "answer": "Deuce (Iguais)",
+          "difficulty": "medium"
+        },
+        {
+          "id": 19,
+          "question": "Qual nadador olímpico americano é o atleta mais condecorado da história dos Jogos?",
+          "options": ["Mark Spitz", "Ryan Lochte", "Michael Phelps", "Caeleb Dressel"],
+          "answer": "Michael Phelps",
+          "difficulty": "medium"
+        },
+        {
+          "id": 20,
+          "question": "O que significa a sigla 'VAR' no futebol?",
+          "options": ["Video Assistant Referee", "Video Analogic Replay", "Visual Area Review", "Very Accurate Referee"],
+          "answer": "Video Assistant Referee",
+          "difficulty": "easy"
+        },
+        {
+          "id": 21,
+          "question": "Qual é a pontuação máxima que um jogador pode alcançar em uma única partida de boliche?",
+          "options": ["100", "150", "200", "300"],
+          "answer": "300",
+          "difficulty": "hard"
+        },
+        {
+          "id": 22,
+          "question": "No skate, qual o nome da manobra em que o skatista salta com o skate sem usar as mãos?",
+          "options": ["Flip", "Grind", "Slide", "Ollie"],
+          "answer": "Ollie",
+          "difficulty": "medium"
+        },
+        {
+          "id": 23,
+          "question": "Qual desses esportes não é olímpico?",
+          "options": ["Rugby", "Críquete", "Golfe", "Skate"],
+          "answer": "Críquete",
+          "difficulty": "hard"
+        },
+        {
+          "id": 24,
+          "question": "Qual país sediou a Copa do Mundo de 2014?",
+          "options": ["África do Sul", "Rússia", "Alemanha", "Brasil"],
+          "answer": "Brasil",
+          "difficulty": "easy"
+        },
+        {
+          "id": 25,
+          "question": "No boxe, um 'KO' significa o quê?",
+          "options": ["Knockout (Nocaute)", "Keep On (Continue)", "King's Order (Ordem do Rei)", "Kill Offer (Oferta Mortal)"],
+          "answer": "Knockout (Nocaute)",
+          "difficulty": "easy"
+        },
+        {
+          "id": 26,
+          "question": "Qual surfista brasileiro é multicampeão mundial?",
+          "options": ["Italo Ferreira", "Gabriel Medina", "Filipe Toledo", "Adriano de Souza"],
+          "answer": "Gabriel Medina",
+          "difficulty": "medium"
+        },
+        {
+          "id": 27,
+          "question": "Uma maratona oficial tem aproximadamente quantos quilômetros?",
+          "options": ["10 km", "21 km", "35 km", "42 km"],
+          "answer": "42 km",
+          "difficulty": "medium"
+        },
+        {
+          "id": 28,
+          "question": "Em qual esporte se usa o termo 'home run'?",
+          "options": ["Futebol Americano", "Basquete", "Críquete", "Beisebol"],
+          "answer": "Beisebol",
+          "difficulty": "medium"
+        },
+        {
+          "id": 29,
+          "question": "Qual é a cor da faixa mais graduada no Judô e no Karatê?",
+          "options": ["Preta", "Vermelha", "Branca", "Coral"],
+          "answer": "Preta",
+          "difficulty": "easy"
+        },
+        {
+          "id": 30,
+          "question": "O 'Super Bowl' é a final de qual campeonato?",
+          "options": ["Futebol", "Basquete (NBA)", "Futebol Americano (NFL)", "Hóquei no Gelo (NHL)"],
+          "answer": "Futebol Americano (NFL)",
+          "difficulty": "easy"
         }
       ]
     },
@@ -165,6 +666,181 @@
           "options": ["Sunnyvale", "Hawkins", "Hill Valley", "Riverdale"],
           "answer": "Hawkins",
           "difficulty": "hard"
+        },
+        {
+          "id": 6,
+          "question": "Qual é o nome do encanador bigodudo dos videogames da Nintendo?",
+          "options": ["Luigi", "Wario", "Mario", "Yoshi"],
+          "answer": "Mario",
+          "difficulty": "easy"
+        },
+        {
+          "id": 7,
+          "question": "Qual super-herói da Marvel usa um escudo como sua principal arma?",
+          "options": ["Homem de Ferro", "Thor", "Hulk", "Capitão América"],
+          "answer": "Capitão América",
+          "difficulty": "medium"
+        },
+        {
+          "id": 8,
+          "question": "Na série 'Friends', qual o nome do café onde os amigos se encontram?",
+          "options": ["Starbucks", "The Coffee House", "Central Perk", "Monk's Café"],
+          "answer": "Central Perk",
+          "difficulty": "medium"
+        },
+        {
+          "id": 9,
+          "question": "Qual filme de 1997 conta a história de amor de Jack e Rose a bordo de um navio famoso?",
+          "options": ["Pearl Harbor", "O Náufrago", "Titanic", "Poseidon"],
+          "answer": "Titanic",
+          "difficulty": "hard"
+        },
+        {
+          "id": 10,
+          "question": "Quem escreveu a série de livros 'As Crônicas de Gelo e Fogo', que inspirou 'Game of Thrones'?",
+          "options": ["J.R.R. Tolkien", "J.K. Rowling", "George R.R. Martin", "C.S. Lewis"],
+          "answer": "George R.R. Martin",
+          "difficulty": "hard"
+        },
+        {
+          "id": 11,
+          "question": "No filme 'O Rei Leão', qual o nome do tio malvado de Simba?",
+          "options": ["Mufasa", "Zazu", "Pumba", "Scar"],
+          "answer": "Scar",
+          "difficulty": "easy"
+        },
+        {
+          "id": 12,
+          "question": "Qual é o nome do criador da Turma da Mônica?",
+          "options": ["Ziraldo", "Monteiro Lobato", "Mauricio de Sousa", "Walt Disney"],
+          "answer": "Mauricio de Sousa",
+          "difficulty": "easy"
+        },
+        {
+          "id": 13,
+          "question": "Qual é o nome do carro falante da série de TV 'A Super Máquina'?",
+          "options": ["DeLorean", "K.I.T.T.", "Ecto-1", "Mach 5"],
+          "answer": "K.I.T.T.",
+          "difficulty": "hard"
+        },
+        {
+          "id": 14,
+          "question": "Qual é o nome da princesa do reino dos cogumelos na série de jogos 'Mario'?",
+          "options": ["Zelda", "Daisy", "Peach", "Rosalina"],
+          "answer": "Peach",
+          "difficulty": "medium"
+        },
+        {
+          "id": 15,
+          "question": "Qual destes personagens de 'Chaves' mora em um barril?",
+          "options": ["Quico", "Chaves", "Seu Madruga", "Nhonho"],
+          "answer": "Chaves",
+          "difficulty": "easy"
+        },
+        {
+          "id": 16,
+          "question": "Qual é o nome da banda de rock liderada por Freddie Mercury?",
+          "options": ["The Rolling Stones", "Led Zeppelin", "Pink Floyd", "Queen"],
+          "answer": "Queen",
+          "difficulty": "medium"
+        },
+        {
+          "id": 17,
+          "question": "No filme 'De Volta para o Futuro', qual a marca do carro que é transformado em máquina do tempo?",
+          "options": ["Ferrari", "DeLorean", "Porsche", "Lamborghini"],
+          "answer": "DeLorean",
+          "difficulty": "medium"
+        },
+        {
+          "id": 18,
+          "question": "Qual é o nome do robô azul e branco, parceiro de C-3PO em 'Star Wars'?",
+          "options": ["BB-8", "R2-D2", "WALL-E", "T-800"],
+          "answer": "R2-D2",
+          "difficulty": "easy"
+        },
+        {
+          "id": 19,
+          "question": "Qual é o poder do anel do Lanterna Verde?",
+          "options": ["Invisibilidade", "Super velocidade", "Criar construtos de energia sólida", "Controlar o tempo"],
+          "answer": "Criar construtos de energia sólida",
+          "difficulty": "medium"
+        },
+        {
+          "id": 20,
+          "question": "Quem é o diretor da trilogia 'O Senhor dos Anéis'?",
+          "options": ["Steven Spielberg", "James Cameron", "George Lucas", "Peter Jackson"],
+          "answer": "Peter Jackson",
+          "difficulty": "medium"
+        },
+        {
+          "id": 21,
+          "question": "Qual é o nome do vilão principal da saga 'Vingadores' da Marvel (Fases 1-3)?",
+          "options": ["Loki", "Ultron", "Thanos", "Caveira Vermelha"],
+          "answer": "Thanos",
+          "difficulty": "easy"
+        },
+        {
+          "id": 22,
+          "question": "Qual é o Pokémon inicial do tipo fogo na primeira geração de jogos?",
+          "options": ["Squirtle", "Bulbasaur", "Charmander", "Pikachu"],
+          "answer": "Charmander",
+          "difficulty": "easy"
+        },
+        {
+          "id": 23,
+          "question": "Na série 'The Office', quem é o gerente regional da Dunder Mifflin no início da série?",
+          "options": ["Jim Halpert", "Dwight Schrute", "Michael Scott", "Andy Bernard"],
+          "answer": "Michael Scott",
+          "difficulty": "medium"
+        },
+        {
+          "id": 24,
+          "question": "Qual é o nome da escola de magia e bruxaria de Harry Potter?",
+          "options": ["Beauxbatons", "Durmstrang", "Hogwarts", "Ilvermorny"],
+          "answer": "Hogwarts",
+          "difficulty": "easy"
+        },
+        {
+          "id": 25,
+          "question": "Qual destes não é um dos caça-fantasmas originais?",
+          "options": ["Peter Venkman", "Ray Stantz", "Egon Spengler", "Walter Peck"],
+          "answer": "Walter Peck",
+          "difficulty": "hard"
+        },
+        {
+          "id": 26,
+          "question": "Qual é o nome da inteligência artificial que auxilia Tony Stark em seus trajes do Homem de Ferro?",
+          "options": ["J.A.R.V.I.S.", "F.R.I.D.A.Y.", "Karen", "Edith"],
+          "answer": "J.A.R.V.I.S.",
+          "difficulty": "medium"
+        },
+        {
+          "id": 27,
+          "question": "Qual o nome do famoso parque de dinossauros do cinema?",
+          "options": ["DinoPark", "Jurassic Park", "Mesozoic World", "Cretaceous Kingdom"],
+          "answer": "Jurassic Park",
+          "difficulty": "easy"
+        },
+        {
+          "id": 28,
+          "question": "Qual é o nome da cantora conhecida como 'Rainha do Pop'?",
+          "options": ["Beyoncé", "Lady Gaga", "Madonna", "Britney Spears"],
+          "answer": "Madonna",
+          "difficulty": "medium"
+        },
+        {
+          "id": 29,
+          "question": "No jogo 'Minecraft', qual é o nome do monstro verde que explode?",
+          "options": ["Zumbi", "Esqueleto", "Enderman", "Creeper"],
+          "answer": "Creeper",
+          "difficulty": "easy"
+        },
+        {
+          "id": 30,
+          "question": "Qual o nome do leão, personagem principal de 'As Crônicas de Nárnia'?",
+          "options": ["Simba", "Aslan", "Mufasa", "Alex"],
+          "answer": "Aslan",
+          "difficulty": "medium"
         }
       ]
     },
@@ -196,7 +872,7 @@
         },
         {
           "id": 4,
-          "question": "Qual é o país mais populoso do mundo?",
+          "question": "Qual é o país mais populoso do mundo (dados de 2023)?",
           "options": ["Estados Unidos", "Índia", "China", "Brasil"],
           "answer": "Índia",
           "difficulty": "hard"
@@ -207,6 +883,181 @@
           "options": ["Andes", "Himalaia", "Alpes", "Montanhas Rochosas"],
           "answer": "Himalaia",
           "difficulty": "medium"
+        },
+        {
+          "id": 6,
+          "question": "Qual é a capital da Austrália?",
+          "options": ["Sydney", "Melbourne", "Canberra", "Perth"],
+          "answer": "Canberra",
+          "difficulty": "hard"
+        },
+        {
+          "id": 7,
+          "question": "Qual oceano banha a costa leste do Brasil?",
+          "options": ["Pacífico", "Índico", "Ártico", "Atlântico"],
+          "answer": "Atlântico",
+          "difficulty": "easy"
+        },
+        {
+          "id": 8,
+          "question": "Qual desses países não faz fronteira com o Brasil?",
+          "options": ["Argentina", "Colômbia", "Chile", "Peru"],
+          "answer": "Chile",
+          "difficulty": "medium"
+        },
+        {
+          "id": 9,
+          "question": "Em que país está localizada a cidade de Machu Picchu?",
+          "options": ["Bolívia", "México", "Peru", "Colômbia"],
+          "answer": "Peru",
+          "difficulty": "medium"
+        },
+        {
+          "id": 10,
+          "question": "Qual é o menor país do mundo?",
+          "options": ["Mônaco", "Nauru", "San Marino", "Vaticano"],
+          "answer": "Vaticano",
+          "difficulty": "hard"
+        },
+        {
+          "id": 11,
+          "question": "Qual é a capital do Japão?",
+          "options": ["Pequim", "Seul", "Tóquio", "Bangkok"],
+          "answer": "Tóquio",
+          "difficulty": "easy"
+        },
+        {
+          "id": 12,
+          "question": "O Canal do Panamá liga quais dois oceanos?",
+          "options": ["Atlântico e Índico", "Índico e Pacífico", "Atlântico e Pacífico", "Ártico e Atlântico"],
+          "answer": "Atlântico e Pacífico",
+          "difficulty": "medium"
+        },
+        {
+          "id": 13,
+          "question": "Qual é o maior deserto quente do mundo?",
+          "options": ["Kalahari", "Gobi", "Arábia", "Saara"],
+          "answer": "Saara",
+          "difficulty": "easy"
+        },
+        {
+          "id": 14,
+          "question": "Qual o nome da linha imaginária que divide a Terra em hemisfério norte e sul?",
+          "options": ["Trópico de Câncer", "Meridiano de Greenwich", "Linha do Equador", "Trópico de Capricórnio"],
+          "answer": "Linha do Equador",
+          "difficulty": "easy"
+        },
+        {
+          "id": 15,
+          "question": "Qual país tem o formato de uma bota?",
+          "options": ["Grécia", "Espanha", "Portugal", "Itália"],
+          "answer": "Itália",
+          "difficulty": "easy"
+        },
+        {
+          "id": 16,
+          "question": "A Grande Muralha é um famoso ponto turístico de qual país?",
+          "options": ["Japão", "Índia", "China", "Coréia do Sul"],
+          "answer": "China",
+          "difficulty": "easy"
+        },
+        {
+          "id": 17,
+          "question": "Qual o rio mais longo do mundo?",
+          "options": ["Amazonas", "Nilo", "Yangtzé", "Mississipi-Missouri"],
+          "answer": "Nilo",
+          "difficulty": "medium"
+        },
+        {
+          "id": 18,
+          "question": "Qual é a capital do Canadá?",
+          "options": ["Toronto", "Vancouver", "Montreal", "Ottawa"],
+          "answer": "Ottawa",
+          "difficulty": "hard"
+        },
+        {
+          "id": 19,
+          "question": "A cidade de Veneza, famosa por seus canais, fica em qual país?",
+          "options": ["França", "Espanha", "Itália", "Grécia"],
+          "answer": "Itália",
+          "difficulty": "easy"
+        },
+        {
+          "id": 20,
+          "question": "Qual é o maior continente em área territorial?",
+          "options": ["África", "América do Norte", "Ásia", "Europa"],
+          "answer": "Ásia",
+          "difficulty": "medium"
+        },
+        {
+          "id": 21,
+          "question": "Em qual país estão as famosas Cataratas do Niágara?",
+          "options": ["Na fronteira entre EUA e Canadá", "Apenas nos EUA", "Apenas no Canadá", "No México"],
+          "answer": "Na fronteira entre EUA e Canadá",
+          "difficulty": "medium"
+        },
+        {
+          "id": 22,
+          "question": "Qual país é conhecido como a 'Terra do Sol Nascente'?",
+          "options": ["China", "Japão", "Tailândia", "Vietnã"],
+          "answer": "Japão",
+          "difficulty": "easy"
+        },
+        {
+          "id": 23,
+          "question": "Qual é o maior estado do Brasil em área territorial?",
+          "options": ["Minas Gerais", "Bahia", "Mato Grosso", "Amazonas"],
+          "answer": "Amazonas",
+          "difficulty": "medium"
+        },
+        {
+          "id": 24,
+          "question": "Onde fica o 'Burj Khalifa', o prédio mais alto do mundo?",
+          "options": ["Nova York", "Xangai", "Dubai", "Tóquio"],
+          "answer": "Dubai",
+          "difficulty": "medium"
+        },
+        {
+          "id": 25,
+          "question": "Qual é o único país que é também um continente?",
+          "options": ["Groenlândia", "Austrália", "Índia", "Madagascar"],
+          "answer": "Austrália",
+          "difficulty": "medium"
+        },
+        {
+          "id": 26,
+          "question": "Qual o nome do fenômeno que consiste no aquecimento das águas do Oceano Pacífico?",
+          "options": ["La Niña", "El Niño", "Monção", "Efeito Estufa"],
+          "answer": "El Niño",
+          "difficulty": "hard"
+        },
+        {
+          "id": 27,
+          "question": "Quantos estados tem o Brasil (sem contar o Distrito Federal)?",
+          "options": ["24", "25", "26", "27"],
+          "answer": "26",
+          "difficulty": "easy"
+        },
+        {
+          "id": 28,
+          "question": "Qual a capital da Rússia?",
+          "options": ["São Petersburgo", "Kiev", "Moscou", "Varsóvia"],
+          "answer": "Moscou",
+          "difficulty": "easy"
+        },
+        {
+          "id": 29,
+          "question": "Onde está localizado o Deserto de Atacama, o mais seco do mundo?",
+          "options": ["Argentina", "Chile", "México", "Austrália"],
+          "answer": "Chile",
+          "difficulty": "hard"
+        },
+        {
+          "id": 30,
+          "question": "Qual país sul-americano não é banhado por nenhum oceano?",
+          "options": ["Paraguai e Bolívia", "Uruguai e Equador", "Peru e Colômbia", "Venezuela e Guiana"],
+          "answer": "Paraguai e Bolívia",
+          "difficulty": "hard"
         }
       ]
     },
@@ -249,6 +1100,177 @@
           "options": ["Yuan", "Won", "Iene", "Rupia"],
           "answer": "Iene",
           "difficulty": "medium"
+        },
+        {
+          "id": 6,
+          "question": "Qual cor primária deve ser misturada com o amarelo para se obter o verde?",
+          "options": ["Vermelho", "Azul", "Laranja", "Roxo"],
+          "answer": "Azul",
+          "difficulty": "easy"
+        },
+        {
+          "id": 7,
+          "question": "Qual o coletivo de 'cães'?",
+          "options": ["Rebanho", "Cardume", "Matilha", "Bando"],
+          "answer": "Matilha",
+          "difficulty": "medium"
+        },
+        {
+          "id": 8,
+          "question": "Qual instrumento musical é conhecido como 'rei dos instrumentos'?",
+          "options": ["Violino", "Piano", "Flauta", "Órgão"],
+          "answer": "Órgão",
+          "difficulty": "medium"
+        },
+        {
+          "id": 9,
+          "question": "Em que estação do ano os dias são mais longos no hemisfério sul?",
+          "options": ["Inverno", "Outono", "Primavera", "Verão"],
+          "answer": "Verão",
+          "difficulty": "hard"
+        },
+        {
+          "id": 10,
+          "question": "Qual é o metal mais abundante na crosta terrestre?",
+          "options": ["Ferro", "Ouro", "Cobre", "Alumínio"],
+          "answer": "Alumínio",
+          "difficulty": "hard"
+        },
+        {
+          "id": 11,
+          "question": "Qual é a capital da culinária na França?",
+          "options": ["Paris", "Marselha", "Nice", "Lyon"],
+          "answer": "Lyon",
+          "difficulty": "hard"
+        },
+        {
+          "id": 12,
+          "question": "Que animal é o símbolo da sabedoria?",
+          "options": ["Águia", "Lobo", "Coruja", "Elefante"],
+          "answer": "Coruja",
+          "difficulty": "easy"
+        },
+        {
+          "id": 13,
+          "question": "Qual é o nome dado a um especialista em vinhos?",
+          "options": ["Barista", "Chef", "Sommelier", "Enólogo"],
+          "answer": "Sommelier",
+          "difficulty": "medium"
+        },
+        {
+          "id": 14,
+          "question": "Quantos dentes um ser humano adulto tem normalmente?",
+          "options": ["28", "30", "32", "34"],
+          "answer": "32",
+          "difficulty": "medium"
+        },
+        {
+          "id": 15,
+          "question": "Qual destes não é um signo do zodíaco?",
+          "options": ["Aquário", "Sagitário", "Serpentário", "Capricórnio"],
+          "answer": "Serpentário",
+          "difficulty": "medium"
+        },
+        {
+          "id": 16,
+          "question": "Qual é o nome do estudo das bandeiras?",
+          "options": ["Numismática", "Filatelia", "Vexilologia", "Heráldica"],
+          "answer": "Vexilologia",
+          "difficulty": "hard"
+        },
+        {
+          "id": 17,
+          "question": "Na mitologia grega, quem era o deus do mar?",
+          "options": ["Zeus", "Hades", "Apolo", "Poseidon"],
+          "answer": "Poseidon",
+          "difficulty": "easy"
+        },
+        {
+          "id": 18,
+          "question": "Qual o significado da sigla 'www' na internet?",
+          "options": ["World Wide Web", "Web World Work", "Western World Web", "Work Wide Web"],
+          "answer": "World Wide Web",
+          "difficulty": "easy"
+        },
+        {
+          "id": 19,
+          "question": "Quantos tentáculos tem uma lula?",
+          "options": ["6", "8", "10", "12"],
+          "answer": "10",
+          "difficulty": "hard"
+        },
+        {
+          "id": 20,
+          "question": "Qual pintor holandês é famoso por ter cortado parte da própria orelha?",
+          "options": ["Rembrandt", "Vermeer", "Van Gogh", "Mondrian"],
+          "answer": "Van Gogh",
+          "difficulty": "medium"
+        },
+        {
+          "id": 21,
+          "question": "Qual é o nome da arte japonesa de dobrar papéis?",
+          "options": ["Ikebana", "Kirigami", "Origami", "Sumie"],
+          "answer": "Origami",
+          "difficulty": "easy"
+        },
+        {
+          "id": 22,
+          "question": "Qual é o livro mais vendido do mundo (excluindo livros religiosos)?",
+          "options": ["O Senhor dos Anéis", "Dom Quixote", "O Pequeno Príncipe", "Harry Potter e a Pedra Filosofal"],
+          "answer": "Dom Quixote",
+          "difficulty": "hard"
+        },
+        {
+          "id": 23,
+          "question": "Qual é o ingrediente principal do guacamole?",
+          "options": ["Tomate", "Abacate", "Cebola", "Pimentão"],
+          "answer": "Abacate",
+          "difficulty": "easy"
+        },
+        {
+          "id": 24,
+          "question": "Qual animal é capaz de girar a cabeça em até 270 graus?",
+          "options": ["Gato", "Morcego", "Coruja", "Cobra"],
+          "answer": "Coruja",
+          "difficulty": "medium"
+        },
+        {
+          "id": 25,
+          "question": "Qual é o nome do medo irracional de aranhas?",
+          "options": ["Agorafobia", "Acrofobia", "Claustrofobia", "Aracnofobia"],
+          "answer": "Aracnofobia",
+          "difficulty": "easy"
+        },
+        {
+          "id": 26,
+          "question": "Qual é a flor nacional do Japão?",
+          "options": ["Rosa", "Lótus", "Orquídea", "Cerejeira (Sakura)"],
+          "answer": "Cerejeira (Sakura)",
+          "difficulty": "medium"
+        },
+        {
+          "id": 27,
+          "question": "Qual o nome do autor de 'O Pequeno Príncipe'?",
+          "options": ["Charles Perrault", "Hans Christian Andersen", "Antoine de Saint-Exupéry", "Irmãos Grimm"],
+          "answer": "Antoine de Saint-Exupéry",
+          "difficulty": "medium"
+        },
+        {
+          "id": 28,
+          "question": "Qual é o esporte mais popular do mundo?",
+          "options": ["Basquete", "Críquete", "Tênis", "Futebol"],
+          "answer": "Futebol",
+          "difficulty": "easy"
+        },
+        {
+          "id": 29,
+          "question": "Qual empresa de tecnologia tem uma maçã mordida como logotipo?",
+          "options": ["Microsoft", "Samsung", "Google", "Apple"],
+          "answer": "Apple",
+          "difficulty": "easy"
+        },
+        {
+          "id": 30,          "question": "Como é chamado o filhote do cavalo?", "options": ["Bezerro", "Potro", "Cordeiro", "Pinto"], "answer": "Potro", "difficulty": "easy"
         }
       ]
     }

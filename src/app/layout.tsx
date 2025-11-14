@@ -1,10 +1,15 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster"
+import { Toaster } from '@/components/ui/toaster';
+import { Inter } from 'next/font/google';
+import { cn } from '@/lib/utils';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
   title: 'Momentos em Família',
-  description: 'Uma coleção de brincadeiras e quizzes educativos para todas as idades.',
+  description:
+    'Uma coleção de brincadeiras e quizzes educativos para todas as idades.',
 };
 
 export default function RootLayout({
@@ -13,14 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="/print.css" media="print" />
-      </head>
-      <body className="font-body antialiased">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <body className={cn('font-body antialiased', inter.variable)}>
         {children}
         <Toaster />
       </body>

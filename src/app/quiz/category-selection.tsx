@@ -9,7 +9,6 @@ interface CategorySelectionProps {
   onSelectCategory: (category: QuizCategory) => void;
 }
 
-// Mapeamento de nomes de ícones para componentes
 const iconComponents: { [key: string]: React.ElementType } = {
   Atom: LucideIcons.Atom,
   Scroll: LucideIcons.Scroll,
@@ -23,15 +22,15 @@ const iconComponents: { [key: string]: React.ElementType } = {
 export function CategorySelection({ categories, onSelectCategory }: CategorySelectionProps) {
 
   return (
-    <Card className="w-full">
+    <Card className="w-full bg-card/80 border-secondary shadow-lg">
       <CardHeader>
         <CardTitle>Prepare-se para Jogar!</CardTitle>
         <CardDescription>
-          Escolha uma categoria para testar seus conhecimentos. Cada categoria tem 5 perguntas com um temporizador. O objetivo é acertar o máximo que puder!
+          Escolha uma categoria para testar seus conhecimentos. Cada partida tem 30 perguntas com um temporizador baseado na dificuldade. O objetivo é acertar o máximo que puder!
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="font-semibold">Escolha uma categoria:</p>
+        <p className="font-semibold text-center">Escolha uma categoria:</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {categories.map((category) => {
             const Icon = iconComponents[category.icon] || LucideIcons.HelpCircle;
@@ -39,7 +38,7 @@ export function CategorySelection({ categories, onSelectCategory }: CategorySele
                 <button
                     key={category.id}
                     onClick={() => onSelectCategory(category)}
-                    className="flex flex-col items-center justify-center gap-2 p-4 border rounded-lg hover:bg-accent hover:shadow-md transition-all text-center"
+                    className="flex flex-col items-center justify-center gap-2 p-4 border rounded-lg bg-background hover:bg-accent/50 hover:shadow-md transition-all text-center"
                 >
                     <Icon className="w-8 h-8 text-primary" />
                     <span className="font-medium">{category.title}</span>

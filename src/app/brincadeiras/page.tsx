@@ -55,35 +55,35 @@ export default function BrincadeirasPage() {
     <>
       <div className="min-h-screen bg-background text-foreground font-body">
         <div className="container mx-auto px-4 py-8">
-          <header className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
-             <Link href="/" className="flex items-center gap-2 text-primary hover:underline">
+          <header className="relative flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+             <Link href="/home" className="absolute left-0 top-0 md:relative flex items-center gap-2 text-primary hover:underline mb-4 md:mb-0">
               <ArrowLeft className="w-5 h-5" />
               Voltar
             </Link>
-            <div className="text-center md:text-left">
+            <div className="text-center w-full">
               <h1 className="text-4xl font-bold font-headline text-primary">
                 Brincadeiras em Família
               </h1>
-              <p className="text-muted-foreground">Atividades para aprender e se divertir</p>
+              <p className="text-muted-foreground mt-1">Atividades para aprender e se divertir</p>
             </div>
-            <Badge variant="outline" className="text-lg py-2 px-4 border-primary text-primary">
+            <Badge variant="secondary" className="text-lg py-2 px-4 whitespace-nowrap hidden md:block">
               {brincadeiras.length}+ Atividades
             </Badge>
           </header>
 
-          <div className="mb-8 p-4 bg-card border rounded-lg shadow-sm">
+          <div className="mb-8 p-4 bg-card/50 border rounded-lg shadow-sm">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input 
                   placeholder="Buscar por nome ou material..." 
-                  className="pl-10"
+                  className="pl-10 bg-background"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger>
+                <SelectTrigger className="bg-background">
                   <SelectValue placeholder="Filtrar por categoria" />
                 </SelectTrigger>
                 <SelectContent>
@@ -93,7 +93,7 @@ export default function BrincadeirasPage() {
                 </SelectContent>
               </Select>
                <Select value={selectedAge} onValueChange={setSelectedAge}>
-                <SelectTrigger>
+                <SelectTrigger className="bg-background">
                   <SelectValue placeholder="Filtrar por idade" />
                 </SelectTrigger>
                 <SelectContent>
