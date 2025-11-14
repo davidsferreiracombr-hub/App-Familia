@@ -1,0 +1,20 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .printable-content, .printable-content * {
+    visibility: visible;
+  }
+
+  .printable-content {
+    position: absolute;
+    left: 40px;
+    top: 40px;
+    right: 40px;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

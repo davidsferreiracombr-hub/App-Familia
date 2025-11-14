@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "title": "Caça ao Tesouro Colorido",
+    "category": "Aprendizagem",
+    "ageRange": "3-5 anos",
+    "materials": ["Objetos de cores variadas", "Cesta ou saco"],
+    "durationMinutes": 20,
+    "steps": [
+      "Espalhe objetos de diferentes cores pela casa ou jardim.",
+      "Peça à criança para encontrar um objeto de uma cor específica (ex: 'Encontre algo vermelho!').",
+      "A criança deve pegar o objeto e colocá-lo na cesta.",
+      "Repita com cores diferentes até que todas sejam encontradas."
+    ],
+    "tips": "Para crianças mais velhas, você pode dar pistas mais complexas ou pedir para encontrarem mais de um objeto por cor."
+  },
+  {
+    "id": 2,
+    "title": "Estátua Musical",
+    "category": "Movimento",
+    "ageRange": "Todas as idades",
+    "materials": ["Música animada", "Caixa de som"],
+    "durationMinutes": 15,
+    "steps": [
+      "Escolha uma música animada que as crianças gostem.",
+      "Quando a música tocar, todos devem dançar livremente.",
+      "Pause a música aleatoriamente. Quando a música parar, todos devem ficar imóveis como estátuas.",
+      "Quem se mover while a música está pausada, sai da rodada (ou apenas espera a próxima).",
+      "O último a permanecer é o vencedor."
+    ],
+    "tips": "Varie o estilo da música para inspirar diferentes tipos de dança e movimentos. Use músicas lentas e rápidas."
+  },
+  {
+    "id": 3,
+    "title": "Massa de Modelar Caseira",
+    "category": "Criatividade",
+    "ageRange": "2-7 anos",
+    "materials": ["Farinha de trigo", "Sal", "Água", "Óleo vegetal", "Corante alimentício"],
+    "durationMinutes": 30,
+    "steps": [
+      "Em uma tigela grande, misture 2 xícaras de farinha com 1 xícara de sal.",
+      "Adicione 1 xícara de água morna e 2 colheres de sopa de óleo vegetal.",
+      "Misture bem até formar uma massa homogênea.",
+      "Se a massa estiver pegajosa, adicione mais farinha. Se estiver seca, adicione um pouco mais de água.",
+      "Divida a massa em porções e adicione algumas gotas de corante alimentício a cada uma, sovando bem para espalhar a cor.",
+      "Pronto! Agora é só soltar a imaginação e criar."
+    ],
+    "tips": "Guarde a massa de modelar em um recipiente fechado na geladeira para que dure mais tempo. Adicionar um pouco de essência de baunilha pode deixar um cheiro agradável."
+  },
+  {
+    "id": 4,
+    "title": "Teatro de Sombras",
+    "category": "Imaginação",
+    "ageRange": "4+ anos",
+    "materials": ["Lençol branco", "Lanterna", "Fita adesiva", "Objetos ou recortes de papelão"],
+    "durationMinutes": 25,
+    "steps": [
+      "Prenda um lençol branco esticado em um batente de porta ou entre duas cadeiras.",
+      "Posicione uma lanterna ou abajur atrás do lençol, iluminando-o.",
+      "Apague as outras luzes do ambiente.",
+      "Use as mãos, objetos ou recortes de papelão entre a luz and o lençol para criar sombras.",
+      "Crie uma história com os personagens de sombra."
+    ],
+    "tips": "Experimente com a distância dos objetos da luz para alterar o tamanho das sombras. Sons e vozes diferentes para cada personagem tornam a brincadeira mais divertida."
+  },
+  {
+    "id": 5,
+    "title": "Circuito de Obstáculos",
+    "category": "Movimento",
+    "ageRange": "3-8 anos",
+    "materials": ["Almofadas", "Cadeiras", "Bambolês", "Cordas ou fitas"],
+    "durationMinutes": 20,
+    "steps": [
+      "Use os móveis e objetos da casa para criar um percurso.",
+      "Exemplo: passar por baixo de uma cadeira, pular sobre almofadas, andar em ziguezague entre brinquedos.",
+      "Demonstre o percurso para a criança uma vez.",
+      "Cronometre o tempo que a criança leva para completar o circuito.",
+      "Incentive a criança a bater o próprio recorde."
+    ],
+    "tips": "Mude o circuito de tempos em tempos para manter o desafio. A segurança é fundamental, certifique-se de que não há objetos perigosos no caminho."
+  },
+  {
+    "id": 6,
+    "title": "Desenho Cego",
+    "category": "Criatividade",
+    "ageRange": "5+ anos",
+    "materials": ["Papel", "Lápis ou caneta"],
+    "durationMinutes": 10,
+    "steps": [
+      "Sente-se em frente a um parceiro.",
+      "Um dos jogadores fecha os olhos ou usa uma venda.",
+      "O outro jogador descreve um objeto simples (ex: uma maçã, uma casa) sem dizer o que é.",
+      "O jogador vendado tenta desenhar o objeto com base na descrição.",
+      "No final, comparem o desenho com o objeto real. As risadas são garantidas!"
+    ],
+    "tips": "Comece com objetos simples e vá aumentando a complexidade. Troquem de papéis após cada rodada."
+  }
+]
