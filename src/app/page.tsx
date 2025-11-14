@@ -1,120 +1,62 @@
 "use client";
 
-import { useState, useMemo } from 'react';
-import brincadeirasData from '@/data/brincadeiras.json';
-import type { Brincadeira } from '@/types';
-import { ActivityCard } from '@/components/activity-card';
-import { ActivityModal } from '@/components/activity-modal';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Search } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-
-const brincadeiras: Brincadeira[] = brincadeirasData;
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import Link from 'next/link';
 
 export default function Home() {
-  const [selectedActivity, setSelectedActivity] = useState<Brincadeira | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [selectedAge, setSelectedAge] = useState('All');
-
-  const activities = useMemo(() => {
-    return brincadeiras
-      .filter(activity => {
-        const matchesCategory = selectedCategory === 'All' || activity.category === selectedCategory;
-        const matchesAge = selectedAge === 'All' || activity.ageRange === selectedAge;
-        const matchesSearch = searchTerm === '' || 
-                              activity.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                              activity.materials.join(' ').toLowerCase().includes(searchTerm.toLowerCase());
-        return matchesCategory && matchesAge && matchesSearch;
-      })
-      .slice(0, 100);
-  }, [searchTerm, selectedCategory, selectedAge]);
-
-  const categories = useMemo(() => ['All', ...Array.from(new Set(brincadeiras.map(b => b.category)))], []);
-  const ageRanges = useMemo(() => ['All', ...Array.from(new Set(brincadeiras.map(b => b.ageRange)))], []);
-
-
-  const handleOpenModal = (brincadeira: Brincadeira) => {
-    setSelectedActivity(brincadeira);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedActivity(null);
-  };
-
   return (
-    <>
-      <div className="min-h-screen bg-background text-foreground font-body">
-        <div className="container mx-auto px-4 py-8">
-          <header className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
-            <div className="text-center md:text-left">
-              <h1 className="text-4xl font-bold font-headline text-primary">
-                Alegria Educativa
-              </h1>
-              <p className="text-muted-foreground">Brincadeiras para aprender e se divertir</p>
-            </div>
-            <Badge variant="outline" className="text-lg py-2 px-4 border-primary text-primary">
-              {brincadeiras.length}+ Atividades
-            </Badge>
-          </header>
+    <div className="min-h-screen bg-background text-foreground font-body flex flex-col items-center justify-center p-4">
+      <header className="text-center mb-12">
+        <h1 className="text-5xl font-bold font-headline text-primary tracking-tight">
+          Momentos em Família
+        </h1>
+        <p className="text-muted-foreground mt-2 text-lg">
+          Fortalecendo laços com diversão e aprendizado.
+        </p>
+      </header>
 
-          <div className="mb-8 p-4 bg-card border rounded-lg shadow-sm">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input 
-                  placeholder="Buscar por nome ou material..." 
-                  className="pl-10"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
+      <main className="w-full max-w-4xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <Link href="/brincadeiras" className="group">
+            <Card className="h-full transform transition-transform hover:scale-105 hover:shadow-xl flex flex-col">
+              <CardHeader>
+                <CardTitle className="text-2xl font-bold">Brincadeiras em Família</CardTitle>
+                <CardDescription>+100 ideias para se divertir e criar memórias.</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <p className="text-muted-foreground">Explore uma vasta coleção de atividades para todas as idades, desde jogos de movimento a desafios criativos.</p>
+              </CardContent>
+              <div className="p-6 pt-0 flex justify-end items-center">
+                  <span className="text-primary font-semibold mr-2 group-hover:mr-3 transition-all">Começar</span>
+                  <ArrowRight className="w-5 h-5 text-primary" />
               </div>
-              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Filtrar por categoria" />
-                </SelectTrigger>
-                <SelectContent>
-                  {categories.map(category => (
-                    <SelectItem key={category} value={category}>{category === 'All' ? 'Todas as Categorias' : category}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-               <Select value={selectedAge} onValueChange={setSelectedAge}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Filtrar por idade" />
-                </SelectTrigger>
-                <SelectContent>
-                  {ageRanges.map(age => (
-                    <SelectItem key={age} value={age}>{age === 'All' ? 'Todas as Idades' : age}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <main>
-            {activities.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {activities.map((b) => (
-                  <ActivityCard key={b.id} brincadeira={b} onOpen={handleOpenModal} />
-                ))}
+            </Card>
+          </Link>
+          
+          <Link href="/quiz" className="group">
+            <Card className="h-full transform transition-transform hover:scale-105 hover:shadow-xl flex flex-col">
+              <CardHeader>
+                <CardTitle className="text-2xl font-bold">Quiz Interativo</CardTitle>
+                <CardDescription>Desafie a família e veja quem sabe mais!</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <p className="text-muted-foreground">Jogue sozinho ou em uma sala com até 6 pessoas, cada um no seu dispositivo. Quem será o grande campeão?</p>
+              </CardContent>
+               <div className="p-6 pt-0 flex justify-end items-center">
+                  <span className="text-primary font-semibold mr-2 group-hover:mr-3 transition-all">Jogar Agora</span>
+                  <ArrowRight className="w-5 h-5 text-primary" />
               </div>
-            ) : (
-              <div className="text-center py-16">
-                <p className="text-muted-foreground text-lg">Nenhuma brincadeira encontrada com os filtros selecionados.</p>
-              </div>
-            )}
-          </main>
+            </Card>
+          </Link>
         </div>
-      </div>
-      <ActivityModal activity={selectedActivity} onClose={handleCloseModal} />
-    </>
+      </main>
+    </div>
   );
 }
