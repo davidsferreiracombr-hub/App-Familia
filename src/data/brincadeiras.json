@@ -94,5 +94,1485 @@
       "No final, comparem o desenho com o objeto real. As risadas são garantidas!"
     ],
     "tips": "Comece com objetos simples e vá aumentando a complexidade. Troquem de papéis após cada rodada."
+  },
+  {
+    "id": 7,
+    "title": "Pintura com os Dedos Comestível",
+    "category": "Criatividade",
+    "ageRange": "1-3 anos",
+    "materials": ["Iogurte natural", "Corantes alimentícios de cores diferentes"],
+    "durationMinutes": 20,
+    "steps": [
+      "Separe o iogurte natural em pequenos potes.",
+      "Pingue algumas gotas de corantes alimentícios de cores diferentes em cada pote e misture bem.",
+      "Forre uma área com plástico ou papel grande para a criança poder pintar à vontade.",
+      "Deixe a criança explorar as cores e texturas usando os dedos para pintar no papel.",
+      "Por ser comestível, não há problema se a criança levar a mão à boca."
+    ],
+    "tips": "Use um papel grande, como uma cartolina ou papel pardo, para dar mais espaço à criatividade da criança."
+  },
+  {
+    "id": 8,
+    "title": "Cabaninha de Lençol",
+    "category": "Imaginação",
+    "ageRange": "Todas as idades",
+    "materials": ["Lençóis grandes", "Cadeiras", "Sofá", "Almofadas", "Pregadores de roupa"],
+    "durationMinutes": 15,
+    "steps": [
+      "Use cadeiras, o sofá e outros móveis para criar a estrutura da cabana.",
+      "Jogue lençóis por cima da estrutura, prendendo com pregadores de roupa para formar o teto e as paredes.",
+      "Forre o chão da cabana com almofadas e cobertores para ficar bem aconchegante.",
+      "Leve lanternas, livros e brinquedos para dentro da cabana para a diversão começar."
+    ],
+    "tips": "Contar histórias com lanternas dentro da cabana cria um clima mágico e especial."
+  },
+  {
+    "id": 9,
+    "title": "Amarelinha",
+    "category": "Movimento",
+    "ageRange": "4-10 anos",
+    "materials": ["Giz", "Pedrinha ou objeto pequeno"],
+    "durationMinutes": 20,
+    "steps": [
+      "Desenhe a amarelinha no chão com giz, numerando os quadrados de 1 a 10 e desenhando o 'Céu' no topo.",
+      "O primeiro jogador joga a pedrinha na casa de número 1.",
+      "O jogador deve pular com um pé só nas casas únicas e com os dois pés nas casas duplas, sem pisar na casa com a pedrinha.",
+      "Ao chegar no Céu, o jogador vira e volta da mesma maneira, pegando a pedrinha no caminho de volta.",
+      "Se o jogador errar, passa a vez para o próximo. Vence quem completar todas as casas primeiro."
+    ],
+    "tips": "Para um desafio extra, desenhe diferentes formatos de amarelinha, como um caracol."
+  },
+  {
+    "id": 10,
+    "title": "Telefone sem Fio",
+    "category": "Imaginação",
+    "ageRange": "4+ anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 10,
+    "steps": [
+      "Os participantes sentam-se em círculo ou em fila.",
+      "O primeiro jogador inventa uma frase e a sussurra no ouvido da pessoa ao seu lado.",
+      "Essa pessoa sussurra a frase que entendeu para a próxima, e assim por diante.",
+      "O último jogador diz em voz alta a frase que recebeu.",
+      "O resultado é quase sempre hilário e muito diferente da frase original."
+    ],
+    "tips": "Use frases mais longas e complexas para aumentar a diversão e a confusão."
+  },
+  {
+    "id": 11,
+    "title": "Boliche de Garrafa PET",
+    "category": "Movimento",
+    "ageRange": "3-7 anos",
+    "materials": ["Garrafas PET vazias (10 unidades)", "Bola pequena"],
+    "durationMinutes": 15,
+    "steps": [
+      "Encha um pouco as garrafas com areia ou água para que fiquem mais estáveis.",
+      "Decore as garrafas como se fossem pinos de boliche.",
+      "Organize as garrafas em formato de triângulo, como no boliche tradicional.",
+      "Marque uma linha de arremesso a uma distância apropriada para a idade da criança.",
+      "Cada jogador tem duas chances para tentar derrubar todas as garrafas."
+    ],
+    "tips": "Crie um placar para marcar os pontos de cada jogador e deixar a competição mais emocionante."
+  },
+  {
+    "id": 12,
+    "title": "Gato Mia",
+    "category": "Imaginação",
+    "ageRange": "4-8 anos",
+    "materials": ["Venda para os olhos"],
+    "durationMinutes": 15,
+    "steps": [
+      "Um jogador é escolhido para ser o 'pegador' e tem os olhos vendados.",
+      "Os outros jogadores se espalham pelo ambiente.",
+      "O pegador anda pelo espaço e, quando encontra alguém, pergunta: 'Gato, mia?'.",
+      "O jogador encontrado deve miar, tentando disfarçar a voz.",
+      "O pegador tem que adivinhar quem é a pessoa apenas pelo miado.",
+      "Se acertar, a pessoa encontrada se torna o novo pegador."
+    ],
+    "tips": "Combine que os jogadores podem imitar outros animais para variar a brincadeira."
+  },
+  {
+    "id": 13,
+    "title": "Criação de Personagens com Rolos de Papel",
+    "category": "Criatividade",
+    "ageRange": "4-9 anos",
+    "materials": ["Rolos de papel higiênico vazios", "Canetinhas", "Lãs coloridas", "Retalhos de tecido", "Cola"],
+    "durationMinutes": 30,
+    "steps": [
+      "Junte vários rolos de papel higiênico vazios.",
+      "Use canetinhas, tintas e outros materiais para transformar cada rolo em um personagem.",
+      "Crie cabelos com lã, roupas com retalhos de tecido e desenhe rostos e detalhes.",
+      "Depois de prontos, use os personagens para criar um teatrinho ou uma história."
+    ],
+    "tips": "Desafie as crianças a criarem personagens de suas histórias ou desenhos favoritos."
+  },
+  {
+    "id": 14,
+    "title": "Jogo da Memória de Fotos da Família",
+    "category": "Aprendizagem",
+    "ageRange": "3+ anos",
+    "materials": ["Fotos da família impressas (2 cópias de cada)", "Cartolina", "Cola"],
+    "durationMinutes": 20,
+    "steps": [
+      "Escolha de 10 a 15 fotos de membros da família, momentos especiais ou animais de estimação.",
+      "Imprima duas cópias de cada foto em tamanho pequeno.",
+      "Cole cada foto em um pedaço de cartolina do mesmo tamanho para criar as cartas.",
+      "Vire todas as cartas com a foto para baixo.",
+      "Cada jogador, na sua vez, vira duas cartas tentando encontrar um par.",
+      "Se encontrar um par, o jogador fica com as cartas e joga novamente. Se não, vira as cartas de volta e passa a vez."
+    ],
+    "tips": "Enquanto joga, converse sobre as pessoas e os momentos nas fotos, relembrando boas memórias."
+  },
+  {
+    "id": 15,
+    "title": "Piquenique na Sala",
+    "category": "Culinária",
+    "ageRange": "Todas as idades",
+    "materials": ["Toalha de piquenique", "Lanches fáceis (sanduíches, frutas, biscoitos)", "Sucos"],
+    "durationMinutes": 45,
+    "steps": [
+      "Prepare junto com as crianças lanches simples e gostosos.",
+      "Estenda uma toalha grande no chão da sala de estar.",
+      "Arrume os lanches e bebidas sobre a toalha, como se fosse um piquenique de verdade.",
+      "Coloque uma música ambiente e aproveitem a refeição de um jeito diferente.",
+      "Finja que estão em um parque, com formigas imaginárias e tudo mais!"
+    ],
+    "tips": "Desligue a TV e os celulares para que todos possam conversar e aproveitar o momento juntos."
+  },
+  {
+    "id": 16,
+    "title": "Adivinhe o Som",
+    "category": "Aprendizagem",
+    "ageRange": "3-7 anos",
+    "materials": ["Celular ou computador com acesso a sons de animais, objetos, etc."],
+    "durationMinutes": 15,
+    "steps": [
+      "Prepare uma lista de sons diversos (ex: latido de cachorro, toque de telefone, chuva, buzina).",
+      "Um jogador (ou o adulto) reproduz um som sem que os outros vejam a tela.",
+      "Os outros jogadores devem adivinhar que som é aquele.",
+      "Quem acertar primeiro, ganha um ponto.",
+      "Vence quem tiver mais pontos no final."
+    ],
+    "tips": "Grave sons de objetos da própria casa para tornar a brincadeira mais pessoal e desafiadora."
+  },
+  {
+    "id": 17,
+    "title": "Corrida do Saci",
+    "category": "Movimento",
+    "ageRange": "5-10 anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 10,
+    "steps": [
+      "Marque uma linha de partida e uma de chegada.",
+      "Os participantes devem se posicionar na linha de partida.",
+      "Ao sinal, todos devem correr até a linha de chegada pulando em um pé só, como o Saci.",
+      "Não é permitido trocar de pé durante o percurso.",
+      "O primeiro a cruzar a linha de chegada vence."
+    ],
+    "tips": "Faça uma corrida de ida e volta, trocando o pé na volta para equilibrar o desafio."
+  },
+  {
+    "id": 18,
+    "title": "Mímica",
+    "category": "Imaginação",
+    "ageRange": "5+ anos",
+    "materials": ["Papel", "Caneta", "Pote ou chapéu"],
+    "durationMinutes": 30,
+    "steps": [
+      "Escreva nomes de filmes, animais, objetos ou profissões em pedaços de papel.",
+      "Dobre os papéis e coloque-os em um pote.",
+      "Divida os participantes em duas equipes.",
+      "Um jogador de cada vez pega um papel e, sem falar, tenta fazer sua equipe adivinhar o que está escrito através de mímica.",
+      "Marque um tempo limite para cada rodada (ex: 1 minuto).",
+      "A equipe que acertar mais palavras vence."
+    ],
+    "tips": "Crie categorias temáticas, como 'Super-heróis' ou 'Personagens de Contos de Fadas', para deixar a brincadeira mais focada."
+  },
+  {
+    "id": 19,
+    "title": "Colagem Criativa",
+    "category": "Criatividade",
+    "ageRange": "3-8 anos",
+    "materials": ["Revistas velhas", "Jornais", "Tesoura sem ponta", "Cola", "Papel sulfite ou cartolina"],
+    "durationMinutes": 30,
+    "steps": [
+      "Forneça revistas e jornais para as crianças folhearem.",
+      "Peça para elas recortarem imagens, letras e palavras que chamem sua atenção.",
+      "Em uma folha de papel, elas devem colar os recortes para criar uma nova imagem, uma paisagem ou uma história.",
+      "Não há regras, a ideia é usar a imaginação para combinar diferentes elementos."
+    ],
+    "tips": "Sugira um tema para a colagem, como 'Minhas Férias dos Sonhos' ou 'Meu Animal Fantástico'."
+  },
+  {
+    "id": 20,
+    "title": "Quem sou eu?",
+    "category": "Imaginação",
+    "ageRange": "6+ anos",
+    "materials": ["Post-its (ou papel e fita adesiva)", "Caneta"],
+    "durationMinutes": 20,
+    "steps": [
+      "Cada jogador escreve o nome de uma pessoa famosa, personagem ou animal em um post-it, sem que os outros vejam.",
+      "Em seguida, cada um cola o post-it que escreveu na testa de outro jogador (sem que este veja o que está escrito no seu).",
+      "O objetivo é adivinhar quem é o personagem na sua própria testa.",
+      "Na sua vez, cada jogador faz uma pergunta de 'sim' ou 'não' para os outros (ex: 'Eu sou um animal?').",
+      "Se a resposta for 'sim', o jogador pode fazer outra pergunta. Se for 'não', passa a vez.",
+      "O primeiro a adivinhar quem é, vence."
+    ],
+    "tips": "Jogue em modo cooperativo, onde todos se ajudam a adivinhar seus personagens."
+  },
+  {
+    "id": 21,
+    "title": "Chef de Pizza de Pão",
+    "category": "Culinária",
+    "ageRange": "4+ anos",
+    "materials": ["Fatias de pão de forma", "Molho de tomate", "Queijo mussarela ralado", "Ingredientes variados (tomate, milho, azeitona, etc.)"],
+    "durationMinutes": 25,
+    "steps": [
+      "Pré-aqueça o forno a 180°C.",
+      "Cada participante pega uma ou duas fatias de pão.",
+      "Espalhe uma camada de molho de tomate sobre o pão.",
+      "Cubra com queijo mussarela ralado.",
+      "Deixe que cada um escolha seus ingredientes favoritos para montar sua mini-pizza.",
+      "Leve ao forno por cerca de 10 minutos ou até o queijo derreter e dourar."
+    ],
+    "tips": "Use cortadores de biscoito para dar formatos divertidos às fatias de pão antes de montar as pizzas."
+  },
+  {
+    "id": 22,
+    "title": "Construção com Palitos de Picolé",
+    "category": "Criatividade",
+    "ageRange": "5+ anos",
+    "materials": ["Palitos de picolé", "Cola branca ou cola quente (com supervisão de adulto)"],
+    "durationMinutes": 40,
+    "steps": [
+      "Junte uma grande quantidade de palitos de picolé.",
+      "Desafie os participantes a construírem o que a imaginação mandar: casas, pontes, cercas, porta-retratos.",
+      "Use a cola para unir os palitos e criar estruturas mais complexas.",
+      "Depois de seco, as criações podem ser pintadas e decoradas."
+    ],
+    "tips": "Procure inspirações online para projetos mais elaborados, como cofres ou caixinhas."
+  },
+  {
+    "id": 23,
+    "title": "Pega-Pega Congela",
+    "category": "Movimento",
+    "ageRange": "5+ anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 15,
+    "steps": [
+      "É uma variação do pega-pega tradicional.",
+      "Um jogador é escolhido como o 'pegador'.",
+      "Quando o pegador toca em alguém, essa pessoa deve ficar 'congelada' no lugar, com as pernas abertas.",
+      "Para ser 'descongelado', outro jogador que ainda está livre deve passar por baixo de suas pernas.",
+      "O jogo termina quando o pegador consegue congelar todos os outros jogadores."
+    ],
+    "tips": "Delimite uma área segura para a brincadeira para evitar acidentes."
+  },
+  {
+    "id": 24,
+    "title": "Stop!",
+    "category": "Aprendizagem",
+    "ageRange": "7+ anos",
+    "materials": ["Papel", "Caneta"],
+    "durationMinutes": 25,
+    "steps": [
+      "Cada jogador desenha uma tabela em seu papel com categorias, como: Nome, CEP (Cidade, Estado ou País), Animal, Cor, Fruta, Objeto, etc.",
+      "Um jogador fala 'A' e percorre o alfabeto mentalmente. Outro jogador diz 'Stop!' e a letra em que o primeiro parou é a letra da rodada.",
+      "Todos devem preencher as categorias com palavras que comecem com a letra sorteada.",
+      "O primeiro a preencher tudo grita 'Stop!' e todos param de escrever.",
+      "A contagem de pontos é feita: 10 pontos para palavras que ninguém mais escreveu, 5 para palavras repetidas e 0 para quem não preencheu."
+    ],
+    "tips": "Crie categorias diferentes e engraçadas para variar o jogo, como 'Comida Estranha' ou 'Personagem de Desenho'."
+  },
+  {
+    "id": 25,
+    "title": "Bexiga no Ar",
+    "category": "Movimento",
+    "ageRange": "Todas as idades",
+    "materials": ["Bexigas"],
+    "durationMinutes": 10,
+    "steps": [
+      "Encha uma ou mais bexigas.",
+      "O objetivo é simples: não deixar a bexiga tocar no chão.",
+      "Os participantes devem usar qualquer parte do corpo (mãos, pés, cabeça) para manter a bexiga no ar.",
+      "Jogue de forma cooperativa, com todos ajudando, ou competitiva, onde quem deixar a bexiga cair, sai."
+    ],
+    "tips": "Aumente o desafio usando mais de uma bexiga ao mesmo tempo."
+  },
+  {
+    "id": 26,
+    "title": "Cápsula do Tempo em Família",
+    "category": "Imaginação",
+    "ageRange": "5+ anos",
+    "materials": ["Caixa de sapato ou pote grande", "Itens pessoais", "Papel", "Caneta"],
+    "durationMinutes": 30,
+    "steps": [
+      "Escolham uma caixa para ser a cápsula do tempo.",
+      "Cada membro da família escreve uma carta para seu 'eu do futuro', contando sobre seus sonhos, medos e coisas que gosta no momento.",
+      "Cada um também escolhe um pequeno objeto que o represente hoje (um desenho, um brinquedo pequeno, uma foto).",
+      "Coloquem tudo dentro da caixa, lacrem e escrevam a data em que ela deve ser aberta (ex: daqui a 1, 5 ou 10 anos).",
+      "Guardem a caixa em um lugar seguro e 'esquecido'."
+    ],
+    "tips": "Tire uma foto da família com a cápsula do tempo antes de guardá-la, para registrar o momento."
+  },
+  {
+    "id": 27,
+    "title": "Pintura com Gelo Colorido",
+    "category": "Criatividade",
+    "ageRange": "2-6 anos",
+    "materials": ["Forminhas de gelo", "Palitos de picolé", "Corante alimentício", "Água", "Papel grosso ou cartolina"],
+    "durationMinutes": 20,
+    "steps": [
+      "Encha as forminhas de gelo com água.",
+      "Pingue gotas de corantes de cores diferentes em cada compartimento.",
+      "Coloque um palito de picolé em cada um, para servir como cabo.",
+      "Leve ao congelador até endurecer completamente.",
+      "Use os gelos coloridos como 'pincéis' para pintar em uma folha de papel grosso.",
+      "Observe as cores se misturando conforme o gelo derrete."
+    ],
+    "tips": "Faça a atividade em um dia quente e em uma área externa para evitar sujeira."
+  },
+  {
+    "id": 28,
+    "title": "O Chão é Lava",
+    "category": "Movimento",
+    "ageRange": "4-10 anos",
+    "materials": ["Almofadas", "Tapetes", "Livros", "Móveis baixos"],
+    "durationMinutes": 15,
+    "steps": [
+      "Espalhe almofadas, tapetes e outros objetos seguros pelo chão. Eles serão as 'ilhas seguras'.",
+      "Quando alguém gritar 'O chão é lava!', todos têm 5 segundos para subir em uma das ilhas seguras.",
+      "O objetivo é se mover de uma ilha para outra sem tocar no chão (a 'lava').",
+      "Crie desafios, como 'ir da sala para o quarto sem tocar na lava'."
+    ],
+    "tips": "Vá retirando algumas das ilhas seguras aos poucos para aumentar a dificuldade."
+  },
+  {
+    "id": 29,
+    "title": "Espetinhos de Frutas",
+    "category": "Culinária",
+    "ageRange": "3+ anos",
+    "materials": ["Frutas variadas (morangos, uvas, melão, kiwi)", "Palitos de churrasco (sem ponta)"],
+    "durationMinutes": 20,
+    "steps": [
+      "Lave e pique as frutas em pedaços pequenos (um adulto deve fazer ou supervisionar esta parte).",
+      "Coloque as frutas picadas em potes separados.",
+      "Dê um palito para cada criança e deixe que elas montem seus próprios espetinhos.",
+      "As crianças podem criar padrões de cores e sequências, exercitando a criatividade.",
+      "É uma forma divertida e colorida de comer frutas."
+    ],
+    "tips": "Sirva os espetinhos com um pote de iogurte ou mel para mergulhar as frutas."
+  },
+  {
+    "id": 30,
+    "title": "Contação de História em Roda",
+    "category": "Imaginação",
+    "ageRange": "4+ anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 15,
+    "steps": [
+      "Sentem-se em círculo.",
+      "O primeiro jogador começa a história com uma frase, por exemplo: 'Era uma vez um dragão que não sabia cuspir fogo...'",
+      "O jogador seguinte deve continuar a história, adicionando uma nova frase que faça sentido com a anterior.",
+      "Cada pessoa na roda adiciona um pedaço da história.",
+      "A brincadeira continua até que a história chegue a um final criativo e surpreendente."
+    ],
+    "tips": "Defina um objeto 'mágico' (como uma almofada ou uma bola) que dá o poder da fala. Apenas quem está segurando o objeto pode continuar a história."
+  },
+  {
+    "id": 31,
+    "title": "Morto-Vivo",
+    "category": "Movimento",
+    "ageRange": "3-8 anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 10,
+    "steps": [
+      "Um jogador é escolhido para ser o 'mestre'.",
+      "Os outros ficam de pé, um ao lado do outro, de frente para o mestre.",
+      "Quando o mestre gritar 'Morto!', todos devem se agachar.",
+      "Quando gritar 'Vivo!', todos devem ficar de pé.",
+      "O mestre deve alternar os comandos, tentando confundir os jogadores. Quem errar o movimento, sai da rodada.",
+      "O último a permanecer vence."
+    ],
+    "tips": "Adicione outros comandos, como 'Pipoca!' (pular) ou 'Estátua!' (ficar parado)."
+  },
+  {
+    "id": 32,
+    "title": "Brinquedo com Caixa de Papelão",
+    "category": "Criatividade",
+    "ageRange": "2-7 anos",
+    "materials": ["Caixa de papelão grande", "Canetinhas", "Tesoura (com supervisão)", "Fita adesiva"],
+    "durationMinutes": 45,
+    "steps": [
+      "Arranje uma caixa de papelão grande (de algum eletrodoméstico, por exemplo).",
+      "Pergunte à criança o que ela gostaria de criar: um carro, um foguete, uma casa, um castelo?",
+      "Use a tesoura para cortar portas e janelas.",
+      "Use canetinhas, giz de cera ou tinta para decorar a caixa.",
+      "Adicione detalhes com outras caixas menores, como rodas para um carro ou asas para um foguete."
+    ],
+    "tips": "Uma caixa de papelão pode se transformar em horas de brincadeira imaginativa. Não subestime o poder da simplicidade."
+  },
+  {
+    "id": 33,
+    "title": "Adivinhe o Objeto (Tato)",
+    "category": "Aprendizagem",
+    "ageRange": "4-8 anos",
+    "materials": ["Saco de pano ou caixa com um buraco", "Objetos variados com diferentes texturas"],
+    "durationMinutes": 15,
+    "steps": [
+      "Coloque vários objetos dentro de um saco de pano sem que a criança veja (ex: uma chave, uma bola de algodão, um carrinho, uma colher).",
+      "A criança deve colocar a mão dentro do saco, escolher um objeto e, apenas pelo tato, tentar adivinhar o que é.",
+      "Depois de dar um palpite, ela pode tirar o objeto para ver se acertou."
+    ],
+    "tips": "Use objetos com texturas bem distintas (liso, áspero, macio, duro) para estimular mais o sentido do tato."
+  },
+  {
+    "id": 34,
+    "title": "Dança das Cadeiras",
+    "category": "Movimento",
+    "ageRange": "5+ anos",
+    "materials": ["Cadeiras (uma a menos que o número de participantes)", "Música"],
+    "durationMinutes": 15,
+    "steps": [
+      "Coloque as cadeiras em círculo, com os assentos virados para fora.",
+      "Os participantes andam ou dançam em volta das cadeiras enquanto a música toca.",
+      "Quando a música para, todos devem encontrar uma cadeira para sentar.",
+      "O jogador que ficar sem cadeira sai da rodada.",
+      "Retire uma cadeira e comece uma nova rodada. O jogo continua até sobrar apenas um jogador, o vencedor."
+    ],
+    "tips": "Para evitar empurrões, combine que não é permitido correr, apenas andar rápido ou dançar."
+  },
+  {
+    "id": 35,
+    "title": "Complete o Desenho",
+    "category": "Criatividade",
+    "ageRange": "5+ anos",
+    "materials": ["Papel", "Caneta ou lápis"],
+    "durationMinutes": 15,
+    "steps": [
+      "O primeiro jogador faz um rabisco ou uma forma simples no papel.",
+      "Ele passa o papel para o jogador seguinte.",
+      "O segundo jogador deve usar o rabisco inicial como ponto de partida para criar um desenho completo.",
+      "É surpreendente ver como um simples traço pode se transformar em um monstro, uma flor ou um carro.",
+      "Troquem de papéis a cada rodada."
+    ],
+    "tips": "Use uma folha para cada jogador e passem os desenhos em círculo, com cada um adicionando um detalhe ao desenho do colega."
+  },
+  {
+    "id": 36,
+    "title": "O que mudou?",
+    "category": "Aprendizagem",
+    "ageRange": "6+ anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 10,
+    "steps": [
+      "Um jogador é escolhido para ser o 'observador'. Os outros são os 'modelos'.",
+      "O observador olha atentamente para os modelos por cerca de 30 segundos, tentando memorizar suas roupas e aparência.",
+      "Depois, o observador sai do ambiente ou fecha os olhos.",
+      "Os modelos mudam algo em si mesmos (ex: um tira o relógio, outro bagunça o cabelo, outro troca o sapato com um amigo).",
+      "O observador volta e tem que adivinhar o que mudou em cada pessoa."
+    ],
+    "tips": "Você pode fazer a brincadeira com um ambiente também. Observe uma sala, saia, peça para alguém mudar um objeto de lugar e tente adivinhar o que foi."
+  },
+  {
+    "id": 37,
+    "title": "Origami para Iniciantes",
+    "category": "Criatividade",
+    "ageRange": "6+ anos",
+    "materials": ["Papel para origami ou papel sulfite cortado em quadrados"],
+    "durationMinutes": 25,
+    "steps": [
+      "Procure tutoriais simples de origami na internet (ex: barquinho, chapéu, avião, coração).",
+      "Escolha um modelo para começar.",
+      "Siga o passo a passo junto com a criança, dobrando o papel com cuidado.",
+      "A paciência é fundamental. Não se preocupe se as primeiras tentativas não ficarem perfeitas.",
+      "Depois de prontos, decore os origamis com canetinhas."
+    ],
+    "tips": "O Tsuru (pássaro) é um dos origamis mais famosos e, embora pareça complexo, existem tutoriais bem didáticos para crianças."
+  },
+  {
+    "id": 38,
+    "title": "Passa Anel",
+    "category": "Imaginação",
+    "ageRange": "4-10 anos",
+    "materials": ["Anel ou outro objeto pequeno"],
+    "durationMinutes": 10,
+    "steps": [
+      "Os jogadores sentam em fila ou círculo com as mãos juntas em formato de concha.",
+      "Um jogador é escolhido para ser o 'passador'. Ele segura o anel escondido dentro de suas mãos.",
+      "O passador passa suas mãos por dentro das mãos de cada um dos outros jogadores, fingindo deixar o anel.",
+      "Ele deixa o anel cair discretamente nas mãos de um dos jogadores.",
+      "Depois de passar por todos, ele escolhe alguém e pergunta: 'Com quem está o anel?'.",
+      "O jogador escolhido tenta adivinhar. Se acertar, torna-se o novo passador."
+    ],
+    "tips": "O passador pode fazer suspense e usar expressões faciais para tentar enganar os outros."
+  },
+  {
+    "id": 39,
+    "title": "Cozinha Experimental",
+    "category": "Culinária",
+    "ageRange": "6+ anos",
+    "materials": ["Ingredientes básicos de cozinha (farinha, água, óleo, sal, açúcar, etc)"],
+    "durationMinutes": 45,
+    "steps": [
+      "Essa é uma brincadeira para soltar a imaginação na cozinha, com supervisão.",
+      "Dê às crianças alguns ingredientes seguros e incentive-as a criar uma 'poção mágica' ou uma 'comida de monstro'.",
+      "Elas podem misturar, amassar e ver o que acontece (ex: o que acontece quando misturamos água e farinha? E se adicionarmos óleo?).",
+      "O foco não é criar algo comestível, mas sim explorar as transformações dos ingredientes.",
+      "Lembre-se: a supervisão de um adulto é essencial."
+    ],
+    "tips": "Faça perguntas durante o processo: 'A mistura ficou mais grossa ou mais fina?', 'O que você acha que vai acontecer se aquecermos isso?'."
+  },
+  {
+    "id": 40,
+    "title": "Corrida de Saco",
+    "category": "Movimento",
+    "ageRange": "5+ anos",
+    "materials": ["Sacos de estopa ou sacos de lixo grandes e resistentes"],
+    "durationMinutes": 15,
+    "steps": [
+      "Marque uma linha de partida e uma de chegada.",
+      "Cada participante entra em um saco, segurando as bordas na altura da cintura.",
+      "Ao sinal, todos devem pular dentro dos sacos em direção à linha de chegada.",
+      "O primeiro a cruzar a linha de chegada vence.",
+      "As quedas fazem parte da diversão, por isso, faça a brincadeira em um local com grama ou areia."
+    ],
+    "tips": "Organize um revezamento de corrida de saco entre equipes para uma competição amigável."
+  },
+  {
+    "id": 41,
+    "title": "Bolhas de Sabão Gigantes",
+    "category": "Ao Ar Livre",
+    "ageRange": "4+ anos",
+    "materials": ["12 xícaras de água", "1 xícara de detergente", "1 xícara de amido de milho", "2 colheres de sopa de fermento em pó", "Vareta com barbante"],
+    "durationMinutes": 30,
+    "steps": [
+      "Misture o amido de milho com a água até dissolver. Adicione os outros ingredientes e mexa devagar.",
+      "Deixe a mistura descansar por uma hora.",
+      "Para a vareta, amarre um barbante em duas varetas ou galhos, formando um grande laço.",
+      "Mergulhe o barbante na mistura e, ao levantar, movimente os braços para criar bolhas gigantes."
+    ],
+    "tips": "Dias com pouco vento são os melhores para essa atividade. A glicerina (vendida em farmácias) pode ser adicionada para bolhas mais resistentes."
+  },
+  {
+    "id": 42,
+    "title": "Herbário Familiar",
+    "category": "Aprendizagem",
+    "ageRange": "6+ anos",
+    "materials": ["Folhas e flores diversas", "Jornal", "Livros pesados", "Caderno ou álbum", "Cola"],
+    "durationMinutes": 40,
+    "steps": [
+      "Façam uma caminhada em um parque ou jardim e coletem diferentes tipos de folhas e flores (peça permissão se for um local privado).",
+      "Coloquem cada folha/flor entre duas folhas de jornal.",
+      "Empilhem os jornais e coloquem livros pesados por cima para prensar. Aguarde cerca de duas semanas.",
+      "Cole as folhas secas em um caderno e escreva o nome da planta (se souber), a data e o local da coleta."
+    ],
+    "tips": "Use um aplicativo de identificação de plantas para descobrir o nome das espécies que vocês coletaram."
+  },
+  {
+    "id": 43,
+    "title": "Pintura com os Pés",
+    "category": "Criatividade",
+    "ageRange": "2-6 anos",
+    "materials": ["Tinta guache atóxica", "Papel pardo ou cartolina grande", "Bandejas"],
+    "durationMinutes": 25,
+    "steps": [
+      "Forre uma grande área no chão (de preferência externa) com plástico ou jornal.",
+      "Coloque um papel bem grande no centro.",
+      "Despeje cores de tinta em bandejas rasas.",
+      "Ajude a criança a molhar os pés na tinta e a caminhar sobre o papel, criando uma obra de arte única.",
+      "É uma experiência sensorial divertida e bagunçada!"
+    ],
+    "tips": "Tenha um balde com água e uma toalha por perto para limpar os pés assim que a brincadeira terminar."
+  },
+  {
+    "id": 44,
+    "title": "Cabo de Guerra",
+    "category": "Movimento",
+    "ageRange": "6+ anos",
+    "materials": ["Corda grossa e resistente"],
+    "durationMinutes": 10,
+    "steps": [
+      "Divida os participantes em duas equipes com força equilibrada.",
+      "Marque uma linha central no chão.",
+      "Cada equipe segura uma extremidade da corda.",
+      "Ao sinal, as equipes começam a puxar a corda.",
+      "Vence a equipe que conseguir puxar a outra para o seu lado da linha central."
+    ],
+    "tips": "Certifique-se de que a corda é segura e que não há risco de queimaduras nas mãos. O trabalho em equipe é a chave para vencer."
+  },
+  {
+    "id": 45,
+    "title": "Fazer um Vulcão de Bicarbonato",
+    "category": "Aprendizagem",
+    "ageRange": "5+ anos",
+    "materials": ["Garrafa PET pequena", "Argila ou massa de modelar", "Bicarbonato de sódio", "Vinagre", "Corante alimentício vermelho"],
+    "durationMinutes": 30,
+    "steps": [
+      "Modele a argila ao redor da garrafa PET para formar um vulcão, deixando a boca da garrafa livre.",
+      "Coloque a garrafa em uma bandeja para conter a 'lava'.",
+      "Dentro da garrafa, adicione 2 colheres de bicarbonato de sódio e algumas gotas de corante.",
+      "Quando estiver pronto para a erupção, despeje o vinagre dentro da garrafa e observe a reação!"
+    ],
+    "tips": "Adicionar um pouco de detergente à mistura fará com que a 'lava' fique mais espumosa."
+  },
+  {
+    "id": 46,
+    "title": "Esconde-Esconde",
+    "category": "Movimento",
+    "ageRange": "4+ anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 20,
+    "steps": [
+      "Um jogador é escolhido para 'contar'. Ele fecha os olhos em um local (o 'pique') e conta em voz alta até um número combinado (ex: 30).",
+      "Enquanto isso, os outros jogadores correm para se esconder.",
+      "Ao terminar de contar, o jogador grita 'Lá vou eu!' e começa a procurar os outros.",
+      "Quando encontra alguém, ele deve correr de volta para o pique e gritar '1, 2, 3, [nome da pessoa]!'.",
+      "O jogador encontrado pode tentar chegar ao pique antes para se salvar. O primeiro a ser pego sem se salvar é o próximo a contar."
+    ],
+    "tips": "Defina limites claros para a área de esconderijo para garantir a segurança."
+  },
+  {
+    "id": 47,
+    "title": "Criação de Bijuterias com Macarrão",
+    "category": "Criatividade",
+    "ageRange": "4-7 anos",
+    "materials": ["Macarrão tipo penne ou outros com furo", "Barbante ou fio de nylon", "Tinta guache ou canetinhas"],
+    "durationMinutes": 30,
+    "steps": [
+      "Pinte os macarrões com cores bem vivas e espere secar.",
+      "Corte um pedaço de barbante do tamanho desejado para um colar ou pulseira.",
+      "Mostre à criança como passar o fio por dentro dos macarrões para criar sua própria bijuteria.",
+      "Alterne cores e formatos para criar padrões interessantes."
+    ],
+    "tips": "Amarre um macarrão na ponta do fio para que os outros não escapem enquanto a criança está montando."
+  },
+  {
+    "id": 48,
+    "title": "Salada de Frutas Divertida",
+    "category": "Culinária",
+    "ageRange": "4+ anos",
+    "materials": ["Frutas diversas", "Suco de laranja", "Cortadores de biscoito"],
+    "durationMinutes": 25,
+    "steps": [
+      "Lave e prepare as frutas. Fatie as maiores, como melão e melancia.",
+      "Dê cortadores de biscoito para as crianças e deixe-as cortar as fatias de fruta em formatos de estrelas, corações, etc.",
+      "Misture todas as frutas em uma tigela grande.",
+      "Regue com um pouco de suco de laranja para não escurecer e dar um sabor especial.",
+      "Sirva em potinhos coloridos."
+    ],
+    "tips": "Deixe as crianças montarem suas próprias saladas de frutas em potes, escolhendo suas frutas favoritas."
+  },
+  {
+    "id": 49,
+    "title": "Jogo das 5 Marias",
+    "category": "Movimento",
+    "ageRange": "6+ anos",
+    "materials": ["5 saquinhos de pano com arroz ou 5 pedrinhas lisas"],
+    "durationMinutes": 15,
+    "steps": [
+      "Jogue todos os saquinhos no chão.",
+      "Pegue um, jogue-o para o alto, pegue outro do chão e pegue o que foi jogado de volta, com a mesma mão.",
+      "Continue até ter pegado todos. Na próxima fase, jogue um para o alto e pegue dois do chão, depois três, e assim por diante.",
+      "Existem muitas variações e fases diferentes para essa brincadeira tradicional."
+    ],
+    "tips": "É um ótimo jogo para desenvolver a coordenação motora e a agilidade."
+  },
+  {
+    "id": 50,
+    "title": "Diário de Bordo da Imaginação",
+    "category": "Imaginação",
+    "ageRange": "7+ anos",
+    "materials": ["Caderno", "Canetas coloridas", "Adesivos"],
+    "durationMinutes": 20,
+    "steps": [
+      "Dê um caderno para a criança e explique que aquele é o 'Diário de Bordo de um Explorador'.",
+      "A cada dia, ou a cada semana, ela deve registrar uma 'descoberta' no seu diário.",
+      "A descoberta pode ser real (uma formiga carregando uma folha) ou imaginária (um portal para outra dimensão encontrado atrás do sofá).",
+      "Incentive-a a desenhar suas descobertas e a descrevê-las com o máximo de detalhes."
+    ],
+    "tips": "Crie um 'kit de explorador' com uma lupa, um binóculo de brinquedo e uma bússola para inspirar a criança."
+  },
+  {
+    "id": 51,
+    "title": "Construir um Barco que Flutua",
+    "category": "Aprendizagem",
+    "ageRange": "5-10 anos",
+    "materials": ["Bandeja de isopor", "Palito de churrasco", "Pedaço de papel ou EVA", "Massa de modelar", "Bacia com água"],
+    "durationMinutes": 25,
+    "steps": [
+      "Use a bandeja de isopor como base do barco.",
+      "Espete o palito de churrasco no centro da bandeja usando um pedaço de massa de modelar para fixar.",
+      "Corte um triângulo ou quadrado de papel para ser a vela e fure-o para encaixar no palito (mastro).",
+      "Decore seu barco e coloque-o na bacia com água para testar se ele flutua e navega com um sopro."
+    ],
+    "tips": "Teste outros materiais. O que acontece se o barco for de papelão? E se for de garrafa PET?"
+  },
+  {
+    "id": 52,
+    "title": "Corrida de Três Pés",
+    "category": "Movimento",
+    "ageRange": "6+ anos",
+    "materials": ["Lenços ou tiras de pano"],
+    "durationMinutes": 10,
+    "steps": [
+      "Forme duplas.",
+      "Cada dupla fica lado a lado e amarra uma de suas pernas à perna do parceiro (a perna direita de um com a esquerda do outro).",
+      "Marque uma linha de partida e uma de chegada.",
+      "As duplas devem correr (ou andar o mais rápido que conseguirem) até a chegada.",
+      "A comunicação e a sincronia são essenciais para não cair!"
+    ],
+    "tips": "Faça um campeonato com várias duplas competindo ao mesmo tempo."
+  },
+  {
+    "id": 53,
+    "title": "Slime Caseiro Simples",
+    "category": "Criatividade",
+    "ageRange": "6+ anos",
+    "materials": ["Cola branca líquida", "Água boricada", "Bicarbonato de sódio", "Corante alimentício ou glitter (opcional)"],
+    "durationMinutes": 20,
+    "steps": [
+      "Em uma tigela, despeje 100ml de cola branca.",
+      "Adicione uma colher de chá de bicarbonato de sódio e misture bem.",
+      "Se desejar, adicione corante e glitter nesta etapa.",
+      "Aos poucos, adicione a água boricada enquanto mexe. A mistura começará a engrossar.",
+      "Continue adicionando água boricada e mexendo até que o slime desgrude da tigela. Depois, amasse com as mãos."
+    ],
+    "tips": "A quantidade de água boricada varia. Adicione aos poucos para não endurecer demais. Guarde em um pote fechado."
+  },
+  {
+    "id": 54,
+    "title": "Picnic de Ursos de Pelúcia",
+    "category": "Imaginação",
+    "ageRange": "2-6 anos",
+    "materials": ["Toalha", "Ursinhos de pelúcia e outros bonecos", "Pratinhos e copinhos de brinquedo", "Lanches de mentirinha (ou de verdade)"],
+    "durationMinutes": 30,
+    "steps": [
+      "Escolha um local no jardim ou na sala para o picnic.",
+      "Peça para a criança convidar todos os seus amigos de pelúcia para a festa.",
+      "Estenda a toalha e arrume os 'convidados' sentados ao redor.",
+      "Sirva comidinhas de brinquedo ou lanches de verdade para as crianças e seus ursinhos.",
+      "Converse com os bonecos, crie diálogos e divirta-se."
+    ],
+    "tips": "Crie convites formais para os ursinhos, tornando a preparação parte da brincadeira."
+  },
+  {
+    "id": 55,
+    "title": "Acerte o Alvo",
+    "category": "Movimento",
+    "ageRange": "4-10 anos",
+    "materials": ["Baldes ou caixas de papelão", "Bolas pequenas, meias enroladas ou saquinhos de areia"],
+    "durationMinutes": 15,
+    "steps": [
+      "Posicione os baldes em diferentes distâncias.",
+      "Atribua uma pontuação para cada balde (os mais distantes valem mais pontos).",
+      "Marque uma linha de arremesso.",
+      "Cada jogador tem um número de chances (ex: 5 arremessos) para tentar acertar as bolas dentro dos alvos.",
+      "Some os pontos no final para ver quem foi o campeão."
+    ],
+    "tips": "Use fita adesiva colorida para decorar os alvos e as linhas de pontuação."
+  },
+  {
+    "id": 56,
+    "title": "Bingo de Sons da Natureza",
+    "category": "Ao Ar Livre",
+    "ageRange": "5+ anos",
+    "materials": ["Cartelas de bingo impressas com imagens (pássaro, vento, folha, água)", "Lápis ou feijões para marcar"],
+    "durationMinutes": 25,
+    "steps": [
+      "Crie e imprima cartelas de bingo com imagens ou palavras que representem sons da natureza.",
+      "Façam um passeio silencioso por um parque ou jardim.",
+      "Toda vez que alguém ouvir um som que está em sua cartela (ex: o canto de um pássaro), marca o quadrado correspondente.",
+      "O primeiro a completar uma linha ou a cartela inteira grita 'Bingo!'."
+    ],
+    "tips": "Essa atividade ajuda a desenvolver a atenção e a escuta ativa."
+  },
+  {
+    "id": 57,
+    "title": "Fantoches de Meia",
+    "category": "Criatividade",
+    "ageRange": "3+ anos",
+    "materials": ["Meias velhas", "Botões", "Lã", "Feltro", "Cola de tecido"],
+    "durationMinutes": 30,
+    "steps": [
+      "Pegue meias velhas que não tenham mais par.",
+      "Use botões para os olhos, lã para o cabelo e pedaços de feltro para a boca, língua ou orelhas.",
+      "Cole os adereços na meia para dar vida ao seu fantoche.",
+      "Depois de prontos, coloque a mão dentro da meia e crie um show de fantoches com diferentes vozes e personalidades."
+    ],
+    "tips": "Construa um 'palco' usando uma caixa de papelão grande com uma janela cortada no meio."
+  },
+  {
+    "id": 58,
+    "title": "Desafio do Avião de Papel",
+    "category": "Movimento",
+    "ageRange": "5+ anos",
+    "materials": ["Folhas de papel", "Fita métrica"],
+    "durationMinutes": 20,
+    "steps": [
+      "Cada participante constrói seu próprio avião de papel. Procurem diferentes modelos na internet para ver qual voa melhor.",
+      "Vão para uma área aberta, como um corredor longo ou um quintal.",
+      "Marque uma linha de lançamento.",
+      "Cada um lança seu avião e mede a distância que ele percorreu.",
+      "Façam várias rodadas para ver qual avião é o campeão de distância ou de tempo no ar."
+    ],
+    "tips": "Decore os aviões antes de começar a competição para identificá-los facilmente."
+  },
+  {
+    "id": 59,
+    "title": "Fazer Sorvete Caseiro de Saquinho",
+    "category": "Culinária",
+    "ageRange": "5+ anos",
+    "materials": ["1 xícara de leite ou creme de leite", "2 colheres de açúcar", "1/2 colher de chá de essência de baunilha", "Gelo", "Sal grosso", "2 sacos plásticos com fecho (1 pequeno, 1 grande)"],
+    "durationMinutes": 15,
+    "steps": [
+      "No saco pequeno, misture o leite, o açúcar e a baunilha. Feche bem, tirando o excesso de ar.",
+      "No saco grande, coloque gelo até a metade e adicione umas 6 colheres de sopa de sal grosso.",
+      "Coloque o saco pequeno dentro do saco grande e feche bem.",
+      "Chacoalhe o saco grande vigorosamente por 5 a 10 minutos. Use luvas, pois fica muito gelado!",
+      "O leite vai congelar e se transformar em sorvete!"
+    ],
+    "tips": "O sal faz a temperatura do gelo cair, o que congela a mistura. É uma ótima aula de ciências!"
+  },
+  {
+    "id": 60,
+    "title": "Cidade com Blocos de Montar",
+    "category": "Imaginação",
+    "ageRange": "4+ anos",
+    "materials": ["Blocos de montar (Lego, etc.)", "Carrinhos", "Bonecos pequenos"],
+    "durationMinutes": 45,
+    "steps": [
+      "Espalhe todos os blocos no chão.",
+      "Comecem a construir uma cidade juntos. Um pode fazer as casas, outro as ruas, outro os prédios altos.",
+      "Criem pontes, parques, lojas e tudo que uma cidade precisa.",
+      "Depois que a cidade estiver pronta, usem carrinhos e bonecos para passear por ela e criar histórias."
+    ],
+    "tips": "Use fita crepe no chão para desenhar as estradas antes de começar a construir os prédios."
+  },
+  {
+    "id": 61,
+    "title": "Batata Quente",
+    "category": "Movimento",
+    "ageRange": "3-7 anos",
+    "materials": ["Bola ou qualquer objeto que possa ser passado de mão em mão (a 'batata')"],
+    "durationMinutes": 10,
+    "steps": [
+      "Os jogadores sentam-se em círculo.",
+      "Uma pessoa fica de fora, de costas para o círculo, e canta: 'Batata quente, quente, quente...'",
+      "Enquanto isso, os jogadores no círculo passam a 'batata' o mais rápido possível.",
+      "A pessoa que está cantando grita 'Queimou!' a qualquer momento.",
+      "Quem estiver com a batata na mão nesse momento, sai do jogo.",
+      "O último a sobrar é o vencedor."
+    ],
+    "tips": "Use uma música tocando e pause aleatoriamente. Quem estiver com o objeto quando a música parar, 'queima'."
+  },
+  {
+    "id": 62,
+    "title": "Carimbo com Legumes",
+    "category": "Criatividade",
+    "ageRange": "3-8 anos",
+    "materials": ["Legumes e frutas firmes (batata, cenoura, maçã)", "Tinta guache", "Papel"],
+    "durationMinutes": 25,
+    "steps": [
+      "Um adulto corta os legumes ao meio ou em formatos específicos (estrela, coração).",
+      "A superfície cortada do legume será o carimbo.",
+      "Mergulhe o carimbo na tinta e pressione sobre o papel para criar padrões e desenhos.",
+      "Explore os diferentes formatos que cada legume pode criar."
+    ],
+    "tips": "Quiabo e pimentão, quando cortados, já têm formatos naturais de flor e estrela."
+  },
+  {
+    "id": 63,
+    "title": "Descubra o Cheiro",
+    "category": "Aprendizagem",
+    "ageRange": "4-8 anos",
+    "materials": ["Potes pequenos com tampa (furar as tampas)", "Itens com cheiros distintos (café, cravo, canela, hortelã, casca de laranja)"],
+    "durationMinutes": 15,
+    "steps": [
+      "Coloque cada item em um pote separado, sem que a criança veja.",
+      "A criança deve cheirar cada pote e tentar adivinhar o que tem dentro.",
+      "Converse sobre os cheiros: é doce, azedo, forte, suave?"
+    ],
+    "tips": "Use algodão embebido em essências (baunilha, lavanda) para ampliar a variedade de cheiros."
+  },
+  {
+    "id": 64,
+    "title": "Elefante Colorido",
+    "category": "Movimento",
+    "ageRange": "3-6 anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 10,
+    "steps": [
+      "Um jogador é o mestre e fica de frente para os outros, a uma certa distância.",
+      "O mestre grita: 'Elefante colorido!'.",
+      "Os outros respondem: 'Que cor?'.",
+      "O mestre escolhe uma cor, por exemplo: 'Azul!'.",
+      "Os jogadores devem correr e tocar em algo da cor azul antes que o mestre os pegue.",
+      "Quem for pego antes de tocar na cor, se torna o próximo mestre."
+    ],
+    "tips": "Brinque em um ambiente com bastante variedade de cores para tornar o jogo mais dinâmico."
+  },
+  {
+    "id": 65,
+    "title": "Jornal em Família",
+    "category": "Imaginação",
+    "ageRange": "7+ anos",
+    "materials": ["Folhas de papel grandes", "Canetas", "Revistas para recortar fotos"],
+    "durationMinutes": 45,
+    "steps": [
+      "Finjam que vocês são repórteres e vão criar a primeira edição do jornal da família.",
+      "Definam as seções: Notícias da Casa (ex: 'Planta nova ganha um novo vaso'), Entrevistas (entreviste a vovó), Esportes (a última partida de futebol no quintal), Classificados (troca-se um brinquedo).",
+      "Cada um escreve uma matéria. Usem fotos reais ou recortes de revistas para ilustrar.",
+      "Depois de pronto, leiam o jornal em voz alta para toda a família."
+    ],
+    "tips": "Dê um nome divertido para o jornal, como 'A Gazeta da Família Silva'."
+  },
+  {
+    "id": 66,
+    "title": "Encontre o Par de Meias",
+    "category": "Aprendizagem",
+    "ageRange": "2-5 anos",
+    "materials": ["Vários pares de meias de cores e padrões diferentes"],
+    "durationMinutes": 10,
+    "steps": [
+      "Pegue várias meias e desemparelhe todas, espalhando-as pelo chão.",
+      "Peça para a criança encontrar os pares corretos.",
+      "Depois de encontrar um par, ela deve tentar enrolá-los juntos.",
+      "É uma forma lúdica de ensinar sobre cores, padrões e organização."
+    ],
+    "tips": "Transforme em uma competição contra o tempo para ver quantos pares a criança consegue formar em um minuto."
+  },
+  {
+    "id": 67,
+    "title": "Seu Mestre Mandou",
+    "category": "Movimento",
+    "ageRange": "3-7 anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 15,
+    "steps": [
+      "Um jogador é o 'mestre'.",
+      "O mestre dá ordens aos outros jogadores, sempre começando com a frase 'Seu mestre mandou...'",
+      "Exemplos: 'Seu mestre mandou pular num pé só', 'Seu mestre mandou imitar um macaco'.",
+      "Os jogadores só devem obedecer se a frase começar com 'Seu mestre mandou'. Se o mestre der uma ordem sem essa introdução (ex: 'Pulem!'), quem obedecer, erra e sai da rodada.",
+      "O último a permanecer vence e se torna o novo mestre."
+    ],
+    "tips": "O mestre deve dar os comandos cada vez mais rápido para aumentar o desafio."
+  },
+  {
+    "id": 68,
+    "title": "Decoração de Biscoitos",
+    "category": "Culinária",
+    "ageRange": "4+ anos",
+    "materials": ["Biscoitos tipo maisena ou amanteigados", "Glacê colorido (comprado pronto ou feito em casa)", "Confeitos diversos"],
+    "durationMinutes": 30,
+    "steps": [
+      "Forre uma mesa com papel manteiga.",
+      "Coloque os glacês e confeitos em potinhos para facilitar o acesso.",
+      "Dê alguns biscoitos para cada participante.",
+      "A criatividade é livre! Deixe que cada um decore seus biscoitos como quiser, criando desenhos, rostos ou apenas misturando cores.",
+      "Depois de decorar, espere o glacê secar um pouco antes de comer."
+    ],
+    "tips": "Use sacos de confeitar ou saquinhos plásticos com um furinho na ponta para aplicar o glacê com mais precisão."
+  },
+  {
+    "id": 69,
+    "title": "Caça ao Tesouro com Pistas",
+    "category": "Aprendizagem",
+    "ageRange": "6+ anos",
+    "materials": ["Papel", "Caneta", "Um 'tesouro' (um chocolate, um brinquedo novo)"],
+    "durationMinutes": 30,
+    "steps": [
+      "Esconda o tesouro em algum lugar da casa.",
+      "Crie uma série de pistas em forma de charadas ou enigmas. Cada pista leva à próxima.",
+      "Exemplo de pista 1 (entregue na mão da criança): 'Sou gelada e guardo o seu suco. A próxima pista está dentro de mim'. A criança vai até a geladeira.",
+      "Na geladeira, ela encontra a pista 2: 'Tenho muitos livros e histórias para contar'. Ela vai até a estante.",
+      "A última pista leva ao tesouro."
+    ],
+    "tips": "Adapte a dificuldade das charadas à idade das crianças."
+  },
+  {
+    "id": 70,
+    "title": "Futebol de Dedo",
+    "category": "Movimento",
+    "ageRange": "6+ anos",
+    "materials": ["Uma mesa", "Uma bolinha de papel ou um botão", "Dois jogadores"],
+    "durationMinutes": 15,
+    "steps": [
+      "Cada jogador usa apenas o dedo indicador e o médio, como se fossem as pernas de um jogador.",
+      "O objetivo é dar 'petiscos' na bolinha de papel para fazê-la cruzar a borda da mesa do adversário, marcando um 'gol'.",
+      "Cada jogador tem direito a um toque por vez.",
+      "Combine o número de gols para terminar a partida."
+    ],
+    "tips": "Use caixinhas de fósforos como traves para dificultar o gol."
+  },
+  {
+    "id": 71,
+    "title": "Andar sobre a Linha",
+    "category": "Movimento",
+    "ageRange": "2-5 anos",
+    "materials": ["Fita crepe colorida"],
+    "durationMinutes": 10,
+    "steps": [
+      "Use a fita crepe para criar linhas no chão.",
+      "Faça linhas retas, ziguezagues e curvas.",
+      "O desafio para a criança é andar exatamente sobre a linha, um pé na frente do outro, sem se desequilibrar.",
+      "É um ótimo exercício para o equilíbrio e a concentração."
+    ],
+    "tips": "Peça para a criança andar de costas sobre a linha ou carregar um objeto nas mãos para aumentar a dificuldade."
+  },
+  {
+    "id": 72,
+    "title": "História Maluca com 3 Palavras",
+    "category": "Imaginação",
+    "ageRange": "6+ anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 15,
+    "steps": [
+      "O primeiro jogador pede para os outros três jogadores dizerem uma palavra cada um (ex: 'abacaxi', 'foguete', 'bigode').",
+      "Com essas três palavras aleatórias, o primeiro jogador deve começar uma história que as inclua.",
+      "Em seguida, é a vez do próximo jogador pedir três novas palavras e continuar a história de onde o anterior parou, ou começar uma nova."
+    ],
+    "tips": "Quanto mais aleatórias e desconexas as palavras, mais engraçada e criativa a história se torna."
+  },
+  {
+    "id": 73,
+    "title": "Plantar Feijão no Algodão",
+    "category": "Aprendizagem",
+    "ageRange": "3-8 anos",
+    "materials": ["Copo plástico transparente", "Algodão", "Grãos de feijão", "Água"],
+    "durationMinutes": 10,
+    "steps": [
+      "Forre o fundo do copo plástico com uma camada de algodão.",
+      "Coloque alguns grãos de feijão sobre o algodão.",
+      "Umedeça bem o algodão com água, sem encharcar.",
+      "Coloque o copo em um local que receba luz solar.",
+      "Peça para a criança observar o copo todos os dias e regar um pouco sempre que o algodão estiver seco.",
+      "Em poucos dias, o feijão começará a germinar. Acompanhem o crescimento da plantinha."
+    ],
+    "tips": "Faça um 'diário de crescimento' com desenhos de como a planta está a cada dia."
+  },
+  {
+    "id": 74,
+    "title": "Pular Corda",
+    "category": "Movimento",
+    "ageRange": "6+ anos",
+    "materials": ["Corda"],
+    "durationMinutes": 20,
+    "steps": [
+      "Comece com o básico: pular com os dois pés, depois alternando os pés.",
+      "Se tiver 3 pessoas, duas podem bater a corda enquanto a terceira pula.",
+      "Cantem músicas tradicionais de pular corda, como 'Salada, saladinha'.",
+      "Aumentem a velocidade da corda (o 'foguinho') para um desafio extra."
+    ],
+    "tips": "Pular corda é um excelente exercício cardiovascular. Comece devagar para pegar o ritmo."
+  },
+  {
+    "id": 75,
+    "title": "Montar um Terrário",
+    "category": "Criatividade",
+    "ageRange": "6+ anos",
+    "materials": ["Pote de vidro grande com tampa", "Cascalho", "Carvão ativado", "Terra", "Mudas de plantas pequenas (suculentas, musgo)"],
+    "durationMinutes": 30,
+    "steps": [
+      "Coloque uma camada de cascalho no fundo do pote (para drenagem).",
+      "Adicione uma fina camada de carvão ativado por cima (para filtrar e evitar odores).",
+      "Complete com uma boa camada de terra.",
+      "Faça pequenos buracos e plante as mudas com cuidado.",
+      "Decore com pedrinhas ou pequenas miniaturas.",
+      "Regue um pouco e feche o pote. Um mini ecossistema foi criado!"
+    ],
+    "tips": "Terrários fechados criam seu próprio ciclo de água e precisam ser regados raramente. Coloque em um local com luz indireta."
+  },
+  {
+    "id": 76,
+    "title": "Adivinhar o Filme com Emojis",
+    "category": "Imaginação",
+    "ageRange": "8+ anos",
+    "materials": ["Celular ou papel e caneta"],
+    "durationMinutes": 20,
+    "steps": [
+      "Um jogador pensa em um título de filme e o representa usando apenas emojis.",
+      "Ele envia a sequência de emojis para o grupo no WhatsApp ou mostra em um papel.",
+      "Os outros jogadores tentam adivinhar qual é o filme.",
+      "Exemplo: 👑🦁 -> O Rei Leão. 🕷️👨 -> Homem-Aranha.",
+      "Quem adivinhar, escolhe o próximo filme."
+    ],
+    "tips": "Comece com filmes infantis bem conhecidos para facilitar."
+  },
+  {
+    "id": 77,
+    "title": "Oficina de Pipas",
+    "category": "Ao Ar Livre",
+    "ageRange": "7+ anos",
+    "materials": ["2 varetas de bambu ou de palha de coqueiro", "Papel de seda", "Linha", "Cola", "Tesoura", "Fita adesiva", "Retalhos de pano para a rabiola"],
+    "durationMinutes": 45,
+    "steps": [
+      "Cruze as duas varetas (uma ligeiramente menor que a outra) e amarre-as no centro com a linha.",
+      "Passe a linha ao redor das quatro pontas das varetas para formar a armação (o 'esqueleto') da pipa.",
+      "Coloque a armação sobre o papel de seda e corte o papel com uma margem de 2 cm.",
+      "Dobre as margens do papel sobre a linha e cole.",
+      "Faça o 'estirante' (a linha que prende na pipa para voar) e amarre a rabiola.",
+      "Vá para um local aberto e com vento para empinar sua pipa."
+    ],
+    "tips": "Atenção: nunca solte pipa perto de fios elétricos. Use linhas de algodão, nunca cerol."
+  },
+  {
+    "id": 78,
+    "title": "Biscoitos Amanteigados",
+    "category": "Culinária",
+    "ageRange": "5+ anos",
+    "materials": ["200g de manteiga sem sal em temperatura ambiente", "1 xícara de açúcar", "1 ovo", "1 colher de chá de essência de baunilha", "2 e 1/2 xícaras de farinha de trigo", "Cortadores de biscoito"],
+    "durationMinutes": 60,
+    "steps": [
+      "Bata a manteiga e o açúcar até formar um creme claro.",
+      "Adicione o ovo e a baunilha e misture.",
+      "Acrescente a farinha aos poucos e amasse com as mãos até formar uma massa que não grude.",
+      "Abra a massa com um rolo e deixe as crianças usarem os cortadores para fazer os biscoitos.",
+      "Asse em forno pré-aquecido a 180°C por cerca de 15 minutos ou até as bordas dourarem."
+    ],
+    "tips": "A massa pode ser gelada por 30 minutos antes de abrir, o que a torna mais fácil de manusear."
+  },
+  {
+    "id": 79,
+    "title": "Eu espio com meu olhinho...",
+    "category": "Aprendizagem",
+    "ageRange": "3-7 anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 10,
+    "steps": [
+      "Um jogador escolhe um objeto que está visível para todos, mas não conta qual é.",
+      "Ele começa o jogo dizendo: 'Eu espio com meu olhinho... uma coisa da cor [nome da cor]'.",
+      "Os outros jogadores olham ao redor e tentam adivinhar qual é o objeto daquela cor.",
+      "Ex: Se o jogador escolheu uma almofada vermelha, ele diz '...uma coisa da cor vermelha'.",
+      "Quem acertar o objeto, é o próximo a 'espiar'."
+    ],
+    "tips": "Para crianças mais velhas, em vez da cor, use a primeira letra do objeto (ex: '...uma coisa que começa com a letra C')."
+  },
+  {
+    "id": 80,
+    "title": "Labirinto de Fita Crepe",
+    "category": "Movimento",
+    "ageRange": "3-8 anos",
+    "materials": ["Rolo de fita crepe", "Um corredor"],
+    "durationMinutes": 15,
+    "steps": [
+      "Em um corredor, cole pedaços de fita crepe de uma parede a outra, em diferentes alturas e ângulos, como se fossem raios laser.",
+      "Crie um labirinto de fitas.",
+      "O desafio para a criança é atravessar o corredor sem tocar em nenhuma das fitas.",
+      "Ela terá que passar por cima, por baixo e se esgueirar. É uma missão de espião!"
+    ],
+    "tips": "Coloque um 'tesouro' no final do corredor como recompensa pela missão bem-sucedida."
+  },
+  {
+    "id": 81,
+    "title": "Show de Talentos em Família",
+    "category": "Imaginação",
+    "ageRange": "Todas as idades",
+    "materials": ["O que for necessário para o talento de cada um (instrumento musical, fantasia, etc.)"],
+    "durationMinutes": 45,
+    "steps": [
+      "Anuncie que haverá um grande show de talentos em casa. Dê um tempo para todos prepararem seus números.",
+      "Cada membro da família (ou dupla) deve apresentar um talento: cantar uma música, fazer um truque de mágica, contar uma piada, dançar, fazer uma cena de teatro.",
+      "Prepare um 'palco' na sala e organize uma plateia com os outros membros da família.",
+      "Aplauda muito cada apresentação. O importante é a diversão e a coragem de se apresentar."
+    ],
+    "tips": "Crie um prêmio simbólico para 'O Mais Engraçado', 'O Mais Criativo', etc., para que todos se sintam vencedores."
+  },
+  {
+    "id": 82,
+    "title": "Máscaras de Prato de Papel",
+    "category": "Criatividade",
+    "ageRange": "3-7 anos",
+    "materials": ["Pratos de papel", "Tesoura", "Canetinhas ou tinta", "Palitos de picolé", "Cola", "Elástico ou barbante"],
+    "durationMinutes": 30,
+    "steps": [
+      "Corte um prato de papel ao meio. Cada metade pode ser uma máscara.",
+      "Faça os furos para os olhos.",
+      "Deixe a criança decorar a máscara para que se pareça com um animal, um super-herói ou o que ela quiser.",
+      "Cole um palito de picolé na lateral para segurar a máscara, ou fure as laterais e amarre um elástico."
+    ],
+    "tips": "Use outros materiais para decorar, como penas, glitter e pedaços de lã."
+  },
+  {
+    "id": 83,
+    "title": "Corrida do Ovo na Colher",
+    "category": "Movimento",
+    "ageRange": "5+ anos",
+    "materials": ["Colheres", "Ovos cozidos (para evitar sujeira) ou bolinhas de pingue-pongue"],
+    "durationMinutes": 10,
+    "steps": [
+      "Marque uma linha de partida e uma de chegada.",
+      "Cada participante segura uma colher com um ovo (ou bolinha) na ponta.",
+      "Ao sinal, eles devem andar o mais rápido possível até a linha de chegada sem deixar o ovo cair.",
+      "Não é permitido segurar o ovo com a outra mão.",
+      "Quem derrubar o ovo, tem que voltar para o início."
+    ],
+    "tips": "Crie um percurso com pequenos obstáculos para aumentar a dificuldade."
+  },
+  {
+    "id": 84,
+    "title": "Mapa do Tesouro do Bairro",
+    "category": "Ao Ar Livre",
+    "ageRange": "7+ anos",
+    "materials": ["Papel", "Caneta", "Uma 'recompensa'"],
+    "durationMinutes": 45,
+    "steps": [
+      "Desenhe um mapa simples da sua rua ou do seu bairro, destacando pontos de referência (uma árvore grande, o parquinho, a padaria).",
+      "Marque um 'X' no local do tesouro (pode ser um sorvete na padaria, por exemplo).",
+      "Dê o mapa para a criança e façam uma caminhada juntos, seguindo as indicações do mapa.",
+      "É uma aventura emocionante para explorar a vizinhança."
+    ],
+    "tips": "Para um visual mais autêntico, amasse o papel e molhe as bordas com um pouco de café para parecer um mapa antigo."
+  },
+  {
+    "id": 85,
+    "title": "Jogo da Velha Humano",
+    "category": "Movimento",
+    "ageRange": "5+ anos",
+    "materials": ["Fita crepe ou giz", "4 objetos iguais para cada time (ex: 4 almofadas azuis e 4 vermelhas)"],
+    "durationMinutes": 10,
+    "steps": [
+      "Desenhe um grande jogo da velha no chão com a fita ou o giz.",
+      "Divida os jogadores em dois times: 'X' e 'O'. Dê os objetos correspondentes para cada time.",
+      "Os jogadores se posicionam a uma certa distância do tabuleiro.",
+      "Um jogador de cada time corre e coloca sua peça em um dos quadrados.",
+      "Eles voltam e o próximo jogador da equipe faz o mesmo.",
+      "O objetivo é formar uma linha de três peças antes do time adversário."
+    ],
+    "tips": "Combine que os jogadores só podem correr quando o colega de equipe que jogou antes voltar e bater na sua mão."
+  },
+  {
+    "id": 86,
+    "title": "Verdade ou Desafio?",
+    "category": "Imaginação",
+    "ageRange": "8+ anos",
+    "materials": ["Nenhum (ou uma garrafa para girar)"],
+    "durationMinutes": 20,
+    "steps": [
+      "Os jogadores sentam-se em círculo.",
+      "Girem uma garrafa no centro. A pessoa para quem o fundo da garrafa apontar pergunta para quem a ponta apontar: 'Verdade ou desafio?'.",
+      "Se a pessoa escolher 'Verdade', ela deve responder a uma pergunta sinceramente.",
+      "Se escolher 'Desafio', ela deve cumprir um desafio proposto pelo outro jogador.",
+      "Os desafios e perguntas devem ser leves e apropriados para a idade."
+    ],
+    "tips": "Prepare alguns desafios e perguntas de antemão para o jogo não parar. Exemplos de desafios: 'imite sua celebridade favorita', 'cante o refrão de uma música'. Exemplo de perguntas: 'qual seu maior sonho?', 'qual a coisa mais engraçada que já te aconteceu?'."
+  },
+  {
+    "id": 87,
+    "title": "Foguete de Garrafa PET",
+    "category": "Aprendizagem",
+    "ageRange": "7+ anos",
+    "materials": ["Garrafa PET", "Rolha", "Bomba de encher pneu de bicicleta com agulha", "Água", "Cartolina para as aletas"],
+    "durationMinutes": 30,
+    "steps": [
+      "Decore a garrafa PET como um foguete, colando aletas de cartolina na base.",
+      "Encha cerca de 1/3 da garrafa com água.",
+      "Fure a rolha com a agulha da bomba e feche bem a boca da garrafa com ela.",
+      "Em uma área externa, vire o foguete de cabeça para baixo e comece a bombear ar para dentro da garrafa.",
+      "A pressão vai aumentar até que a rolha seja expelida e o foguete seja lançado para o alto pela força da água."
+    ],
+    "tips": "Esta é uma demonstração da terceira lei de Newton (ação e reação). A supervisão de um adulto é indispensável."
+  },
+  {
+    "id": 88,
+    "title": "Jokenpô Gigante",
+    "category": "Movimento",
+    "ageRange": "4+ anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 10,
+    "steps": [
+      "É o clássico 'Pedra, Papel e Tesoura', mas usando o corpo todo.",
+      "Combine os sinais: Pedra (ficar agachado e encolhido), Papel (ficar de pé com os braços abertos), Tesoura (ficar de pé com as pernas abertas e os braços formando um 'X').",
+      "Os jogadores ficam de costas um para o outro, dão três pulos e, no terceiro, viram-se fazendo um dos sinais.",
+      "As regras são as mesmas: pedra quebra a tesoura, tesoura corta o papel, papel embrulha a pedra."
+    ],
+    "tips": "Jogue em formato de torneio, com os vencedores de cada dupla se enfrentando."
+  },
+  {
+    "id": 89,
+    "title": "Noite do Cinema em Casa",
+    "category": "Imaginação",
+    "ageRange": "Todas as idades",
+    "materials": ["Filme", "Pipoca", "Guloseimas", "Cobertores e almofadas"],
+    "durationMinutes": 120,
+    "steps": [
+      "Façam uma votação para escolher o filme que todos querem assistir.",
+      "Preparem a sala: apaguem as luzes, fechem as cortinas, espalhem almofadas e cobertores.",
+      "Estourem a pipoca e preparem outras guloseimas.",
+      "Crie 'ingressos' e entregue para cada membro da família antes de começar a sessão.",
+      "Desliguem os celulares e aproveitem o filme juntos."
+    ],
+    "tips": "Construa uma grande 'cama' na sala com colchões e edredons para uma experiência ainda mais aconchegante."
+  },
+  {
+    "id": 90,
+    "title": "Sanduíche Monstruoso",
+    "category": "Culinária",
+    "ageRange": "4-8 anos",
+    "materials": ["Pão de forma", "Recheios diversos (queijo, presunto, patê)", "Azeitonas, tomate cereja, cenoura ralada, alface"],
+    "durationMinutes": 20,
+    "steps": [
+      "Prepare sanduíches simples.",
+      "O desafio é transformar cada sanduíche em um monstro ou em um rosto divertido.",
+      "Use rodelas de azeitona para os olhos, um pedaço de tomate para a boca, cenoura ralada para o cabelo e folhas de alface para a língua.",
+      "Use cortadores para dar formatos diferentes ao pão."
+    ],
+    "tips": "Tire fotos das criações antes de comê-las!"
+  },
+  {
+    "id": 91,
+    "title": "Transferir Água com Esponja",
+    "category": "Movimento",
+    "ageRange": "3-6 anos",
+    "materials": ["Dois baldes", "Uma esponja grande", "Água"],
+    "durationMinutes": 15,
+    "steps": [
+      "Encha um balde com água e deixe o outro vazio a uma certa distância.",
+      "A criança deve mergulhar a esponja no balde cheio, correr até o balde vazio e espremer a água dentro dele.",
+      "O objetivo é transferir o máximo de água possível de um balde para o outro em um tempo determinado.",
+      "É uma brincadeira refrescante, ideal para dias quentes."
+    ],
+    "tips": "Faça uma competição entre duas crianças ou equipes para ver quem transfere a água mais rápido."
+  },
+  {
+    "id": 92,
+    "title": "Quem ri primeiro, perde",
+    "category": "Imaginação",
+    "ageRange": "6+ anos",
+    "materials": ["Nenhum"],
+    "durationMinutes": 10,
+    "steps": [
+      "Dois jogadores se sentam um de frente para o outro e se encaram.",
+      "O objetivo é fazer o adversário rir, sem poder tocá-lo.",
+      "Vale fazer caretas, contar piadas sem graça, fazer sons estranhos... qualquer coisa para arrancar uma risada.",
+      "O primeiro que rir, perde a rodada."
+    ],
+    "tips": "Uma variação é tentar não rir enquanto os outros jogadores (a 'plateia') tentam te fazer rir."
+  },
+  {
+    "id": 93,
+    "title": "Lançamento de Foguetes de Canudo",
+    "category": "Criatividade",
+    "ageRange": "5-10 anos",
+    "materials": ["Papel", "Canudos (um mais fino e um mais grosso)", "Fita adesiva", "Tesoura"],
+    "durationMinutes": 20,
+    "steps": [
+      "Corte um retângulo de papel, enrole-o em volta do canudo mais grosso e prenda com fita adesiva para fazer o corpo do foguete.",
+      "Dobre e feche uma das pontas do corpo do foguete para vedar a passagem de ar.",
+      "Desenhe e recorte aletas e um cone para o topo e cole no corpo do foguete.",
+      "Para lançar, encaixe o foguete no canudo mais fino e assopre com força.",
+      "Veja quem consegue lançar o foguete mais longe."
+    ],
+    "tips": "Experimente diferentes tamanhos e formatos de foguetes para ver como isso afeta o voo."
+  },
+  {
+    "id": 94,
+    "title": "Escavação de Fósseis de Gelo",
+    "category": "Aprendizagem",
+    "ageRange": "3-7 anos",
+    "materials": ["Brinquedos pequenos de plástico (dinossauros, por exemplo)", "Recipiente grande", "Água", "Ferramentas de brinquedo, sal e água morna"],
+    "durationMinutes": 30,
+    "steps": [
+      "Coloque os brinquedos no recipiente, cubra com água e leve ao congelador até formar um grande bloco de gelo.",
+      "Entregue o bloco de gelo para a criança e explique que ela é uma paleontóloga que descobriu fósseis congelados.",
+      "Ofereça ferramentas para a 'escavação': um borrifador com água morna, um pouco de sal para ajudar a derreter e colheres ou martelinhos de brinquedo para quebrar o gelo.",
+      "A criança se diverte enquanto aprende sobre os estados da água."
+    ],
+    "tips": "Congele em camadas para que os brinquedos fiquem espalhados em diferentes profundidades no gelo."
+  },
+  {
+    "id": 95,
+    "title": "Cama de Gato",
+    "category": "Movimento",
+    "ageRange": "7+ anos",
+    "materials": ["Um pedaço de barbante com cerca de 1,5m, com as pontas amarradas"],
+    "durationMinutes": 15,
+    "steps": [
+      "A Cama de Gato é um jogo de passar figuras de barbante de um jogador para o outro.",
+      "Começa com uma pessoa criando a figura inicial, laçando o barbante nas duas mãos.",
+      "O segundo jogador, então, usa seus dedos para pegar o barbante e formar uma nova figura, transferindo-o para suas mãos.",
+      "O jogo continua com os jogadores passando as figuras um para o outro.",
+      "Existem dezenas de movimentos e figuras possíveis. Procure tutoriais online para aprender os básicos."
+    ],
+    "tips": "É um jogo que exige concentração, coordenação e delicadeza nos movimentos."
+  },
+  {
+    "id": 96,
+    "title": "Escultura com Palitos e Jujubas",
+    "category": "Criatividade",
+    "ageRange": "4-9 anos",
+    "materials": ["Palitos de dente", "Jujubas ou marshmallows pequenos"],
+    "durationMinutes": 25,
+    "steps": [
+      "Use as jujubas como 'conectores' e os palitos como 'vigas'.",
+      "Desafie as crianças a construírem estruturas tridimensionais, como cubos, pirâmides ou até mesmo edifícios complexos.",
+      "É uma forma divertida de aprender conceitos básicos de geometria e engenharia.",
+      "No final, a melhor parte: pode-se comer a escultura!"
+    ],
+    "tips": "Tente construir a estrutura mais alta possível que consiga ficar de pé sozinha."
+  },
+  {
+    "id": 97,
+    "title": "Academia em Casa",
+    "category": "Movimento",
+    "ageRange": "Todas as idades",
+    "materials": ["Música animada", "Garrafas de água como pesos (opcional)"],
+    "durationMinutes": 20,
+    "steps": [
+      "Um adulto ou uma criança mais velha pode ser o 'instrutor'.",
+      "O instrutor lidera uma série de exercícios divertidos e simples: polichinelos, corrida no lugar, agachamentos, imitar animais (pulo do sapo, andar do caranguejo).",
+      "Coloque uma música bem animada para dar energia.",
+      "Termine com uma sessão de alongamento e relaxamento."
+    ],
+    "tips": "O foco é se movimentar e se divertir, não a perfeição dos exercícios. Riam muito e incentivem uns aos outros."
+  },
+  {
+    "id": 98,
+    "title": "Lava-Rápido de Brinquedos",
+    "category": "Ao Ar Livre",
+    "ageRange": "2-6 anos",
+    "materials": ["Brinquedos de plástico que possam molhar (carrinhos, bonecos)", "Bacia com água e sabão", "Esponjas", "Escovinhas", "Toalhas"],
+    "durationMinutes": 25,
+    "steps": [
+      "Diga que é dia de faxina e todos os brinquedos precisam de um banho.",
+      "Monte um 'lava-rápido' no quintal ou em uma varanda.",
+      "A criança deve pegar os brinquedos 'sujos', ensaboar, esfregar com a esponja e a escovinha, e depois enxaguar.",
+      "Por fim, seque cada brinquedo com uma toalha.",
+      "É uma forma lúdica de ensinar sobre higiene e organização."
+    ],
+    "tips": "Use um borrifador com água para a parte do 'enxágue', as crianças adoram!"
+  },
+  {
+    "id": 99,
+    "title": "Karaokê em Família",
+    "category": "Imaginação",
+    "ageRange": "Todas as idades",
+    "materials": ["Computador ou Smart TV com acesso ao YouTube", "Escova de cabelo ou outro objeto para servir de microfone"],
+    "durationMinutes": 45,
+    "steps": [
+      "Procure no YouTube por 'karaokê' seguido do nome da música que vocês gostam.",
+      "Existem milhares de vídeos com a letra da música na tela.",
+      "Façam uma lista de músicas que todos conhecem e gostam.",
+      "Cantem sozinhos, em duplas ou todos juntos.",
+      "Não se preocupe em ser afinado, o importante é soltar a voz e se divertir."
+    ],
+    "tips": "Use uma lanterna colorida para criar um efeito de 'luz de palco' e deixar o ambiente mais imersivo."
+  },
+  {
+    "id": 100,
+    "title": "Construir um Carrinho de Rolimã",
+    "category": "Ao Ar Livre",
+    "ageRange": "8+ anos",
+    "materials": ["Tábua de madeira resistente", "4 rolimãs (rolamentos de aço)", "Parafusos e porcas", "Corda para freio e direção", "Ferramentas (furadeira, chave de boca)"],
+    "durationMinutes": 90,
+    "steps": [
+      "Esta é uma atividade clássica que exige a ajuda e supervisão total de um adulto.",
+      "Fixe dois rolimãs em um eixo traseiro e dois em um eixo dianteiro móvel (para a direção).",
+      "Prenda os eixos na tábua de madeira.",
+      "Amarre uma corda no eixo dianteiro para poder virar o carrinho.",
+      "Encontre uma ladeira suave e sem movimento de carros para testar. Use sempre capacete e equipamentos de segurança.",
+      "A construção do carrinho já é uma grande parte da diversão."
+    ],
+    "tips": "Pinte e personalize o carrinho antes de sair para a primeira corrida. É um projeto que cria memórias duradouras."
   }
 ]

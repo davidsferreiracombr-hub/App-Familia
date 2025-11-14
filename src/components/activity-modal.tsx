@@ -14,7 +14,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Heart, Printer } from "lucide-react";
+import { Heart } from "lucide-react";
 
 interface ActivityModalProps {
   activity: Brincadeira | null;
@@ -44,14 +44,10 @@ export function ActivityModal({ activity, onClose }: ActivityModalProps) {
     });
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
     <Dialog open={!!activity} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col">
-        <div className="printable-content overflow-y-auto p-1 pr-4">
+        <div className="overflow-y-auto p-1 pr-4">
           <DialogHeader className="pr-10">
             <DialogTitle className="text-3xl font-headline">{activity.title}</DialogTitle>
             <DialogDescription className="flex items-center flex-wrap gap-2 pt-2">
@@ -91,14 +87,10 @@ export function ActivityModal({ activity, onClose }: ActivityModalProps) {
           </div>
         </div>
 
-        <DialogFooter className="mt-auto pt-4 border-t no-print">
+        <DialogFooter className="mt-auto pt-4 border-t">
           <Button variant={isFavorited ? "default" : "outline"} onClick={handleFavoriteClick}>
             <Heart className={`mr-2 h-4 w-4 ${isFavorited ? 'fill-current' : ''}`} />
             {isFavorited ? "Favoritado" : "Favoritar"}
-          </Button>
-          <Button variant="outline" onClick={handlePrint}>
-            <Printer className="mr-2 h-4 w-4" />
-            Imprimir
           </Button>
         </DialogFooter>
       </DialogContent>
