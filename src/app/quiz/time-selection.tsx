@@ -9,10 +9,10 @@ interface TimeSelectionProps {
 }
 
 const timeOptions = [
+    { time: 5, label: "5 Segundos", description: "Desafio extra rápido!" },
     { time: 10, label: "10 Segundos", description: "Ritmo rápido e dinâmico." },
     { time: 20, label: "20 Segundos", description: "Tempo padrão para pensar." },
     { time: 30, label: "30 Segundos", description: "Mais tempo para refletir." },
-    { time: 0, label: "Sem Tempo", description: "Jogue no seu próprio ritmo." },
 ];
 
 export function TimeSelection({ onTimeSelect }: TimeSelectionProps) {
