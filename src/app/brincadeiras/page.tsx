@@ -78,9 +78,11 @@ export default function BrincadeirasPage() {
       <div className="min-h-screen bg-background text-foreground font-body">
         <div className="container mx-auto px-4 py-8">
           <header className="relative flex justify-between items-center mb-8">
-             <Link href="/home" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
-              <ArrowLeft className="w-5 h-5" />
-              <span>Voltar</span>
+             <Link href="/home" passHref>
+                <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
+                    <ArrowLeft className="w-5 h-5" />
+                    Voltar
+                </Button>
             </Link>
             <div className="text-center absolute left-1/2 -translate-x-1/2">
               <h1 className="text-2xl font-bold font-headline text-foreground">

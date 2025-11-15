@@ -9,6 +9,7 @@ import { CategorySelection } from './category-selection';
 import { GameScreen } from './game-screen';
 import { ResultsScreen } from './results-screen';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 const categories: QuizCategory[] = quizData.categories;
 
@@ -19,8 +20,7 @@ export default function QuizPage() {
 
   const handleCategorySelect = (category: QuizCategory) => {
     const shuffledQuestions = [...category.questions].sort(() => 0.5 - Math.random());
-    // Using all 30 questions now
-    setSelectedCategory({ ...category, questions: shuffledQuestions });
+    setSelectedCategory({ ...category, questions: shuffledQuestions.slice(0, 30) });
     setGameState('playing');
     setScore(0);
   };
@@ -50,10 +50,12 @@ export default function QuizPage() {
         {gameState === 'intro' ? (
            <div className="w-full max-w-4xl mx-auto">
              <header className="relative flex justify-center items-center my-8 h-10 px-4">
-               <Link href="/home" className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
-                 <ArrowLeft className="w-5 h-5" />
-                 Voltar
-               </Link>
+                <Link href="/home" passHref>
+                    <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                        <ArrowLeft className="w-5 h-5" />
+                        Voltar
+                    </Button>
+                </Link>
              </header>
               <CategorySelection categories={categories} onSelectCategory={handleCategorySelect} />
            </div>

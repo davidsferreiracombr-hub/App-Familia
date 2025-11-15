@@ -6,7 +6,7 @@ import type { Brincadeira } from '@/types';
 import { ActivityCard } from '@/components/activity-card';
 import { ActivityModal } from '@/components/activity-modal';
 import Link from 'next/link';
-import { ArrowLeft, Heart, Ghost } from 'lucide-react';
+import { ArrowLeft, Heart } from 'lucide-react';
 import { BackToTopButton } from '@/components/back-to-top-button';
 import { Button } from '@/components/ui/button';
 
@@ -52,9 +52,11 @@ export default function FavoritosPage() {
       <div className="min-h-screen bg-background text-foreground font-body">
         <div className="container mx-auto px-4 py-8">
           <header className="relative flex justify-center items-center mb-8">
-            <Link href="/brincadeiras" className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-2 text-primary hover:underline">
-              <ArrowLeft className="w-5 h-5" />
-              Voltar
+            <Link href="/brincadeiras" passHref>
+                <Button variant="ghost" className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-2 text-muted-foreground hover:text-primary">
+                    <ArrowLeft className="w-5 h-5" />
+                    Voltar
+                </Button>
             </Link>
             <div className="text-center">
               <h1 className="text-4xl font-bold font-headline text-primary">
