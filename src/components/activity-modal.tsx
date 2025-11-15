@@ -28,6 +28,7 @@ export function ActivityModal({ activity, onClose }: ActivityModalProps) {
   useEffect(() => {
     // Reset favorite state when a new activity is opened
     if (activity) {
+      // In a real app, you would check if this activity.id is in a list of favorites
       setIsFavorited(false);
     }
   }, [activity]);
@@ -90,7 +91,7 @@ export function ActivityModal({ activity, onClose }: ActivityModalProps) {
         <DialogFooter className="mt-auto pt-4 border-t">
           <Button variant={isFavorited ? "default" : "outline"} onClick={handleFavoriteClick}>
             <Heart className={`mr-2 h-4 w-4 ${isFavorited ? 'fill-current' : ''}`} />
-            {isFavorited ? "Favoritado" : "Remover"}
+            {isFavorited ? "Favoritado" : "Favoritar"}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -46,22 +46,22 @@ export function ResultsScreen({ score, totalQuestions, onPlayAgain }: ResultsScr
   const Icon = resultMessage.icon;
 
   return (
-    <Card className="w-full text-center">
-      <CardHeader>
+    <Card className="w-full text-center shadow-2xl bg-card/80 border-secondary/50">
+      <CardHeader className="p-6">
         <div className="flex justify-center mb-4">
-            <Icon className="w-16 h-16 text-primary" />
+            <Icon className="w-20 h-20 text-primary animate-pulse" />
         </div>
-        <CardTitle className="text-3xl">{resultMessage.title}</CardTitle>
+        <CardTitle className="text-3xl font-headline">{resultMessage.title}</CardTitle>
         <CardDescription className="text-lg pt-2">
-            Você acertou <span className="font-bold text-primary">{score}</span> de <span className="font-bold text-primary">{totalQuestions}</span> perguntas!
+            Você acertou <span className="font-bold text-primary text-xl">{score}</span> de <span className="font-bold text-primary text-xl">{totalQuestions}</span> perguntas!
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        <p className="text-muted-foreground px-4">
+      <CardContent className="p-6">
+        <p className="text-muted-foreground italic text-base">
             "{resultMessage.description}"
         </p>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="p-6">
         <Button onClick={onPlayAgain} className="w-full" size="lg">
           Jogar Novamente
         </Button>
