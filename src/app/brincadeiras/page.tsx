@@ -5,7 +5,6 @@ import brincadeirasData from '@/data/brincadeiras.json';
 import type { Brincadeira } from '@/types';
 import { ActivityCard } from '@/components/activity-card';
 import { ActivityModal } from '@/components/activity-modal';
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Search, Heart } from 'lucide-react';
 import {
@@ -86,7 +85,7 @@ export default function BrincadeirasPage() {
               <h1 className="text-4xl font-bold font-headline text-primary">
                 Brincadeiras em Família
               </h1>
-              <p className="text-muted-foreground mt-1">Atividades para aprender e se divertir</p>
+              <p className="text-muted-foreground mt-1">+100 ideias para aprender e se divertir</p>
             </div>
              <Link href="/favoritos" passHref className="absolute right-0 top-0 md:relative">
                <Button variant="ghost" size="icon">
@@ -139,6 +138,7 @@ export default function BrincadeirasPage() {
                     brincadeira={b} 
                     onOpen={handleOpenModal} 
                     isFavorited={favorites.has(b.id)}
+                    toggleFavorite={toggleFavorite}
                     style={{ animationDelay: `${index * 50}ms` }}
                   />
                 ))}

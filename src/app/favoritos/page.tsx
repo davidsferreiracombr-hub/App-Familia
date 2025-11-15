@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import brincadeirasData from '@/data/brincadeiras.json';
 import type { Brincadeira } from '@/types';
 import { ActivityCard } from '@/components/activity-card';
 import { ActivityModal } from '@/components/activity-modal';
 import Link from 'next/link';
-import { ArrowLeft, Heart } from 'lucide-react';
+import { ArrowLeft, Heart, Ghost } from 'lucide-react';
 import { BackToTopButton } from '@/components/back-to-top-button';
+import { Button } from '@/components/ui/button';
 
 const todasBrincadeiras: Brincadeira[] = brincadeirasData;
 
@@ -57,7 +58,7 @@ export default function FavoritosPage() {
             </Link>
             <div className="text-center">
               <h1 className="text-4xl font-bold font-headline text-primary">
-                Minhas Brincadeiras Favoritas
+                Minhas Favoritas
               </h1>
             </div>
           </header>
@@ -71,15 +72,21 @@ export default function FavoritosPage() {
                     brincadeira={b} 
                     onOpen={handleOpenModal} 
                     isFavorited={favoriteIds.has(b.id)}
+                    toggleFavorite={toggleFavorite}
                     style={{ animationDelay: `${index * 50}ms` }}
                   />
                 ))}
               </div>
             ) : (
-              <div className="text-center py-16">
-                 <Heart className="w-16 h-16 mx-auto text-muted-foreground/50 mb-4" />
-                <p className="text-muted-foreground text-lg">Você ainda não favoritou nenhuma brincadeira.</p>
-                <p className="text-sm text-muted-foreground mt-1">Clique no coração de uma atividade para salvá-la aqui!</p>
+              <div className="text-center py-20 flex flex-col items-center">
+                 <div className="bg-primary/10 p-6 rounded-full mb-6">
+                    <Heart className="w-20 h-20 mx-auto text-primary/40" />
+                 </div>
+                <h2 className="text-2xl font-semibold font-headline text-foreground">Sua lista está vazia</h2>
+                <p className="text-muted-foreground text-md max-w-xs mt-2">Clique no coração de uma atividade para salvá-la aqui!</p>
+                <Link href="/brincadeiras" passHref className="mt-6">
+                  <Button>Explorar Brincadeiras</Button>
+                </Link>
               </div>
             )}
           </main>
@@ -87,7 +94,7 @@ export default function FavoritosPage() {
       </div>
       <ActivityModal 
         activity={selectedActivity} 
-        onClose={handleCloseModal} 셔
+        onClose={handleCloseModal} 
         isFavorited={selectedActivity ? favoriteIds.has(selectedActivity.id) : false}
         toggleFavorite={toggleFavorite}
       />
