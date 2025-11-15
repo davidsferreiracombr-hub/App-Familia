@@ -46,14 +46,12 @@ export default function QuizPage() {
   return (
     <div className={cn(
         "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
-        gameState === 'intro' ? 'quiz-dark bg-background text-foreground' : 
-        gameState === 'playing' ? 'quiz-light bg-background text-foreground' :
-        'quiz-dark bg-background text-foreground' 
+        "quiz-dark bg-background text-foreground"
       )}>
         {gameState === 'intro' ? (
            <div className="w-full max-w-4xl mx-auto">
              <header className="relative flex justify-center items-center my-8 h-10 px-4">
-               <Link href="/home" className="absolute left-4 flex items-center gap-2 text-primary hover:underline">
+               <Link href="/home" className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
                  <ArrowLeft className="w-5 h-5" />
                  Voltar
                </Link>
