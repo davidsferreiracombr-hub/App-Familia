@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import type { QuizCategory, Question } from '@/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -11,32 +11,53 @@ interface GameScreenProps {
   category: QuizCategory;
   onQuizComplete: (finalScore: number, answers: string[]) => void;
   onQuit: () => void;
+  timePerQuestion: number; // in seconds, 0 for no timer
 }
 
-export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps) {
+export function GameScreen({ category, onQuizComplete, onQuit, timePerQuestion }: GameScreenProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [showContent, setShowContent] = useState(true);
   const [playerAnswers, setPlayerAnswers] = useState<string[]>([]);
+  const [timeLeft, setTimeLeft] = useState(timePerQuestion);
 
   const currentQuestion = useMemo(() => category.questions[currentQuestionIndex], [category, currentQuestionIndex]);
   const progress = ((currentQuestionIndex) / category.questions.length) * 100;
+  const timeProgress = timePerQuestion > 0 ? (timeLeft / timePerQuestion) * 100 : 0;
+  
+  useEffect(() => {
+    if (timePerQuestion > 0 && !isAnswered) {
+      const timer = setInterval(() => {
+        setTimeLeft((prevTime) => {
+          if (prevTime <= 1) {
+            clearInterval(timer);
+            handleTimeUp();
+            return 0;
+          }
+          return prevTime - 1;
+        });
+      }, 1000);
+      return () => clearInterval(timer);
+    }
+  }, [currentQuestionIndex, timePerQuestion, isAnswered]);
+
 
   const goToNextQuestion = useCallback(() => {
     setShowContent(false);
     setTimeout(() => {
       if (currentQuestionIndex < category.questions.length - 1) {
         setCurrentQuestionIndex(currentQuestionIndex + 1);
+        setTimeLeft(timePerQuestion);
+        setShowContent(true);
+        setIsAnswered(false);
+        setSelectedAnswer(null);
       } else {
         onQuizComplete(score, [...playerAnswers, selectedAnswer || '']);
       }
-      setShowContent(true);
-      setIsAnswered(false);
-      setSelectedAnswer(null);
-    }, 500); // Increased delay to allow seeing the result
-  }, [currentQuestionIndex, category.questions.length, onQuizComplete, score, playerAnswers, selectedAnswer]);
+    }, timePerQuestion > 0 ? 2000 : 500); // Longer delay to see answer if timed
+  }, [currentQuestionIndex, category.questions.length, onQuizComplete, score, playerAnswers, selectedAnswer, timePerQuestion]);
   
 
   const handleAnswerClick = (option: string) => {
@@ -55,6 +76,15 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
       goToNextQuestion();
     }, 1200); // Auto-advance after 1.2 seconds
   };
+  
+  const handleTimeUp = () => {
+    if (isAnswered) return;
+    setIsAnswered(true);
+    setPlayerAnswers(prev => [...prev, '']); // Record no answer
+    setTimeout(() => {
+        goToNextQuestion();
+    }, 1200);
+  }
 
   return (
     <div className="w-full h-full flex flex-col p-6">
@@ -69,14 +99,23 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
       </header>
 
       <main className={cn("flex-grow flex flex-col justify-center transition-opacity duration-300", showContent ? 'opacity-100' : 'opacity-0')}>
-        <h2 className="text-xl md:text-2xl font-bold text-center mb-8 text-white">
-          {currentQuestion.question}
-        </h2>
+        <div className='relative'>
+            <h2 className="text-xl md:text-2xl font-bold text-center mb-4 text-white">
+              {currentQuestion.question}
+            </h2>
+            {timePerQuestion > 0 && (
+                <div className="absolute -bottom-2 w-full">
+                    <Progress value={timeProgress} className="h-1 bg-white/20" indicatorClassName="bg-white" />
+                </div>
+            )}
+        </div>
 
-        <div className="space-y-4">
+
+        <div className="space-y-4 mt-8">
           {currentQuestion.options.map((option) => {
             const isSelected = option === selectedAnswer;
             const isCorrectAnswer = option === currentQuestion.answer;
+            const revealCorrect = isAnswered || timeLeft === 0;
 
             return (
               <button
@@ -87,19 +126,19 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
                   'w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between text-base font-semibold',
                   'border-transparent bg-white/10 text-white',
                    !isAnswered && 'hover:bg-white/20',
-                   isAnswered && isCorrectAnswer && 'border-green-500 bg-green-500/20 text-white',
-                   isAnswered && !isCorrectAnswer && isSelected && 'border-red-500 bg-red-500/20 text-white',
+                   revealCorrect && isCorrectAnswer && 'border-green-500 bg-green-500/20 text-white',
+                   revealCorrect && !isCorrectAnswer && isSelected && 'border-red-500 bg-red-500/20 text-white',
                 )}
               >
                 <span>{option}</span>
-                {isAnswered && isCorrectAnswer && (
+                {revealCorrect && isCorrectAnswer && (
                   <div className={cn(
                     "w-6 h-6 rounded-full flex items-center justify-center text-white bg-green-500",
                   )}>
                     <Check className="w-4 h-4" />
                   </div>
                 )}
-                 {isAnswered && !isCorrectAnswer && isSelected && (
+                 {revealCorrect && !isCorrectAnswer && isSelected && (
                   <div className={cn(
                     "w-6 h-6 rounded-full flex items-center justify-center text-white bg-red-500",
                   )}>

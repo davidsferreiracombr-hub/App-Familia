@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { QuizCategory, Question } from '@/types';
 import Link from 'next/link';
 import { ArrowLeft, Brain } from 'lucide-react';
@@ -13,10 +13,11 @@ import { Button } from '@/components/ui/button';
 import { IntroCard } from '@/components/intro-card';
 import { ModeSelection } from './mode-selection';
 import { ThemeToggle, useTheme } from '@/components/theme-toggle';
+import { TimeSelection } from './time-selection';
 
 const categories: QuizCategory[] = quizData.categories;
 
-type GameState = 'intro' | 'mode_selection' | 'category_selection' | 'playing' | 'results';
+type GameState = 'intro' | 'mode_selection' | 'category_selection' | 'time_selection' | 'playing' | 'results';
 
 export default function QuizPage() {
   const [gameState, setGameState] = useState<GameState>('intro');
@@ -24,6 +25,7 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
   const [quizMode, setQuizMode] = useState<'family' | 'room' | null>(null);
   const [playerAnswers, setPlayerAnswers] = useState<string[]>([]);
+  const [timePerQuestion, setTimePerQuestion] = useState(0); // 0 for no timer
   const { getThemeClass } = useTheme();
 
   const handleModeSelect = (mode: 'family' | 'room') => {
@@ -36,10 +38,22 @@ export default function QuizPage() {
     const quizQuestions = shuffledQuestions.slice(0, 30);
     
     setSelectedCategory({ ...category, questions: quizQuestions });
-    setGameState('playing');
+    
+    if (quizMode === 'room') {
+      setGameState('time_selection');
+    } else {
+      setTimePerQuestion(0);
+      setGameState('playing');
+    }
+
     setScore(0);
     setPlayerAnswers([]);
   };
+
+  const handleTimeSelect = (time: number) => {
+    setTimePerQuestion(time);
+    setGameState('playing');
+  }
   
   const handleQuizComplete = (finalScore: number, answers: string[]) => {
     setScore(finalScore);
@@ -60,6 +74,7 @@ export default function QuizPage() {
     setScore(0);
     setQuizMode(null);
     setPlayerAnswers([]);
+    setTimePerQuestion(0);
   }
   
   const renderContent = () => {
@@ -103,6 +118,19 @@ export default function QuizPage() {
                 <CategorySelection categories={categories} onSelectCategory={handleCategorySelect} />
             </div>
         );
+      case 'time_selection':
+        return (
+          <div className="w-full max-w-4xl mx-auto">
+            <header className="w-full flex justify-between items-center py-4 px-2">
+                <Button variant="ghost" onClick={() => setGameState('category_selection')} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                    <ArrowLeft className="w-5 h-5" />
+                    <span className="hidden sm:inline">Voltar</span>
+                </Button>
+                <ThemeToggle />
+            </header>
+            <TimeSelection onTimeSelect={handleTimeSelect} />
+          </div>
+        );
       case 'playing':
         return (
           <div className="w-full max-w-md mx-auto flex-grow flex flex-col justify-center p-4">
@@ -111,6 +139,7 @@ export default function QuizPage() {
                 category={selectedCategory} 
                 onQuizComplete={handleQuizComplete} 
                 onQuit={handlePlayAgain}
+                timePerQuestion={timePerQuestion}
               />
             )}
           </div>
