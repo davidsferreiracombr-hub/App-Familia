@@ -1,6 +1,5 @@
 # Settings to manage and configure a Firebase App Hosting backend.
 # https://firebase.google.com/docs/app-hosting/configure
-
 runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
@@ -9,3 +8,11 @@ runConfig:
 # prevent the build from running out of memory
 buildConfig:
   memoryMiB: 1024
+
+# Specifies the command to run to build your app.
+build: next build
+
+# Specifies the directory to serve your app from.
+# This is relative to your repository's root.
+# For Next.js, this is the .next directory.
+publicDir: .next
