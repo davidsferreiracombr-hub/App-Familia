@@ -198,7 +198,7 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
 
         <div className="space-y-4 text-center">
             <h2 className="text-3xl font-bold">Entrar em uma Sala</h2>
-            <div className='flex gap-2'>
+            <div className='flex flex-col sm:flex-row gap-2'>
                  <Input 
                     placeholder="Código da sala"
                     value={roomId}

@@ -29,7 +29,7 @@ export function ResultsScreen({ score, totalQuestions, onPlayAgain, onGoHome, mo
         <main className='flex flex-col items-center'>
           {mode === 'family' ? (
              <>
-                <Award className="w-32 h-32 text-yellow-400" strokeWidth={1.5}/>
+                <Award className="w-24 h-24 md:w-32 md:h-32 text-yellow-400" strokeWidth={1.5}/>
                 <h2 className="text-3xl font-bold text-card-foreground mt-4">Parabéns!</h2>
                 <p className="text-muted-foreground mt-4 mb-2">Sua Pontuação:</p>
                 <p className='text-5xl font-bold text-foreground'>
@@ -38,7 +38,7 @@ export function ResultsScreen({ score, totalQuestions, onPlayAgain, onGoHome, mo
              </>
           ) : (
             <>
-                <Trophy className="w-32 h-32 text-yellow-400" strokeWidth={1.5}/>
+                <Trophy className="w-24 h-24 md:w-32 md:h-32 text-yellow-400" strokeWidth={1.5}/>
                 <h2 className="text-3xl font-bold text-card-foreground mt-4">
                   {sortedScores.length > 0 ? `${room?.playerNames[sortedScores[0][0]]} Venceu!` : 'Fim de Jogo!'}
                 </h2>

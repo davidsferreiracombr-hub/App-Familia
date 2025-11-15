@@ -33,8 +33,8 @@ export function ModeSelection({ onSelect, onBack }: ModeSelectionProps) {
                         onClick={() => onSelect('family')}
                         className="bg-dark-card border-none shadow-xl text-center p-8 flex flex-col items-center rounded-2xl cursor-pointer transition-transform hover:scale-105"
                     >
-                        <CardHeader className="p-0">
-                            <div className="mb-6 bg-dark-background p-5 rounded-full inline-block">
+                        <CardHeader className="p-0 flex flex-col items-center">
+                            <div className="mb-6 bg-dark-background p-5 rounded-full inline-flex items-center justify-center">
                                 <Users className="w-12 h-12 text-white" />
                             </div>
                             <CardTitle className="text-2xl font-bold font-headline text-dark-card-foreground mb-2">
@@ -51,8 +51,8 @@ export function ModeSelection({ onSelect, onBack }: ModeSelectionProps) {
                         onClick={() => onSelect('room')}
                         className="bg-dark-card border-none shadow-xl text-center p-8 flex flex-col items-center rounded-2xl cursor-pointer transition-transform hover:scale-105"
                     >
-                        <CardHeader className="p-0">
-                            <div className="mb-6 bg-dark-background p-5 rounded-full inline-block">
+                        <CardHeader className="p-0 flex flex-col items-center">
+                            <div className="mb-6 bg-dark-background p-5 rounded-full inline-flex items-center justify-center">
                                 <Wifi className="w-12 h-12 text-white" />
                             </div>
                              <CardTitle className="text-2xl font-bold font-headline text-dark-card-foreground mb-2">
