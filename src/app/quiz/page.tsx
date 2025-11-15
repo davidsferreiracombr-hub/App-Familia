@@ -136,11 +136,14 @@ export default function QuizPage() {
                         setRoom(joinedRoom);
                         setPlayerName(name);
                         if (joinedRoom.status === 'playing' && joinedRoom.categoryId) {
-                            setSelectedCategory({
-                                ...categories.find(c => c.id === joinedRoom.categoryId)!,
-                                questions: joinedRoom.questions,
-                            })
-                            setGameState('playing');
+                            const category = categories.find(c => c.id === joinedRoom.categoryId);
+                            if (category) {
+                                setSelectedCategory({
+                                    ...category,
+                                    questions: joinedRoom.questions,
+                                })
+                                setGameState('playing');
+                            }
                         }
                     }} 
                     onStartGame={handleCategorySelect}

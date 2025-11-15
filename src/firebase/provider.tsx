@@ -154,13 +154,43 @@ export const useFirebaseApp = (): FirebaseApp => {
   return firebaseApp;
 };
 
-type MemoFirebase <T> = T & {__memo?: boolean};
+/**
+ * A private type to "tag" a memoized Firebase object.
+ * This is a developer-experience enhancement and does not affect runtime logic,
+ * but allows our custom hooks to provide helpful warnings if a non-memoized
+ * object is passed.
+ */
+type MemoizedFirebaseObject<T> = T & { __memo?: boolean };
 
-export function useMemoFirebase<T>(factory: () => T, deps: DependencyList): T | (MemoFirebase<T>) {
+/**
+ * A wrapper around React's `useMemo` that stabilizes Firebase object references.
+ * This is CRITICAL for preventing infinite loops in `useEffect` when using
+ * hooks like `useCollection` or `useDoc` with dynamically generated queries
+ * or document references.
+ *
+ * It "tags" the memoized object with a `__memo` property, which our custom
+ * hooks can check for to ensure they are being used correctly.
+ *
+ * @example
+ * const userItemsQuery = useMemoFirebase(() => {
+ *   if (!firestore || !userId) return null;
+ *   return collection(firestore, 'users', userId, 'items');
+ * }, [firestore, userId]);
+ * // The `userItemsQuery` object is now stable and will only be re-created
+ * // if `firestore` or `userId` changes.
+ * const { data } = useCollection(userItemsQuery);
+ *
+ * @param factory The function that creates the Firebase object (e.g., a `doc` or `collection` call).
+ * @param deps The dependency array for `useMemo`.
+ * @returns The memoized Firebase object.
+ */
+export function useMemoFirebase<T>(factory: () => T, deps: DependencyList): T {
   const memoized = useMemo(factory, deps);
-  
-  if(typeof memoized !== 'object' || memoized === null) return memoized;
-  (memoized as MemoFirebase<T>).__memo = true;
+
+  // Tag the object if it's a valid object.
+  if (memoized && typeof memoized === 'object') {
+    (memoized as MemoizedFirebaseObject<T>).__memo = true;
+  }
   
   return memoized;
 }

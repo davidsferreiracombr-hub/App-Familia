@@ -3,9 +3,9 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useUser } from '@/firebase';
+import { useUser, useMemoFirebase } from '@/firebase';
 import { useFirestore } from '@/firebase/provider';
-import { collection, doc, addDoc, getDoc, setDoc } from 'firebase/firestore';
+import { collection, doc, addDoc, getDoc, setDoc, FirestoreError } from 'firebase/firestore';
 import type { QuizCategory, QuizRoom } from '@/types';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { ArrowLeft, Copy } from 'lucide-react';
@@ -32,14 +32,25 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
   const firestore = useFirestore();
   const { toast } = useToast();
 
-  const roomRef = activeRoomId ? doc(firestore, 'quiz_rooms', activeRoomId) : null;
-  const { data: roomData } = useDoc<QuizRoom>(roomRef);
+  const roomRef = useMemoFirebase(() => {
+    if (!firestore || !activeRoomId) return null;
+    return doc(firestore, 'quiz_rooms', activeRoomId);
+  }, [firestore, activeRoomId]);
+  
+  const { data: roomData, error: roomError } = useDoc<QuizRoom>(roomRef);
 
   useEffect(() => {
     if (roomData && roomData.status === 'playing' && roomData.categoryId) {
         onRoomJoined(roomData, playerName);
     }
   }, [roomData, onRoomJoined, playerName]);
+  
+  useEffect(() => {
+    if(roomError) {
+      toast({ title: 'Erro ao carregar a sala.', description: (roomError as FirestoreError).message, variant: 'destructive' });
+      setActiveRoomId(null);
+    }
+  }, [roomError, toast]);
 
 
   const handleCreateRoom = async () => {
@@ -62,7 +73,7 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
     try {
       const docRef = await addDoc(roomCollection, newRoom);
       setActiveRoomId(docRef.id);
-      onRoomJoined({ ...newRoom, id: docRef.id }, playerName);
+      // No need to call onRoomJoined here, the useDoc hook will trigger it
     } catch (error) {
       console.error("Error creating room:", error);
       toast({ title: 'Erro ao criar a sala.', variant: 'destructive' });
@@ -76,20 +87,24 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
       return;
     }
     const roomToJoinRef = doc(firestore, 'quiz_rooms', roomId);
-    const docSnap = await getDoc(roomToJoinRef);
-    if (docSnap.exists()) {
-      const room = { ...docSnap.data(), id: docSnap.id } as QuizRoom;
-      if (!room.players.includes(user.uid)) {
-        await setDoc(roomToJoinRef, {
-          players: [...room.players, user.uid],
-          playerNames: { ...room.playerNames, [user.uid]: playerName },
-          playerScores: { ...room.playerScores, [user.uid]: 0 }
-        }, { merge: true });
+    try {
+      const docSnap = await getDoc(roomToJoinRef);
+      if (docSnap.exists()) {
+        const room = { ...docSnap.data(), id: docSnap.id } as QuizRoom;
+        if (!room.players.includes(user.uid)) {
+          await setDoc(roomToJoinRef, {
+            players: [...room.players, user.uid],
+            playerNames: { ...room.playerNames, [user.uid]: playerName },
+            playerScores: { ...room.playerScores, [user.uid]: 0 }
+          }, { merge: true });
+        }
+        setActiveRoomId(roomId);
+        // No need to call onRoomJoined here, the useDoc hook will trigger it
+      } else {
+        toast({ title: 'Sala não encontrada.', variant: 'destructive' });
       }
-      setActiveRoomId(roomId);
-      onRoomJoined(room, playerName);
-    } else {
-      toast({ title: 'Sala não encontrada.', variant: 'destructive' });
+    } catch (error) {
+        toast({ title: 'Erro ao entrar na sala.', variant: 'destructive' });
     }
   };
 
