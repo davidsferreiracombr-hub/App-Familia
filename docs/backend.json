@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "Activity": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Activity",
+      "type": "object",
+      "description": "Represents an educational activity or game.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the activity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the activity."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category the activity belongs to (e.g., math, science, language)."
+        },
+        "ageRange": {
+          "type": "string",
+          "description": "The age range suitable for the activity (e.g., 3-5, 6-8)."
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "The estimated duration of the activity in minutes."
+        },
+        "materials": {
+          "type": "array",
+          "description": "A list of materials required for the activity.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "description": "A list of steps or instructions for the activity.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tips": {
+          "type": "string",
+          "description": "Helpful tips or suggestions for the activity."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "ageRange",
+        "durationMinutes",
+        "materials",
+        "steps",
+        "tips"
+      ]
+    },
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile, storing user-specific data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "favoriteActivityIds": {
+          "type": "array",
+          "description": "References to Activity entities that the user has favorited. (Relationship: UserProfile 1:N Activity)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "favoriteActivityIds"
+      ]
+    },
+    "QuizRoom": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "QuizRoom",
+      "type": "object",
+      "description": "Represents a quiz room for multiple players.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the quiz room."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the quiz room."
+        },
+        "activityIds": {
+          "type": "array",
+          "description": "List of activities (quiz questions) included in the room. (Relationship: QuizRoom 1:N Activity)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "userProfileIds": {
+          "type": "array",
+          "description": "List of user profiles that are part of the room. (Relationship: QuizRoom 1:N UserProfile)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "activityIds",
+        "userProfileIds"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/activities/{activityId}",
+        "definition": {
+          "entityName": "Activity",
+          "schema": {
+            "$ref": "#/backend/entities/Activity"
+          },
+          "description": "Stores all activities available in the app. Open access for listing and reading.",
+          "params": [
+            {
+              "name": "activityId",
+              "description": "The unique identifier of the activity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/profile",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile data. Only the authenticated user can access their own profile. Includes denormalized data as needed.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/favorite_activities/{activityId}",
+        "definition": {
+          "entityName": "Activity",
+          "schema": {
+            "$ref": "#/backend/entities/Activity"
+          },
+          "description": "Stores activities favorited by the user. Only the authenticated user can access their own favorites.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "activityId",
+              "description": "The unique identifier of the favorited activity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/quiz_rooms/{quizRoomId}",
+        "definition": {
+          "entityName": "QuizRoom",
+          "schema": {
+            "$ref": "#/backend/entities/QuizRoom"
+          },
+          "description": "Stores quiz room data, including the list of activity IDs and user profile IDs. Access is controlled via security rules based on userProfileIds.",
+          "params": [
+            {
+              "name": "quizRoomId",
+              "description": "The unique identifier of the quiz room."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure prioritizes authorization independence and efficient data retrieval for the 'Alegria Educativa' app. It addresses the user's request for custom quiz rooms and personalized activity collections. \n\n1.  **Authorization Independence:** The design avoids hierarchical `get()` calls in security rules by denormalizing authorization data. For example, if access to a `QuizRoom` depends on user roles or ownership, this information is duplicated within the `QuizRoom` document itself (or documents within its subcollections, if any).\n\n2.  **Structural Segregation:**  User profiles and global activities are stored in separate collections, each with distinct security rules.  Private user data is segregated under `/users/{userId}`, while global activities are in the `/activities` collection. Quiz rooms are also segregated to ensure that access is restricted to authorized users only. This segregation ensures that 'list' operations are secure and efficient (QAPs).\n\n3.  **Access Modeling:**\n    *   **User Profiles:** `/users/{userId}/profile` establishes path-based ownership, guaranteeing only the authenticated user can access their profile.\n    *   **Quiz Rooms:** The membership map (`members`) within each `/quiz_rooms/{quizRoomId}` document controls access.  Each room stores the list of `userProfileIds` that are allowed to access the room.\n    *   **User Favorites:** Stored under `/users/{userId}/favorite_activities/{activityId}`, enforcing path-based ownership.\n    *   **Activities:**  Activities are public and stored in `/activities`, facilitating easy listing and retrieval.\n\n4.  **Data Clarity:** Clear naming conventions are used throughout (e.g., `userId`, `activityId`, `quizRoomId`), enhancing debuggability.  The structure also anticipates potential future needs, such as adding more sophisticated access controls or features."
+  }
+}
