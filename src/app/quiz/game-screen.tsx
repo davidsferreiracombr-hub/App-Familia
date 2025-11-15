@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import type { QuizCategory } from '@/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, XCircle, X } from 'lucide-react';
 
 interface GameScreenProps {
   category: QuizCategory;
@@ -21,13 +21,7 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
 
   const currentQuestion = useMemo(() => category.questions[currentQuestionIndex], [category, currentQuestionIndex]);
 
-  useEffect(() => {
-    setSelectedAnswer(null);
-    setIsAnswered(false);
-    setShowContent(true);
-  }, [currentQuestion]);
-
-  const goToNextQuestion = () => {
+  const goToNextQuestion = useCallback(() => {
     setShowContent(false);
     setTimeout(() => {
       if (currentQuestionIndex < category.questions.length - 1) {
@@ -35,8 +29,25 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
       } else {
         onQuizComplete(score);
       }
-    }, 300);
-  };
+    }, 500); // Meio segundo para a transição
+  }, [currentQuestionIndex, category.questions.length, onQuizComplete, score]);
+  
+
+  useEffect(() => {
+    if (isAnswered) {
+      const timer = setTimeout(() => {
+        goToNextQuestion();
+      }, 1500); // Avança automaticamente após 1.5 segundos
+      return () => clearTimeout(timer);
+    }
+  }, [isAnswered, goToNextQuestion]);
+
+
+  useEffect(() => {
+    setSelectedAnswer(null);
+    setIsAnswered(false);
+    setShowContent(true);
+  }, [currentQuestion]);
 
   const handleAnswerClick = (option: string) => {
     if (isAnswered) return;
@@ -49,29 +60,22 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
     }
   };
 
-  const progressPercentage = ((currentQuestionIndex + 1) / category.questions.length) * 100;
-
   return (
     <div className="w-full h-full flex flex-col p-6 text-white">
       <header className="mb-6">
-        <h2 className="text-xl font-bold text-gray-300">{category.title}</h2>
-        <p className="text-2xl font-bold">
-          Question {String(currentQuestionIndex + 1).padStart(2, '0')}/{category.questions.length}
-        </p>
-        <div className="flex gap-1 mt-2">
-          {Array.from({ length: category.questions.length }).map((_, i) => (
-            <div key={i} className="h-1 flex-1 rounded-full bg-white/20">
-              <div
-                className="h-1 rounded-full bg-dark-primary"
-                style={{ width: `${i < currentQuestionIndex + 1 ? 100 : 0}%`, transition: 'width 0.3s ease-in-out' }}
-              />
-            </div>
-          ))}
+        <div className="flex justify-between items-center">
+            <h2 className="text-xl font-bold text-gray-300">{category.title}</h2>
+            <Button variant="ghost" onClick={onQuit} className="text-gray-400 hover:text-white h-auto p-0">
+                <X className="w-6 h-6" />
+            </Button>
         </div>
+        <p className="text-sm font-semibold text-dark-primary mt-1">
+          Questão {String(currentQuestionIndex + 1).padStart(2, '0')} / {category.questions.length}
+        </p>
       </header>
 
-      <main className={cn("flex-grow flex flex-col justify-center transition-opacity duration-300", showContent ? 'opacity-100' : 'opacity-0')}>
-        <p className="text-lg md:text-xl font-medium mb-8">
+      <main className={cn("flex-grow flex flex-col justify-center transition-opacity duration-500", showContent ? 'opacity-100' : 'opacity-0')}>
+        <p className="text-xl md:text-2xl font-semibold text-center mb-10">
           {currentQuestion.question}
         </p>
 
@@ -86,19 +90,22 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
                 onClick={() => handleAnswerClick(option)}
                 disabled={isAnswered}
                 className={cn(
-                  'w-full text-left p-4 rounded-lg border-2 transition-all flex items-center justify-between',
+                  'w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between text-lg',
                   'border-dark-border bg-dark-card/50',
                    !isAnswered && 'hover:bg-dark-primary/20 hover:border-dark-primary',
-                   isAnswered && isCorrect && 'border-green-500 bg-green-500/20 text-white',
-                   isAnswered && isSelected && !isCorrect && 'border-red-500 bg-red-500/20 text-white',
+                   isAnswered && isCorrect && (isSelected || !isSelected) && 'border-green-500 bg-green-500/10',
+                   isAnswered && isSelected && !isCorrect && 'border-red-500 bg-red-500/10',
                 )}
               >
                 <span className="font-medium">{option}</span>
-                {isAnswered && isSelected && (
-                  <CheckCircle2 className={cn("w-6 h-6", isCorrect ? 'text-green-500' : 'text-red-500')} />
+                {isAnswered && isCorrect && isSelected && (
+                  <CheckCircle2 className="w-6 h-6 text-green-500" />
                 )}
-                {!isAnswered && (
-                   <div className="w-6 h-6 rounded-full border-2 border-gray-500"/>
+                {isAnswered && isCorrect && !isSelected && (
+                  <div/>
+                )}
+                {isAnswered && !isCorrect && isSelected && (
+                  <XCircle className="w-6 h-6 text-red-500" />
                 )}
               </button>
             );
@@ -106,16 +113,8 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
         </div>
       </main>
 
-      <footer className="mt-8 flex justify-between items-center">
-        <Button variant="ghost" onClick={onQuit} className="text-gray-400 hover:text-white">
-          <X className="w-4 h-4 mr-2" />
-          Quit Quiz
-        </Button>
-        {isAnswered && (
-          <Button onClick={goToNextQuestion} className="bg-dark-primary text-dark-primary-foreground hover:bg-dark-primary/90">
-            Next
-          </Button>
-        )}
+      <footer className="h-10 mt-8">
+        {/* Footer pode ser usado para espaçamento ou outros elementos futuros */}
       </footer>
     </div>
   );
