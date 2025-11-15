@@ -5,6 +5,7 @@ import { Inter, Poppins } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 import { GlobalThemeProvider } from '@/components/theme-toggle';
+import { BackgroundMusic } from '@/components/background-music';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const poppins = Poppins({ 
@@ -30,6 +31,7 @@ export default function RootLayout({
         <GlobalThemeProvider>
             <FirebaseClientProvider>
                 {children}
+                 <BackgroundMusic />
             </FirebaseClientProvider>
         </GlobalThemeProvider>
         <Toaster />
