@@ -177,7 +177,6 @@ export default function QuizPage() {
   return (
     <div className={cn(
         "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
-        theme === 'light' ? '' : 'dark',
         getThemeClass()
       )}>
         {renderContent()}
