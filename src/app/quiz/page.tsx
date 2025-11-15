@@ -86,8 +86,8 @@ export default function QuizPage() {
     switch (gameState) {
       case 'intro':
         return (
-            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen p-4">
-                 <header className="w-full flex justify-between items-center py-4 px-2">
+            <>
+                 <header className="w-full max-w-4xl mx-auto flex justify-between items-center py-4 px-2">
                     <Link href="/home" passHref>
                         <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                             <ArrowLeft className="w-5 h-5" />
@@ -105,7 +105,7 @@ export default function QuizPage() {
                         onButtonClick={() => setGameState('mode_selection')}
                     />
                 </div>
-            </div>
+            </>
         );
       case 'mode_selection':
         return <ModeSelection onSelect={handleModeSelect} onBack={() => setGameState('intro')} />;
@@ -174,11 +174,10 @@ export default function QuizPage() {
     }
   }
   
-
   return (
     <div className={cn(
         "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
-        theme === 'light' ? '' : 'dark', // Apply dark class for shadcn dark mode
+        theme === 'light' ? '' : 'dark',
         getThemeClass()
       )}>
         {renderContent()}
