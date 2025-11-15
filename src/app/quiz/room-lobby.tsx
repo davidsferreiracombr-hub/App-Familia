@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useUser } from '@/firebase';
@@ -19,9 +19,10 @@ interface RoomLobbyProps {
   onRoomJoined: (room: QuizRoom, playerName: string) => void;
   onStartGame: (category: QuizCategory) => void;
   onBack: () => void;
+  themeToggle: ReactNode;
 }
 
-export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps) {
+export function RoomLobby({ onRoomJoined, onStartGame, onBack, themeToggle }: RoomLobbyProps) {
   const [roomId, setRoomId] = useState('');
   const [playerName, setPlayerName] = useState('');
   const [activeRoomId, setActiveRoomId] = useState<string | null>(null);
@@ -107,8 +108,9 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
                   <ArrowLeft className="w-5 h-5" />
                   Voltar
               </Button>
+              {themeToggle}
                {roomData.hostId === user.uid && (
-                 <div className="absolute right-4">
+                 <div className="absolute right-24">
                     <Button onClick={copyRoomId} variant="outline" className="bg-white/10 text-white hover:bg-white/20 hover:text-white">
                         <Copy className="mr-2 h-4 w-4" />
                         Copiar Código
@@ -163,6 +165,7 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
                 <ArrowLeft className="w-5 h-5" />
                 Voltar
             </Button>
+            {themeToggle}
         </header>
 
       <div className="w-full space-y-8 flex-grow flex flex-col justify-center">

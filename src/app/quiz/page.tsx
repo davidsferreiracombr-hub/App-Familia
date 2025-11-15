@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import type { QuizCategory, QuizRoom } from '@/types';
 import Link from 'next/link';
-import { ArrowLeft, Brain } from 'lucide-react';
+import { ArrowLeft, Brain, Sun, Moon } from 'lucide-react';
 import quizData from '@/data/quiz.json';
 import { CategorySelection } from './category-selection';
 import { GameScreen } from './game-screen';
@@ -22,6 +22,7 @@ import { useFirestore } from '@/firebase';
 const categories: QuizCategory[] = quizData.categories;
 
 type GameState = 'intro' | 'mode_selection' | 'room_lobby' | 'category_selection' | 'playing' | 'results';
+type Theme = 'light' | 'dark';
 
 export default function QuizPage() {
   const [gameState, setGameState] = useState<GameState>('intro');
@@ -30,6 +31,7 @@ export default function QuizPage() {
   const [quizMode, setQuizMode] = useState<'family' | 'room' | null>(null);
   const [room, setRoom] = useState<QuizRoom | null>(null);
   const [playerName, setPlayerName] = useState('');
+  const [theme, setTheme] = useState<Theme>('dark');
 
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
@@ -40,6 +42,10 @@ export default function QuizPage() {
       initiateAnonymousSignIn(auth);
     }
   }, [user, isUserLoading, auth]);
+
+  const toggleTheme = () => {
+    setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
 
   const handleModeSelect = (mode: 'family' | 'room') => {
     setQuizMode(mode);
@@ -97,8 +103,18 @@ export default function QuizPage() {
     setQuizMode(null);
     setRoom(null);
   }
+  
+  const getThemeClass = () => {
+    return theme === 'light' ? 'quiz-light' : 'quiz-dark';
+  }
 
   const renderContent = () => {
+    const themeToggle = (
+        <Button onClick={toggleTheme} variant="ghost" size="icon" className="absolute top-8 right-8 text-gray-300 hover:text-white">
+            {theme === 'light' ? <Moon className="w-6 h-6" /> : <Sun className="w-6 h-6" />}
+        </Button>
+    )
+
     switch (gameState) {
       case 'intro':
         return (
@@ -110,6 +126,7 @@ export default function QuizPage() {
                             Voltar
                         </Button>
                     </Link>
+                    {themeToggle}
                 </header>
                 <div className='flex-grow flex items-center justify-center w-full'>
                     <IntroCard 
@@ -123,7 +140,7 @@ export default function QuizPage() {
             </div>
         );
       case 'mode_selection':
-        return <ModeSelection onSelect={handleModeSelect} onBack={() => setGameState('intro')} />;
+        return <ModeSelection onSelect={handleModeSelect} onBack={() => setGameState('intro')} themeToggle={themeToggle} />;
       
       case 'room_lobby':
          return <RoomLobby 
@@ -140,6 +157,7 @@ export default function QuizPage() {
                     }} 
                     onStartGame={handleCategorySelect}
                     onBack={() => setGameState('mode_selection')}
+                    themeToggle={themeToggle}
                 />;
 
       case 'category_selection':
@@ -150,6 +168,7 @@ export default function QuizPage() {
                         <ArrowLeft className="w-5 h-5" />
                         Voltar
                     </Button>
+                    {themeToggle}
                 </header>
                 <CategorySelection categories={categories} onSelectCategory={handleCategorySelect} />
             </div>
@@ -186,12 +205,6 @@ export default function QuizPage() {
     }
   }
   
-  const getThemeClass = () => {
-    if (gameState === 'playing') {
-      return 'quiz-light';
-    }
-    return 'quiz-dark';
-  }
 
   return (
     <div className={cn(

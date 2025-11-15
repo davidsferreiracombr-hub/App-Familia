@@ -4,13 +4,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, Wifi, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 interface ModeSelectionProps {
     onSelect: (mode: 'family' | 'room') => void;
     onBack: () => void;
+    themeToggle: ReactNode;
 }
 
-export function ModeSelection({ onSelect, onBack }: ModeSelectionProps) {
+export function ModeSelection({ onSelect, onBack, themeToggle }: ModeSelectionProps) {
     return (
         <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen p-4">
              <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
@@ -18,6 +20,7 @@ export function ModeSelection({ onSelect, onBack }: ModeSelectionProps) {
                     <ArrowLeft className="w-5 h-5" />
                     Voltar
                 </Button>
+                 {themeToggle}
             </header>
             <div className="text-center mb-12">
                 <h1 className="text-4xl font-bold font-headline">Escolha um Modo de Jogo</h1>
