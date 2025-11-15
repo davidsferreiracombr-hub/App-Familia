@@ -24,6 +24,7 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
+  const [showContent, setShowContent] = useState(true);
   
   const currentQuestion = useMemo(() => category.questions[currentQuestionIndex], [category, currentQuestionIndex]);
   const timerDuration = TIMER_MAP[currentQuestion.difficulty];
@@ -50,15 +51,19 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
     setTimeLeft(timerDuration);
     setSelectedAnswer(null);
     setIsAnswered(false);
+    setShowContent(true); // Fade in new question
   }, [currentQuestion, timerDuration]);
 
 
   const goToNextQuestion = () => {
-    if (currentQuestionIndex < category.questions.length - 1) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
-    } else {
-      onQuizComplete(score);
-    }
+    setShowContent(false); // Start fade-out animation
+    setTimeout(() => {
+      if (currentQuestionIndex < category.questions.length - 1) {
+        setCurrentQuestionIndex(currentQuestionIndex + 1);
+      } else {
+        onQuizComplete(score);
+      }
+    }, 300); // Wait for fade-out to complete
   };
 
   const handleAnswerClick = (option: string) => {
@@ -95,34 +100,36 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
             </div>
         </div>
         
-        <div className="text-center text-xl sm:text-2xl font-semibold min-h-[9rem] flex items-center justify-center px-4 pt-16">
-            {currentQuestion.question}
-        </div>
+        <div className={cn("transition-opacity duration-300", showContent ? 'opacity-100' : 'opacity-0')}>
+          <div className="text-center text-xl sm:text-2xl font-semibold min-h-[9rem] flex items-center justify-center px-4 pt-16">
+              {currentQuestion.question}
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-          {currentQuestion.options.map((option) => {
-            const isCorrect = option === currentQuestion.answer;
-            const isSelected = option === selectedAnswer;
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            {currentQuestion.options.map((option) => {
+              const isCorrect = option === currentQuestion.answer;
+              const isSelected = option === selectedAnswer;
 
-            return (
-              <Button
-                key={option}
-                onClick={() => handleAnswerClick(option)}
-                disabled={isAnswered}
-                className={cn(
-                  'h-auto py-4 text-wrap font-semibold text-base transition-all duration-300 transform',
-                  'border-2 border-primary/20 bg-background/70',
-                  isAnswered && isCorrect && 'bg-green-500 hover:bg-green-500 text-white border-green-600 scale-105',
-                  isAnswered && isSelected && !isCorrect && 'bg-red-500 hover:bg-red-500 text-white border-red-600 scale-105',
-                  !isAnswered && 'hover:bg-primary/20 hover:scale-105'
-                )}
-                variant="outline"
-                size="lg"
-              >
-                {option}
-              </Button>
-            );
-          })}
+              return (
+                <Button
+                  key={option}
+                  onClick={() => handleAnswerClick(option)}
+                  disabled={isAnswered}
+                  className={cn(
+                    'h-auto py-4 text-wrap font-semibold text-base transition-all duration-300 transform',
+                    'border-2 border-primary/20 bg-background/70',
+                    isAnswered && isCorrect && 'bg-green-500 hover:bg-green-500 text-white border-green-600 scale-105',
+                    isAnswered && isSelected && !isCorrect && 'bg-red-500 hover:bg-red-500 text-white border-red-600 scale-105',
+                    !isAnswered && 'hover:bg-primary/20 hover:scale-105'
+                  )}
+                  variant="outline"
+                  size="lg"
+                >
+                  {option}
+                </Button>
+              );
+            })}
+          </div>
         </div>
       </CardContent>
     </Card>
