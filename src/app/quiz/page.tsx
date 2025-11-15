@@ -38,7 +38,7 @@ export default function QuizPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-body flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-background text-foreground font-body flex flex-col items-center p-4">
       <div className="w-full max-w-2xl mx-auto">
         <header className="relative flex justify-center items-center mb-10 h-10">
           <Link href="/home" className="absolute left-0 flex items-center gap-2 text-primary hover:underline">

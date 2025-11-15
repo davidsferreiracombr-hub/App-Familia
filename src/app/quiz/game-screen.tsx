@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
-import type { QuizCategory, Question } from '@/types';
+import type { QuizCategory } from '@/types';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { Timer } from 'lucide-react';
@@ -47,7 +47,6 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
   }, [timeLeft, isAnswered]);
 
   useEffect(() => {
-    // Reset for new question
     setTimeLeft(timerDuration);
     setSelectedAnswer(null);
     setIsAnswered(false);
@@ -78,27 +77,29 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
   const progressPercentage = ((currentQuestionIndex + 1) / category.questions.length) * 100;
   
   return (
-    <Card className="shadow-2xl">
-      <CardHeader>
+    <Card className="shadow-2xl border-secondary/50 bg-card/80">
+      <div className="p-6">
         <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-bold text-primary">{category.title}</h2>
-            <div className="text-lg font-semibold">
+            <div className="text-lg font-semibold text-muted-foreground">
                 {currentQuestionIndex + 1} / {category.questions.length}
             </div>
         </div>
         <Progress value={progressPercentage} className="h-2" />
-      </CardHeader>
+      </div>
       <CardContent className="space-y-8 py-8">
-        <div className="flex justify-center items-center gap-2 text-muted-foreground font-semibold text-lg">
-          <Timer className="w-6 h-6" />
-          <span>{timeLeft}s</span>
+        <div className="relative flex justify-center items-center">
+            <div className="absolute flex justify-center items-center w-24 h-24 bg-background rounded-full border-4 border-secondary">
+                 <span className="text-3xl font-bold text-primary">{timeLeft}</span>
+                 <span className="text-sm text-muted-foreground absolute bottom-5">s</span>
+            </div>
+        </div>
+        
+        <div className="text-center text-xl sm:text-2xl font-semibold min-h-[9rem] flex items-center justify-center px-4 pt-16">
+            {currentQuestion.question}
         </div>
 
-        <CardTitle className="text-center text-xl sm:text-2xl min-h-[6rem] flex items-center justify-center px-4">
-            {currentQuestion.question}
-        </CardTitle>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
           {currentQuestion.options.map((option) => {
             const isCorrect = option === currentQuestion.answer;
             const isSelected = option === selectedAnswer;
@@ -109,11 +110,11 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
                 onClick={() => handleAnswerClick(option)}
                 disabled={isAnswered}
                 className={cn(
-                  'h-auto py-4 text-wrap font-semibold text-base transition-all duration-300',
-                  'border-2 border-primary/20',
-                  isAnswered && isCorrect && 'bg-green-500 hover:bg-green-600 text-white border-green-600',
-                  isAnswered && isSelected && !isCorrect && 'bg-red-500 hover:bg-red-600 text-white border-red-600',
-                  !isAnswered && 'hover:bg-primary/10'
+                  'h-auto py-4 text-wrap font-semibold text-base transition-all duration-300 transform',
+                  'border-2 border-primary/20 bg-background/70',
+                  isAnswered && isCorrect && 'bg-green-500 hover:bg-green-500 text-white border-green-600 scale-105',
+                  isAnswered && isSelected && !isCorrect && 'bg-red-500 hover:bg-red-500 text-white border-red-600 scale-105',
+                  !isAnswered && 'hover:bg-primary/20 hover:scale-105'
                 )}
                 variant="outline"
                 size="lg"
