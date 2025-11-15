@@ -160,14 +160,8 @@ export default function OnboardingPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4 md:p-8">
       <div className="w-full max-w-5xl mx-auto text-center">
-        <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary mb-4">
-          Bem-vindo(a) ao Momentos em Família!
-        </h1>
-        <p className="text-muted-foreground text-lg mb-12">
-          Um espaço criado para fortalecer laços com diversão e aprendizado.
-        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-16">
           {onboardingSteps.map((step, index) => (
             <Card key={index} className="bg-card/50 border-none shadow-xl text-center p-6 flex flex-col items-center">
               <CardHeader className="p-0">
