@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import type { Brincadeira } from "@/types";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,26 +18,19 @@ import { Heart } from "lucide-react";
 interface ActivityModalProps {
   activity: Brincadeira | null;
   onClose: () => void;
+  isFavorited: boolean;
+  toggleFavorite: (id: number) => void;
 }
 
-export function ActivityModal({ activity, onClose }: ActivityModalProps) {
-  const [isFavorited, setIsFavorited] = useState(false);
+export function ActivityModal({ activity, onClose, isFavorited, toggleFavorite }: ActivityModalProps) {
   const { toast } = useToast();
-
-  useEffect(() => {
-    // Reset favorite state when a new activity is opened
-    if (activity) {
-      // In a real app, you would check if this activity.id is in a list of favorites
-      setIsFavorited(false);
-    }
-  }, [activity]);
 
   if (!activity) {
     return null;
   }
 
   const handleFavoriteClick = () => {
-    setIsFavorited(!isFavorited);
+    toggleFavorite(activity.id);
     toast({
       title: !isFavorited ? "Adicionado aos favoritos!" : "Removido dos favoritos",
       description: activity.title,
@@ -89,9 +81,9 @@ export function ActivityModal({ activity, onClose }: ActivityModalProps) {
         </div>
 
         <DialogFooter className="mt-auto pt-4 border-t">
-          <Button variant={isFavorited ? "default" : "outline"} onClick={handleFavoriteClick}>
-            <Heart className={`mr-2 h-4 w-4 ${isFavorited ? 'fill-current' : ''}`} />
-            {isFavorited ? "Favoritado" : "Favoritar"}
+          <Button variant="outline" onClick={handleFavoriteClick}>
+            <Heart className={`mr-2 h-4 w-4 ${isFavorited ? 'fill-current text-primary' : ''}`} />
+            {isFavorited ? "Remover Favorito" : "Favoritar"}
           </Button>
         </DialogFooter>
       </DialogContent>

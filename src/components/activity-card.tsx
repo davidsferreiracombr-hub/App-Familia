@@ -10,18 +10,23 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Clock, Users, Tag, ClipboardList } from "lucide-react";
+import { Clock, Users, Tag, ClipboardList, Heart } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-interface ActivityCardProps {
+interface ActivityCardProps extends React.HTMLAttributes<HTMLDivElement> {
   brincadeira: Brincadeira;
   onOpen: (brincadeira: Brincadeira) => void;
+  isFavorited: boolean;
 }
 
-export function ActivityCard({ brincadeira, onOpen }: ActivityCardProps) {
+export function ActivityCard({ brincadeira, onOpen, isFavorited, ...props }: ActivityCardProps) {
   return (
-    <Card className="flex flex-col h-full transition-transform transform hover:scale-105 hover:shadow-xl">
+    <Card {...props} className="flex flex-col h-full transition-transform transform hover:scale-105 hover:shadow-xl">
       <CardHeader>
-        <CardTitle className="font-headline text-xl">{brincadeira.title}</CardTitle>
+        <div className="flex justify-between items-start">
+          <CardTitle className="font-headline text-xl pr-2">{brincadeira.title}</CardTitle>
+          <Heart className={cn("w-6 h-6 text-muted shrink-0 transition-colors", isFavorited && "text-primary fill-primary")} />
+        </div>
         <CardDescription className="flex items-center flex-wrap gap-x-4 gap-y-1 pt-1">
           <span className="flex items-center gap-1.5">
             <Tag className="w-3.5 h-3.5" />

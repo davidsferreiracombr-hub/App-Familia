@@ -7,7 +7,7 @@ import { ActivityCard } from '@/components/activity-card';
 import { ActivityModal } from '@/components/activity-modal';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Search } from 'lucide-react';
+import { Search, Heart } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/select"
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { BackToTopButton } from '@/components/back-to-top-button';
 
 const brincadeiras: Brincadeira[] = brincadeirasData;
 
@@ -25,6 +27,11 @@ export default function BrincadeirasPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedAge, setSelectedAge] = useState('All');
+  const [favorites, setFavorites] = useState<Set<number>>(() => {
+    if (typeof window === 'undefined') return new Set();
+    const saved = localStorage.getItem('favorite_brincadeiras');
+    return saved ? new Set(JSON.parse(saved)) : new Set();
+  });
 
   const activities = useMemo(() => {
     return brincadeiras
@@ -50,13 +57,28 @@ export default function BrincadeirasPage() {
   const handleCloseModal = () => {
     setSelectedActivity(null);
   };
+  
+  const toggleFavorite = (id: number) => {
+    setFavorites(prev => {
+      const newFavorites = new Set(prev);
+      if (newFavorites.has(id)) {
+        newFavorites.delete(id);
+      } else {
+        newFavorites.add(id);
+      }
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('favorite_brincadeiras', JSON.stringify(Array.from(newFavorites)));
+      }
+      return newFavorites;
+    });
+  };
 
   return (
     <>
       <div className="min-h-screen bg-background text-foreground font-body">
         <div className="container mx-auto px-4 py-8">
           <header className="relative flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
-             <Link href="/home" className="absolute left-0 top-0 md:relative flex items-center gap-2 text-primary hover:underline mb-4 md:mb-0">
+             <Link href="/home" className="absolute left-0 top-0 flex items-center gap-2 text-primary hover:underline mb-4 md:mb-0">
               <ArrowLeft className="w-5 h-5" />
               Voltar
             </Link>
@@ -66,9 +88,12 @@ export default function BrincadeirasPage() {
               </h1>
               <p className="text-muted-foreground mt-1">Atividades para aprender e se divertir</p>
             </div>
-            <Badge variant="secondary" className="text-lg py-2 px-4 whitespace-nowrap hidden md:block">
-              {brincadeiras.length}+ Atividades
-            </Badge>
+             <Link href="/favoritos" passHref className="absolute right-0 top-0 md:relative">
+               <Button variant="ghost" size="icon">
+                  <Heart className="w-6 h-6 text-primary fill-primary/20" />
+                  <span className="sr-only">Favoritos</span>
+               </Button>
+            </Link>
           </header>
 
           <div className="mb-8 p-4 bg-card/50 border rounded-lg shadow-sm">
@@ -107,9 +132,15 @@ export default function BrincadeirasPage() {
 
           <main>
             {activities.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {activities.map((b) => (
-                  <ActivityCard key={b.id} brincadeira={b} onOpen={handleOpenModal} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-fade-in-up">
+                {activities.map((b, index) => (
+                  <ActivityCard 
+                    key={b.id} 
+                    brincadeira={b} 
+                    onOpen={handleOpenModal} 
+                    isFavorited={favorites.has(b.id)}
+                    style={{ animationDelay: `${index * 50}ms` }}
+                  />
                 ))}
               </div>
             ) : (
@@ -120,7 +151,13 @@ export default function BrincadeirasPage() {
           </main>
         </div>
       </div>
-      <ActivityModal activity={selectedActivity} onClose={handleCloseModal} />
+      <ActivityModal 
+        activity={selectedActivity} 
+        onClose={handleCloseModal} 
+        isFavorited={selectedActivity ? favorites.has(selectedActivity.id) : false}
+        toggleFavorite={toggleFavorite}
+      />
+      <BackToTopButton />
     </>
   );
 }

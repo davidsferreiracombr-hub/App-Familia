@@ -36,14 +36,15 @@ export function CategorySelection({ categories, onSelectCategory }: CategorySele
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 pt-6">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {categories.map((category) => {
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 animate-fade-in-up">
+          {categories.map((category, index) => {
             const Icon = iconComponents[category.icon] || LucideIcons.HelpCircle;
             return (
                 <button
                     key={category.id}
                     onClick={() => onSelectCategory(category)}
                     className="flex flex-col items-center justify-center gap-2 p-4 border rounded-lg bg-background/70 hover:bg-accent/50 hover:shadow-md hover:scale-105 transition-all text-center h-28"
+                    style={{ animationDelay: `${index * 50}ms` }}
                 >
                     <Icon className="w-8 h-8 text-primary" />
                     <span className="font-medium text-sm">{category.title}</span>
