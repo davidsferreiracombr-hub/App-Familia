@@ -23,16 +23,3 @@ export type QuizCategory = {
   icon: string;
   questions: Question[];
 };
-
-export type QuizRoom = {
-  id: string;
-  name: string;
-  hostId: string;
-  players: string[]; // array of user UIDs
-  playerNames: Record<string, string>; // map of UID to player name
-  playerScores: Record<string, number>; // map of UID to score
-  status: 'waiting' | 'playing' | 'finished';
-  categoryId?: string;
-  questions: Question[];
-  currentQuestionIndex: number;
-};

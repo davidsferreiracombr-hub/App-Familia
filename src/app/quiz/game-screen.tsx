@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import type { QuizCategory } from '@/types';
+import { useState, useMemo, useCallback } from 'react';
+import type { QuizCategory, Question } from '@/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Check, X } from 'lucide-react';
@@ -9,7 +9,7 @@ import { Progress } from '@/components/ui/progress';
 
 interface GameScreenProps {
   category: QuizCategory;
-  onQuizComplete: (finalScore: number) => void;
+  onQuizComplete: (finalScore: number, answers: string[]) => void;
   onQuit: () => void;
 }
 
@@ -19,6 +19,7 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [showContent, setShowContent] = useState(true);
+  const [playerAnswers, setPlayerAnswers] = useState<string[]>([]);
 
   const currentQuestion = useMemo(() => category.questions[currentQuestionIndex], [category, currentQuestionIndex]);
   const progress = ((currentQuestionIndex) / category.questions.length) * 100;
@@ -29,13 +30,13 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
       if (currentQuestionIndex < category.questions.length - 1) {
         setCurrentQuestionIndex(currentQuestionIndex + 1);
       } else {
-        onQuizComplete(score);
+        onQuizComplete(score, [...playerAnswers, selectedAnswer || '']);
       }
       setShowContent(true);
       setIsAnswered(false);
       setSelectedAnswer(null);
     }, 500); // Increased delay to allow seeing the result
-  }, [currentQuestionIndex, category.questions.length, onQuizComplete, score]);
+  }, [currentQuestionIndex, category.questions.length, onQuizComplete, score, playerAnswers, selectedAnswer]);
   
 
   const handleAnswerClick = (option: string) => {
@@ -44,6 +45,7 @@ export function GameScreen({ category, onQuizComplete, onQuit }: GameScreenProps
     const isCorrect = option === currentQuestion.answer;
     setIsAnswered(true);
     setSelectedAnswer(option);
+    setPlayerAnswers(prev => [...prev, option]);
 
     if (isCorrect) {
       setScore(score + 1);

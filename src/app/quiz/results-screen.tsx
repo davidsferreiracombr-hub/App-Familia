@@ -1,8 +1,10 @@
 "use client";
 
 import { Button } from '@/components/ui/button';
-import { Award, Trophy } from 'lucide-react';
-import type { QuizRoom } from '@/types';
+import { Award, CheckCircle, XCircle } from 'lucide-react';
+import type { Question } from '@/types';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { cn } from '@/lib/utils';
 
 interface ResultsScreenProps {
   score: number;
@@ -10,14 +12,60 @@ interface ResultsScreenProps {
   onPlayAgain: () => void;
   onGoHome: () => void;
   mode: 'family' | 'room' | null;
-  room: QuizRoom | null;
+  questions: Question[];
+  playerAnswers: string[];
 }
 
-export function ResultsScreen({ score, totalQuestions, onPlayAgain, onGoHome, mode, room }: ResultsScreenProps) {
+export function ResultsScreen({ score, totalQuestions, onPlayAgain, onGoHome, mode, questions, playerAnswers }: ResultsScreenProps) {
   const percentage = Math.round((score / totalQuestions) * 100);
 
-  const sortedScores = room ? Object.entries(room.playerScores).sort(([, a], [, b]) => b - a) : [];
-  const winnerScore = sortedScores.length > 0 ? sortedScores[0][1] : 0;
+  if (mode === 'room') {
+    return (
+        <div className="w-full text-center flex flex-col items-center justify-center p-2 sm:p-6">
+            <div className="bg-card rounded-2xl p-6 sm:p-8 shadow-xl w-full">
+                <header className='mb-6'>
+                    <h1 className="text-2xl font-bold text-card-foreground">Gabarito do Quiz</h1>
+                    <p className="text-muted-foreground mt-2">Confira as respostas e veja sua pontuação!</p>
+                </header>
+
+                <Accordion type="single" collapsible className="w-full text-left">
+                    {questions.map((q, index) => {
+                        const playerAnswer = playerAnswers[index];
+                        const isCorrect = playerAnswer === q.answer;
+                        return (
+                            <AccordionItem value={`item-${index}`} key={q.id}>
+                                <AccordionTrigger>
+                                    <div className="flex items-center gap-3">
+                                        {isCorrect ? (
+                                            <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0" />
+                                        ) : (
+                                            <XCircle className="h-5 w-5 text-red-500 flex-shrink-0" />
+                                        )}
+                                        <span className="flex-1">{index + 1}. {q.question}</span>
+                                    </div>
+                                </AccordionTrigger>
+                                <AccordionContent className="pl-8">
+                                    <p>Sua resposta: <span className={cn(isCorrect ? "text-green-500" : "text-red-500", "font-semibold")}>{playerAnswer || "Não respondida"}</span></p>
+                                    <p>Resposta correta: <span className="text-blue-500 font-semibold">{q.answer}</span></p>
+                                </AccordionContent>
+                            </AccordionItem>
+                        );
+                    })}
+                </Accordion>
+
+                <footer className="mt-10 w-full flex flex-col gap-4">
+                    <Button onClick={onPlayAgain} className="w-full bg-primary text-primary-foreground hover:bg-primary/90" size="lg">
+                        Jogar Novamente
+                    </Button>
+                    <Button onClick={onGoHome} variant="ghost" className="w-full">
+                        Página Inicial
+                    </Button>
+                </footer>
+            </div>
+        </div>
+    );
+  }
+
 
   return (
     <div className="w-full text-center flex flex-col items-center justify-center p-4 sm:p-6">
@@ -27,39 +75,19 @@ export function ResultsScreen({ score, totalQuestions, onPlayAgain, onGoHome, mo
         </header>
 
         <main className='flex flex-col items-center'>
-          {mode === 'family' ? (
-             <>
+            <>
                 <Award className="w-24 h-24 md:w-32 md:h-32 text-yellow-400" strokeWidth={1.5}/>
                 <h2 className="text-3xl font-bold text-card-foreground mt-4">Parabéns!</h2>
                 <p className="text-muted-foreground mt-4 mb-2">Sua Pontuação:</p>
                 <p className='text-5xl font-bold text-foreground'>
-                  {score} <span className='text-xl text-muted-foreground'>/ {totalQuestions}</span>
+                    {score} <span className='text-xl text-muted-foreground'>/ {totalQuestions}</span>
                 </p>
-             </>
-          ) : (
-            <>
-                <Trophy className="w-24 h-24 md:w-32 md:h-32 text-yellow-400" strokeWidth={1.5}/>
-                <h2 className="text-3xl font-bold text-card-foreground mt-4">
-                  {sortedScores.length > 0 ? `${room?.playerNames[sortedScores[0][0]]} Venceu!` : 'Fim de Jogo!'}
-                </h2>
-                <div className='w-full mt-6 text-left'>
-                    <h3 className='font-bold text-lg mb-2'>Placar Final:</h3>
-                    <ul className='space-y-2'>
-                        {sortedScores.map(([uid, scr]) => (
-                            <li key={uid} className='flex justify-between items-center bg-background/50 p-3 rounded-lg'>
-                                <span className='font-semibold'>{room?.playerNames[uid]}</span>
-                                <span className='font-bold text-primary'>{scr} / {totalQuestions}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
             </>
-          )}
         </main>
 
         <footer className="mt-10 w-full flex flex-col gap-4">
           <Button onClick={onPlayAgain} className="w-full bg-primary text-primary-foreground hover:bg-primary/90" size="lg">
-            {mode === 'family' ? 'Jogar Novamente' : 'Nova Sala'}
+            Jogar Novamente
           </Button>
           <Button onClick={onGoHome} variant="ghost" className="w-full">
             Página Inicial
