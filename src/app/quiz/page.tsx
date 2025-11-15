@@ -19,7 +19,7 @@ export default function QuizPage() {
 
   const handleCategorySelect = (category: QuizCategory) => {
     const shuffledQuestions = [...category.questions].sort(() => 0.5 - Math.random());
-    const gameQuestions = shuffledQuestions.slice(0, 30);
+    const gameQuestions = shuffledQuestions.slice(0, 10); // 10 questions per quiz
     
     setSelectedCategory({ ...category, questions: gameQuestions });
     setGameState('playing');
@@ -46,7 +46,9 @@ export default function QuizPage() {
   return (
     <div className={cn(
         "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
-        gameState === 'intro' ? 'bg-background text-foreground' : 'quiz-dark bg-background text-foreground'
+        gameState === 'intro' ? 'quiz-dark bg-background text-foreground' : 
+        gameState === 'playing' ? 'quiz-light bg-background text-foreground' :
+        'quiz-dark bg-background text-foreground' 
       )}>
         {gameState === 'intro' ? (
            <div className="w-full max-w-4xl mx-auto">
@@ -59,7 +61,7 @@ export default function QuizPage() {
               <CategorySelection categories={categories} onSelectCategory={handleCategorySelect} />
            </div>
         ) : (
-          <div className="w-full max-w-2xl mx-auto flex-grow flex flex-col justify-center">
+          <div className="w-full max-w-md mx-auto flex-grow flex flex-col justify-center p-4">
             {gameState === 'playing' && selectedCategory && (
               <GameScreen 
                 category={selectedCategory} 
@@ -72,6 +74,7 @@ export default function QuizPage() {
                 score={score}
                 totalQuestions={selectedCategory.questions.length}
                 onPlayAgain={handlePlayAgain}
+                onGoHome={handleQuit}
               />
             )}
           </div>

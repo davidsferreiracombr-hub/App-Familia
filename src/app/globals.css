@@ -4,36 +4,36 @@
 
 @layer base {
   :root {
-    --background: 40 100% 98%; /* Warm white */
+    --background: 35 33% 96%; /* Light Beige */
     --foreground: 20 14.3% 4.1%;
     --card: 0 0% 100%;
     --card-foreground: 20 14.3% 4.1%;
     --popover: 0 0% 100%;
     --popover-foreground: 20 14.3% 4.1%;
-    --primary: 350 85% 60%; /* Vibrant Coral */
+    --primary: 347 77% 49%; /* Soft Coral */
     --primary-foreground: 0 0% 100%;
-    --secondary: 45 100% 60%; /* Bright Gold */
+    --secondary: 45 96% 53%; /* Bright Gold */
     --secondary-foreground: 20 14.3% 4.1%;
     --muted: 30 50% 94%;
     --muted-foreground: 25 5.3% 44.7%;
-    --accent: 30 50% 90%;
+    --accent: 330 60% 92%; /* Dusty Rose */
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 60 9.1% 97.8%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 350 85% 60%;
+    --ring: 347 77% 49%;
     --radius: 0.8rem;
 
      /* Dark theme for the quiz */
-    --dark-background: 220 40% 10%;
+    --dark-background: 230 25% 18%; /* Dark Blue-Purple from reference */
     --dark-foreground: 210 40% 98%;
-    --dark-card: 220 40% 15%;
+    --dark-card: 230 25% 22%;
     --dark-card-foreground: 210 40% 98%;
-    --dark-primary: 190 85% 50%; /* Bright Cyan */
-    --dark-primary-foreground: 220 40% 10%;
-    --dark-border: 220 40% 25%;
-    --dark-input: 220 40% 25%;
+    --dark-primary: 230 40% 60%;
+    --dark-primary-foreground: 230 25% 18%;
+    --dark-border: 230 25% 30%;
+    --dark-input: 230 25% 30%;
   }
 
   .dark {
@@ -83,4 +83,14 @@
   --border: var(--dark-border);
   --input: var(--dark-input);
   --ring: var(--dark-primary);
+}
+
+.quiz-light {
+  --background: 35 33% 96%;
+  --foreground: 230 25% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 230 25% 18%;
+  --primary: 230 25% 18%;
+  --primary-foreground: 0 0% 100%;
+  --border: hsl(214.3 31.8% 91.4%);
 }
