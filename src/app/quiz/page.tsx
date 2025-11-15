@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { IntroCard } from '@/components/intro-card';
 import { ModeSelection } from './mode-selection';
-import { ThemeToggle, useTheme } from '@/components/theme-toggle';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { TimeSelection } from './time-selection';
 import { RoomInstructions } from './room-instructions';
 
@@ -27,7 +27,6 @@ export default function QuizPage() {
   const [quizMode, setQuizMode] = useState<'family' | 'room' | null>(null);
   const [playerAnswers, setPlayerAnswers] = useState<string[]>([]);
   const [timePerQuestion, setTimePerQuestion] = useState(0); // 0 for no timer
-  const { theme, getThemeClass } = useTheme();
 
   const handleModeSelect = (mode: 'family' | 'room') => {
     setQuizMode(mode);
@@ -176,8 +175,7 @@ export default function QuizPage() {
   
   return (
     <div className={cn(
-        "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
-        getThemeClass()
+        "min-h-screen font-body flex flex-col items-center transition-colors duration-500 bg-background text-foreground"
       )}>
         {renderContent()}
     </div>

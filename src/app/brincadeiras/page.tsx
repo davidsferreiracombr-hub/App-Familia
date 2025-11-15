@@ -20,7 +20,7 @@ import { BackToTopButton } from '@/components/back-to-top-button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { IntroCard } from '@/components/intro-card';
 import { cn } from '@/lib/utils';
-import { ThemeToggle, useTheme } from '@/components/theme-toggle';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const brincadeiras: Brincadeira[] = brincadeirasData;
 
@@ -36,7 +36,6 @@ export default function BrincadeirasPage() {
     return saved ? new Set(JSON.parse(saved)) : new Set();
   });
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
-  const { theme, getThemeClass } = useTheme();
 
   const activities = useMemo(() => {
     return brincadeiras
@@ -82,7 +81,6 @@ export default function BrincadeirasPage() {
     return (
         <div className={cn(
             "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
-            getThemeClass(),
             "bg-background text-foreground"
         )}>
             <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen p-4">
@@ -113,7 +111,6 @@ export default function BrincadeirasPage() {
     <>
       <div className={cn(
         "min-h-screen font-body transition-colors duration-500",
-        getThemeClass(),
         "bg-background text-foreground"
       )}>
         <div className="container mx-auto px-4 py-8">

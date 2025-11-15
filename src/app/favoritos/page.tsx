@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { ArrowLeft, Heart } from 'lucide-react';
 import { BackToTopButton } from '@/components/back-to-top-button';
 import { Button } from '@/components/ui/button';
-import { ThemeToggle, useTheme } from '@/components/theme-toggle';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 
 const todasBrincadeiras: Brincadeira[] = brincadeirasData;
@@ -21,7 +21,6 @@ export default function FavoritosPage() {
     const saved = localStorage.getItem('favorite_brincadeiras');
     return saved ? new Set(JSON.parse(saved)) : new Set();
   });
-  const { theme, getThemeClass } = useTheme();
 
   const favoriteActivities = useMemo(() => {
     return todasBrincadeiras.filter(b => favoriteIds.has(b.id));
@@ -54,7 +53,6 @@ export default function FavoritosPage() {
     <>
       <div className={cn(
         "min-h-screen font-body transition-colors duration-500",
-        getThemeClass(),
         "bg-background text-foreground"
       )}>
         <div className="container mx-auto px-4 py-8">

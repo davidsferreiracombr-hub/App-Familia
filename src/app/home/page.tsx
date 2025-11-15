@@ -10,16 +10,12 @@ import {
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { ThemeToggle, useTheme } from '@/components/theme-toggle';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function HomePage() {
-  const { getThemeClass } = useTheme();
-
   return (
     <div className={cn(
-        "min-h-screen font-body flex flex-col items-center justify-center p-4 transition-colors duration-500",
-        getThemeClass(),
-        "bg-background text-foreground"
+        "min-h-screen font-body flex flex-col items-center justify-center p-4 transition-colors duration-500 bg-background text-foreground"
       )}>
         <header className="w-full max-w-4xl flex justify-between items-center py-4 px-2">
           <Link href="/" passHref>
