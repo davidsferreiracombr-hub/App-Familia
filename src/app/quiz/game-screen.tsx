@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -26,24 +27,8 @@ export function GameScreen({ category, onQuizComplete, onQuit, timePerQuestion }
   const currentQuestion = useMemo(() => category.questions[currentQuestionIndex], [category, currentQuestionIndex]);
   const progress = ((currentQuestionIndex) / category.questions.length) * 100;
   const timeProgress = timePerQuestion > 0 ? (timeLeft / timePerQuestion) * 100 : 0;
+  const isRoomMode = timePerQuestion > 0;
   
-  useEffect(() => {
-    if (timePerQuestion > 0 && !isAnswered) {
-      const timer = setInterval(() => {
-        setTimeLeft((prevTime) => {
-          if (prevTime <= 1) {
-            clearInterval(timer);
-            handleTimeUp();
-            return 0;
-          }
-          return prevTime - 1;
-        });
-      }, 1000);
-      return () => clearInterval(timer);
-    }
-  }, [currentQuestionIndex, timePerQuestion, isAnswered]);
-
-
   const goToNextQuestion = useCallback(() => {
     setShowContent(false);
     setTimeout(() => {
@@ -56,12 +41,28 @@ export function GameScreen({ category, onQuizComplete, onQuit, timePerQuestion }
       } else {
         onQuizComplete(score, [...playerAnswers, selectedAnswer || '']);
       }
-    }, timePerQuestion > 0 ? 2000 : 500); // Longer delay to see answer if timed
-  }, [currentQuestionIndex, category.questions.length, onQuizComplete, score, playerAnswers, selectedAnswer, timePerQuestion]);
+    }, isRoomMode ? 2000 : 500); // Longer delay to see answer if timed
+  }, [currentQuestionIndex, category.questions.length, onQuizComplete, score, playerAnswers, selectedAnswer, timePerQuestion, isRoomMode]);
   
+  useEffect(() => {
+    if (isRoomMode && !isAnswered) {
+      const timer = setInterval(() => {
+        setTimeLeft((prevTime) => {
+          if (prevTime <= 1) {
+            clearInterval(timer);
+            handleTimeUp();
+            return 0;
+          }
+          return prevTime - 1;
+        });
+      }, 1000);
+      return () => clearInterval(timer);
+    }
+  }, [currentQuestionIndex, isRoomMode, isAnswered, goToNextQuestion]);
+
 
   const handleAnswerClick = (option: string) => {
-    if (isAnswered) return;
+    if (isAnswered || isRoomMode) return;
 
     const isCorrect = option === currentQuestion.answer;
     setIsAnswered(true);
@@ -79,7 +80,7 @@ export function GameScreen({ category, onQuizComplete, onQuit, timePerQuestion }
   
   const handleTimeUp = () => {
     if (isAnswered) return;
-    setIsAnswered(true);
+    setIsAnswered(true); // Mark as answered to show the correct answer
     setPlayerAnswers(prev => [...prev, '']); // Record no answer
     setTimeout(() => {
         goToNextQuestion();
@@ -103,7 +104,7 @@ export function GameScreen({ category, onQuizComplete, onQuit, timePerQuestion }
             <h2 className="text-xl md:text-2xl font-bold text-center mb-4 text-white">
               {currentQuestion.question}
             </h2>
-            {timePerQuestion > 0 && (
+            {isRoomMode && (
                 <div className="absolute -bottom-2 w-full">
                     <Progress value={timeProgress} className="h-1 bg-white/20" indicatorClassName="bg-white" />
                 </div>
@@ -121,24 +122,25 @@ export function GameScreen({ category, onQuizComplete, onQuit, timePerQuestion }
               <button
                 key={option}
                 onClick={() => handleAnswerClick(option)}
-                disabled={isAnswered}
+                disabled={isAnswered || isRoomMode}
                 className={cn(
                   'w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between text-base font-semibold',
                   'border-transparent bg-white/10 text-white',
-                   !isAnswered && 'hover:bg-white/20',
+                   !isAnswered && !isRoomMode && 'hover:bg-white/20',
+                   isRoomMode && 'cursor-default',
                    revealCorrect && isCorrectAnswer && 'border-green-500 bg-green-500/20 text-white',
                    revealCorrect && !isCorrectAnswer && isSelected && 'border-red-500 bg-red-500/20 text-white',
                 )}
               >
                 <span>{option}</span>
-                {revealCorrect && isCorrectAnswer && (
+                {revealCorrect && isCorrectAnswer && !isRoomMode && (
                   <div className={cn(
                     "w-6 h-6 rounded-full flex items-center justify-center text-white bg-green-500",
                   )}>
                     <Check className="w-4 h-4" />
                   </div>
                 )}
-                 {revealCorrect && !isCorrectAnswer && isSelected && (
+                 {revealCorrect && !isCorrectAnswer && isSelected && !isRoomMode &&(
                   <div className={cn(
                     "w-6 h-6 rounded-full flex items-center justify-center text-white bg-red-500",
                   )}>
