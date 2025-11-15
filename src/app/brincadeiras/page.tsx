@@ -6,7 +6,7 @@ import type { Brincadeira } from '@/types';
 import { ActivityCard } from '@/components/activity-card';
 import { ActivityModal } from '@/components/activity-modal';
 import { Input } from '@/components/ui/input';
-import { Search, Heart, SlidersHorizontal, ArrowLeft } from 'lucide-react';
+import { Search, Heart, SlidersHorizontal, ArrowLeft, Gamepad2 } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -18,10 +18,13 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { BackToTopButton } from '@/components/back-to-top-button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { IntroCard } from '@/components/intro-card';
+import { cn } from '@/lib/utils';
 
 const brincadeiras: Brincadeira[] = brincadeirasData;
 
 export default function BrincadeirasPage() {
+  const [view, setView] = useState<'intro' | 'list'>('intro');
   const [selectedActivity, setSelectedActivity] = useState<Brincadeira | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -73,17 +76,42 @@ export default function BrincadeirasPage() {
     });
   };
 
+  if (view === 'intro') {
+    return (
+        <div className={cn(
+            "min-h-screen text-foreground font-body flex flex-col items-center justify-center p-4 relative",
+            "bg-background"
+        )}>
+             <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full max-w-4xl mx-auto">
+                <Link href="/home" passHref>
+                    <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                        <ArrowLeft className="w-5 h-5" />
+                        Voltar
+                    </Button>
+                </Link>
+             </header>
+            <div className='flex-grow flex items-center justify-center w-full'>
+                <IntroCard
+                    icon={Gamepad2}
+                    title="Brincadeiras em Família"
+                    description="Explore +100 atividades para todas as idades, da criatividade ao movimento, e fortaleça os laços familiares."
+                    buttonText="Explorar Brincadeiras"
+                    onButtonClick={() => setView('list')}
+                />
+            </div>
+        </div>
+    )
+  }
+
   return (
     <>
       <div className="min-h-screen bg-background text-foreground font-body">
         <div className="container mx-auto px-4 py-8">
           <header className="relative flex justify-between items-center mb-8">
-             <Link href="/home" passHref>
-                <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
-                    <ArrowLeft className="w-5 h-5" />
-                    Voltar
-                </Button>
-            </Link>
+             <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary" onClick={() => setView('intro')}>
+                <ArrowLeft className="w-5 h-5" />
+                Voltar
+            </Button>
             <div className="text-center absolute left-1/2 -translate-x-1/2">
               <h1 className="text-2xl font-bold font-headline text-foreground">
                 Brincadeiras
