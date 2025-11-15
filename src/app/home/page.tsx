@@ -1,6 +1,6 @@
 "use client";
 
-import { Brain, Gamepad2 } from 'lucide-react';
+import { Brain, Gamepad2, ArrowLeft } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -9,13 +9,20 @@ import {
 } from "@/components/ui/card";
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
   return (
     <div className={cn(
-        "min-h-screen text-foreground font-body flex flex-col items-center justify-center p-4",
+        "min-h-screen text-foreground font-body flex flex-col items-center justify-center p-4 relative",
         "quiz-dark bg-background"
       )}>
+        <Link href="/" passHref>
+          <Button variant="ghost" className="absolute top-8 left-8 flex items-center gap-2 text-gray-400 hover:text-white">
+            <ArrowLeft className="w-5 h-5" />
+            Voltar
+          </Button>
+        </Link>
       <header className="text-center mb-12">
         <h1 className="text-5xl font-bold font-headline text-dark-card-foreground tracking-tight">
           Momentos em Família
