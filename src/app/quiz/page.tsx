@@ -17,7 +17,7 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
 
   const handleCategorySelect = (category: QuizCategory) => {
-    // Shuffle questions and select the first 5
+    // Shuffle questions and select the first 30
     const shuffledQuestions = [...category.questions].sort(() => 0.5 - Math.random());
     const gameQuestions = shuffledQuestions.slice(0, 30);
     

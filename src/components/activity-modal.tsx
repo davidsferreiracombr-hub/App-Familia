@@ -90,7 +90,7 @@ export function ActivityModal({ activity, onClose }: ActivityModalProps) {
         <DialogFooter className="mt-auto pt-4 border-t">
           <Button variant={isFavorited ? "default" : "outline"} onClick={handleFavoriteClick}>
             <Heart className={`mr-2 h-4 w-4 ${isFavorited ? 'fill-current' : ''}`} />
-            {isFavorited ? "Favoritado" : "Favoritar"}
+            {isFavorited ? "Favoritado" : "Remover"}
           </Button>
         </DialogFooter>
       </DialogContent>
