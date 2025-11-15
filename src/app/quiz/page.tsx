@@ -14,10 +14,11 @@ import { IntroCard } from '@/components/intro-card';
 import { ModeSelection } from './mode-selection';
 import { ThemeToggle, useTheme } from '@/components/theme-toggle';
 import { TimeSelection } from './time-selection';
+import { RoomInstructions } from './room-instructions';
 
 const categories: QuizCategory[] = quizData.categories;
 
-type GameState = 'intro' | 'mode_selection' | 'category_selection' | 'time_selection' | 'playing' | 'results';
+type GameState = 'intro' | 'mode_selection' | 'room_instructions' | 'category_selection' | 'time_selection' | 'playing' | 'results';
 
 export default function QuizPage() {
   const [gameState, setGameState] = useState<GameState>('intro');
@@ -26,11 +27,15 @@ export default function QuizPage() {
   const [quizMode, setQuizMode] = useState<'family' | 'room' | null>(null);
   const [playerAnswers, setPlayerAnswers] = useState<string[]>([]);
   const [timePerQuestion, setTimePerQuestion] = useState(0); // 0 for no timer
-  const { getThemeClass } = useTheme();
+  const { theme, getThemeClass } = useTheme();
 
   const handleModeSelect = (mode: 'family' | 'room') => {
     setQuizMode(mode);
-    setGameState('category_selection');
+    if (mode === 'room') {
+      setGameState('room_instructions');
+    } else {
+      setGameState('category_selection');
+    }
   };
 
   const handleCategorySelect = (category: QuizCategory) => {
@@ -105,11 +110,15 @@ export default function QuizPage() {
       case 'mode_selection':
         return <ModeSelection onSelect={handleModeSelect} onBack={() => setGameState('intro')} />;
       
+      case 'room_instructions':
+        return <RoomInstructions onContinue={() => setGameState('category_selection')} onBack={() => setGameState('mode_selection')} />;
+      
       case 'category_selection':
+        const backState = quizMode === 'room' ? 'room_instructions' : 'mode_selection';
         return (
             <div className="w-full max-w-4xl mx-auto">
                  <header className="w-full flex justify-between items-center py-4 px-2">
-                    <Button variant="ghost" onClick={handleQuit} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                    <Button variant="ghost" onClick={() => setGameState(backState)} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                         <ArrowLeft className="w-5 h-5" />
                         <span className="hidden sm:inline">Voltar</span>
                     </Button>
@@ -169,8 +178,8 @@ export default function QuizPage() {
   return (
     <div className={cn(
         "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
-        getThemeClass(),
-        "bg-background text-foreground"
+        theme === 'light' ? '' : 'dark', // Apply dark class for shadcn dark mode
+        getThemeClass()
       )}>
         {renderContent()}
     </div>
