@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from 'react';
-import type { QuizCategory } from '@/types';
+import { useState, useEffect } from 'react';
+import type { QuizCategory, QuizRoom } from '@/types';
 import Link from 'next/link';
 import { ArrowLeft, Brain } from 'lucide-react';
 import quizData from '@/data/quiz.json';
@@ -11,30 +11,80 @@ import { ResultsScreen } from './results-screen';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { IntroCard } from '@/components/intro-card';
+import { ModeSelection } from './mode-selection';
+import { RoomLobby } from './room-lobby';
+import { useUser } from '@/firebase';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
+import { useAuth } from '@/firebase/provider';
+import { doc, setDoc } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
 
 const categories: QuizCategory[] = quizData.categories;
 
-type GameState = 'intro' | 'category_selection' | 'playing' | 'results';
+type GameState = 'intro' | 'mode_selection' | 'room_lobby' | 'category_selection' | 'playing' | 'results';
 
 export default function QuizPage() {
   const [gameState, setGameState] = useState<GameState>('intro');
   const [selectedCategory, setSelectedCategory] = useState<QuizCategory | null>(null);
   const [score, setScore] = useState(0);
+  const [quizMode, setQuizMode] = useState<'family' | 'room' | null>(null);
+  const [room, setRoom] = useState<QuizRoom | null>(null);
+  const [playerName, setPlayerName] = useState('');
+
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const firestore = useFirestore();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      initiateAnonymousSignIn(auth);
+    }
+  }, [user, isUserLoading, auth]);
+
+  const handleModeSelect = (mode: 'family' | 'room') => {
+    setQuizMode(mode);
+    if (mode === 'family') {
+      setGameState('category_selection');
+    } else {
+      setGameState('room_lobby');
+    }
+  };
 
   const handleCategorySelect = (category: QuizCategory) => {
     const shuffledQuestions = [...category.questions].sort(() => 0.5 - Math.random());
-    setSelectedCategory({ ...category, questions: shuffledQuestions.slice(0, 30) });
+    const quizQuestions = shuffledQuestions.slice(0, 30);
+
+    if (quizMode === 'room' && room && user) {
+        const roomDocRef = doc(firestore, "quiz_rooms", room.id);
+        setDoc(roomDocRef, {
+            questions: quizQuestions,
+            status: 'playing'
+        }, { merge: true });
+    }
+    
+    setSelectedCategory({ ...category, questions: quizQuestions });
     setGameState('playing');
     setScore(0);
   };
-
+  
   const handleQuizComplete = (finalScore: number) => {
     setScore(finalScore);
+    if (quizMode === 'room' && room && user) {
+      const roomDocRef = doc(firestore, "quiz_rooms", room.id);
+      const newScores = { ...room.playerScores, [user.uid]: finalScore };
+       setDoc(roomDocRef, {
+        playerScores: newScores
+      }, { merge: true });
+    }
     setGameState('results');
   };
-
+  
   const handlePlayAgain = () => {
-    setGameState('category_selection');
+    if (quizMode === 'family') {
+        setGameState('category_selection');
+    } else {
+        setGameState('room_lobby')
+    }
     setSelectedCategory(null);
     setScore(0);
   };
@@ -43,6 +93,8 @@ export default function QuizPage() {
     setGameState('intro');
     setSelectedCategory(null);
     setScore(0);
+    setQuizMode(null);
+    setRoom(null);
   }
 
   const renderContent = () => {
@@ -64,11 +116,31 @@ export default function QuizPage() {
                         title="Quiz Interativo"
                         description="Desafie seu conhecimento em 12 categorias diferentes e veja quem sabe mais!"
                         buttonText="Começar Agora"
-                        onButtonClick={() => setGameState('category_selection')}
+                        onButtonClick={() => setGameState('mode_selection')}
                     />
                 </div>
             </div>
         );
+      case 'mode_selection':
+        return <ModeSelection onSelect={handleModeSelect} onBack={() => setGameState('intro')} />;
+      
+      case 'room_lobby':
+         return <RoomLobby 
+                    onRoomJoined={(joinedRoom, name) => {
+                        setRoom(joinedRoom);
+                        setPlayerName(name);
+                        if (joinedRoom.status === 'playing') {
+                            setSelectedCategory({
+                                ...categories.find(c => c.id === joinedRoom.categoryId)!,
+                                questions: joinedRoom.questions,
+                            })
+                            setGameState('playing');
+                        }
+                    }} 
+                    onStartGame={handleCategorySelect}
+                    onBack={() => setGameState('mode_selection')}
+                />;
+
       case 'category_selection':
         return (
             <div className="w-full max-w-4xl mx-auto">
@@ -102,6 +174,8 @@ export default function QuizPage() {
                         totalQuestions={selectedCategory.questions.length}
                         onPlayAgain={handlePlayAgain}
                         onGoHome={handleQuit}
+                        room={room}
+                        mode={quizMode}
                     />
                 )}
             </div>
