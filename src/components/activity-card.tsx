@@ -9,8 +9,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Heart, Paintbrush, Brain, Users, Move, Utensils, Leaf, ThumbsUp } from "lucide-react";
+import { Heart, Paintbrush, Brain, Users, Move, Utensils, Leaf, ThumbsUp, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 interface ActivityCardProps extends React.HTMLAttributes<HTMLDivElement> {
   brincadeira: Brincadeira;
@@ -40,40 +41,36 @@ export function ActivityCard({ brincadeira, onOpen, isFavorited, toggleFavorite,
   return (
     <Card 
       {...props} 
-      className="flex flex-col h-full text-center items-center p-6 cursor-pointer transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 bg-card"
+      className="flex flex-col h-full cursor-pointer transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 bg-card group"
       onClick={() => onOpen(brincadeira)}
     >
-      <CardHeader className="p-0 mb-4 w-full">
-        <div 
-          className={cn(
-            "w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 relative transition-colors", 
-            isFavorited ? "bg-primary/20" : "bg-secondary/20"
-          )}
-        >
-          <Icon className={cn("w-12 h-12", isFavorited ? "text-primary" : "text-secondary-foreground")} />
-           <Button 
+      <CardHeader className="flex-row items-center justify-between p-4 space-y-0">
+          <Badge variant="secondary">{brincadeira.category}</Badge>
+          <Button 
             size="icon" 
             variant="ghost" 
-            className="absolute -top-1 -right-1 h-8 w-8 rounded-full bg-background"
+            className="h-8 w-8 rounded-full"
             onClick={handleFavoriteClick}
           >
             <Heart 
               className={cn(
-                "w-5 h-5 text-muted-foreground transition-all", 
+                "w-5 h-5 text-muted-foreground transition-all group-hover:text-primary", 
                 isFavorited && "text-primary fill-primary"
               )} 
             />
           </Button>
-        </div>
-        <CardTitle className="font-headline text-xl leading-snug">{brincadeira.title}</CardTitle>
       </CardHeader>
-      <CardContent className="p-0 flex-grow">
-        <p className="text-sm text-muted-foreground">{brincadeira.ageRange}</p>
+      <CardContent className="p-4 flex-grow">
+        <CardTitle className="font-headline text-lg leading-snug">{brincadeira.title}</CardTitle>
       </CardContent>
-      <CardFooter className="p-0 mt-6 w-full">
-        <Button variant="outline" className="w-full" onClick={() => onOpen(brincadeira)}>
-          Ver Detalhes
-        </Button>
+      <CardFooter className="p-4 mt-4">
+        <div className="flex justify-between items-center w-full">
+            <span className="text-sm text-muted-foreground">{brincadeira.ageRange}</span>
+            <Button variant="link" className="p-0 h-auto text-primary">
+                Ver Detalhes
+                <ArrowRight className="ml-1 h-4 w-4" />
+            </Button>
+        </div>
       </CardFooter>
     </Card>
   );
