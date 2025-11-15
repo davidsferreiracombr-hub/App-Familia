@@ -16,6 +16,12 @@ const iconComponents: { [key: string]: React.ElementType } = {
   Popcorn: LucideIcons.Popcorn,
   Globe: LucideIcons.Globe,
   BrainCircuit: LucideIcons.BrainCircuit,
+  Music: LucideIcons.Music,
+  Clapperboard: LucideIcons.Clapperboard,
+  Dog: LucideIcons.Dog,
+  HeartPulse: LucideIcons.HeartPulse,
+  Laptop: LucideIcons.Laptop,
+  ChefHat: LucideIcons.ChefHat,
 };
 
 
@@ -31,17 +37,17 @@ export function CategorySelection({ categories, onSelectCategory }: CategorySele
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="font-semibold text-center">Escolha uma categoria:</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {categories.map((category) => {
             const Icon = iconComponents[category.icon] || LucideIcons.HelpCircle;
             return (
                 <button
                     key={category.id}
                     onClick={() => onSelectCategory(category)}
-                    className="flex flex-col items-center justify-center gap-2 p-4 border rounded-lg bg-background hover:bg-accent/50 hover:shadow-md transition-all text-center"
+                    className="flex flex-col items-center justify-center gap-2 p-4 border rounded-lg bg-background hover:bg-accent/50 hover:shadow-md transition-all text-center h-28"
                 >
                     <Icon className="w-8 h-8 text-primary" />
-                    <span className="font-medium">{category.title}</span>
+                    <span className="font-medium text-sm">{category.title}</span>
                 </button>
             );
           })}
