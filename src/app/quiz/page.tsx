@@ -57,6 +57,7 @@ export default function QuizPage() {
     if (quizMode === 'room' && room && user) {
         const roomDocRef = doc(firestore, "quiz_rooms", room.id);
         setDoc(roomDocRef, {
+            categoryId: category.id,
             questions: quizQuestions,
             status: 'playing'
         }, { merge: true });
@@ -101,8 +102,8 @@ export default function QuizPage() {
     switch (gameState) {
       case 'intro':
         return (
-            <div className="w-full max-w-4xl mx-auto">
-                <header className="relative flex justify-center items-center my-8 h-10 px-4">
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen">
+                <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
                     <Link href="/home" passHref>
                         <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
                             <ArrowLeft className="w-5 h-5" />
@@ -129,7 +130,7 @@ export default function QuizPage() {
                     onRoomJoined={(joinedRoom, name) => {
                         setRoom(joinedRoom);
                         setPlayerName(name);
-                        if (joinedRoom.status === 'playing') {
+                        if (joinedRoom.status === 'playing' && joinedRoom.categoryId) {
                             setSelectedCategory({
                                 ...categories.find(c => c.id === joinedRoom.categoryId)!,
                                 questions: joinedRoom.questions,
@@ -144,7 +145,7 @@ export default function QuizPage() {
       case 'category_selection':
         return (
             <div className="w-full max-w-4xl mx-auto">
-                <header className="relative flex justify-center items-center my-8 h-10 px-4">
+                <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
                     <Button variant="ghost" onClick={handleQuit} className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
                         <ArrowLeft className="w-5 h-5" />
                         Voltar
@@ -184,11 +185,19 @@ export default function QuizPage() {
         return null;
     }
   }
+  
+  const getThemeClass = () => {
+    if (gameState === 'playing') {
+      return 'quiz-light';
+    }
+    return 'quiz-dark';
+  }
 
   return (
     <div className={cn(
         "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
-        "quiz-dark bg-background text-foreground"
+        getThemeClass(),
+        "bg-background text-foreground"
       )}>
         {renderContent()}
     </div>

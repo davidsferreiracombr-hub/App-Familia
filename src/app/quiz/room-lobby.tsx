@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useUser } from '@/firebase';
@@ -34,6 +34,13 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
   const roomRef = activeRoomId ? doc(firestore, 'quiz_rooms', activeRoomId) : null;
   const { data: roomData } = useDoc<QuizRoom>(roomRef);
 
+  useEffect(() => {
+    if (roomData && roomData.status === 'playing' && roomData.categoryId) {
+        onRoomJoined(roomData, playerName);
+    }
+  }, [roomData, onRoomJoined, playerName]);
+
+
   const handleCreateRoom = async () => {
     if (!user || !playerName.trim()) {
       toast({ title: 'Por favor, insira seu nome.', variant: 'destructive' });
@@ -46,7 +53,7 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
       hostId: user.uid,
       players: [user.uid],
       playerNames: { [user.uid]: playerName },
-      playerScores: { [user.uid]: 0 },
+      playerScores: {},
       status: 'waiting',
       questions: [],
       currentQuestionIndex: 0,
@@ -70,7 +77,7 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
     const roomToJoinRef = doc(firestore, 'quiz_rooms', roomId);
     const docSnap = await getDoc(roomToJoinRef);
     if (docSnap.exists()) {
-      const room = docSnap.data() as QuizRoom;
+      const room = { ...docSnap.data(), id: docSnap.id } as QuizRoom;
       if (!room.players.includes(user.uid)) {
         await setDoc(roomToJoinRef, {
           players: [...room.players, user.uid],
@@ -79,7 +86,7 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
         }, { merge: true });
       }
       setActiveRoomId(roomId);
-      onRoomJoined({ ...room, id: roomId }, playerName);
+      onRoomJoined(room, playerName);
     } else {
       toast({ title: 'Sala não encontrada.', variant: 'destructive' });
     }
@@ -93,11 +100,6 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
   }
 
   if (roomData && user) {
-     if (roomData.status === 'playing') {
-        onRoomJoined(roomData, playerName);
-        return null; // Will be redirected
-     }
-
     return (
       <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center justify-center min-h-screen">
           <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
@@ -105,12 +107,32 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
                   <ArrowLeft className="w-5 h-5" />
                   Voltar
               </Button>
+               {roomData.hostId === user.uid && (
+                 <div className="absolute right-4">
+                    <Button onClick={copyRoomId} variant="outline" className="bg-white/10 text-white hover:bg-white/20 hover:text-white">
+                        <Copy className="mr-2 h-4 w-4" />
+                        Copiar Código
+                    </Button>
+                 </div>
+               )}
           </header>
         {roomData.status === 'waiting' && (
-          <>
+          <div className="flex-grow w-full flex flex-col items-center justify-center">
             {roomData.hostId === user.uid ? (
               // Host View: Category Selection
-              <CategorySelection categories={categories} onSelectCategory={onStartGame} />
+              <div className="w-full">
+                <div className="text-center mb-8">
+                     <h2 className="text-2xl font-semibold mb-4">Jogadores na Sala:</h2>
+                     <ul className="flex flex-wrap justify-center gap-4">
+                        {roomData.players.map(uid => (
+                            <li key={uid} className="bg-white/10 p-3 px-6 rounded-lg text-white font-semibold">
+                                {roomData.playerNames[uid]}
+                            </li>
+                        ))}
+                     </ul>
+                 </div>
+                <CategorySelection categories={categories} onSelectCategory={onStartGame} />
+              </div>
             ) : (
               // Player View: Waiting for host
               <div className='text-center'>
@@ -128,7 +150,7 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
                  </div>
               </div>
             )}
-          </>
+          </div>
         )}
       </div>
     );
@@ -143,7 +165,7 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
             </Button>
         </header>
 
-      <div className="w-full space-y-8">
+      <div className="w-full space-y-8 flex-grow flex flex-col justify-center">
         <div>
           <h2 className="text-3xl font-bold text-center mb-4">Identifique-se</h2>
           <Input 
@@ -160,9 +182,8 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
                  <Input 
                     placeholder="Código da sala"
                     value={roomId}
-                    onChange={e => setRoomId(e.target.value.toUpperCase())}
+                    onChange={e => setRoomId(e.target.value)}
                     className="bg-white/10 border-0 text-white text-center text-lg h-12 flex-grow"
-                    maxLength={6}
                 />
                 <Button onClick={handleJoinRoom} className="h-12">Entrar</Button>
             </div>
