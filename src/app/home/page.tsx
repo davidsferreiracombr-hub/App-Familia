@@ -1,23 +1,26 @@
 "use client";
 
-import { ArrowRight, Brain, Gamepad2 } from 'lucide-react';
+import { Brain, Gamepad2 } from 'lucide-react';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-body flex flex-col items-center justify-center p-4">
+    <div className={cn(
+        "min-h-screen text-foreground font-body flex flex-col items-center justify-center p-4",
+        "quiz-dark bg-background"
+      )}>
       <header className="text-center mb-12">
-        <h1 className="text-5xl font-bold font-headline text-primary tracking-tight">
+        <h1 className="text-5xl font-bold font-headline text-dark-card-foreground tracking-tight">
           Momentos em Família
         </h1>
-        <p className="text-muted-foreground mt-2 text-lg">
+        <p className="text-gray-400 mt-2 text-lg">
           Fortalecendo laços com diversão e aprendizado.
         </p>
       </header>
@@ -25,36 +28,36 @@ export default function HomePage() {
       <main className="w-full max-w-4xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <Link href="/brincadeiras" className="group">
-            <Card className="h-full flex flex-col transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-2xl hover:border-primary/50 bg-card/50 border-none shadow-xl text-center p-6 items-center">
+            <Card className="h-full flex flex-col transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-2xl hover:border-primary/50 bg-dark-card border-none shadow-xl text-center p-6 items-center rounded-2xl">
               <CardHeader className="p-0">
                  <div className="mb-6">
-                    <Gamepad2 className='w-16 h-16 text-primary mx-auto'/>
+                    <Gamepad2 className='w-16 h-16 text-dark-primary mx-auto'/>
                 </div>
-                <CardTitle className="text-2xl font-bold font-headline text-foreground">Brincadeiras em Família</CardTitle>
+                <CardTitle className="text-2xl font-bold font-headline text-dark-card-foreground">Brincadeiras em Família</CardTitle>
               </CardHeader>
               <CardContent className="p-0 flex-grow mt-2">
-                <p className="text-muted-foreground">Explore +100 atividades para todas as idades, da criatividade ao movimento.</p>
+                <p className="text-gray-400">Explore +100 atividades para todas as idades, da criatividade ao movimento.</p>
               </CardContent>
             </Card>
           </Link>
           
           <Link href="/quiz" className="group">
-            <Card className="h-full flex flex-col transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-2xl hover:border-primary/50 bg-card/50 border-none shadow-xl text-center p-6 items-center">
+            <Card className="h-full flex flex-col transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-2xl hover:border-primary/50 bg-dark-card border-none shadow-xl text-center p-6 items-center rounded-2xl">
               <CardHeader className="p-0">
                 <div className="mb-6">
-                    <Brain className='w-16 h-16 text-primary mx-auto'/>
+                    <Brain className='w-16 h-16 text-dark-primary mx-auto'/>
                 </div>
-                <CardTitle className="text-2xl font-bold font-headline text-foreground">Quiz Interativo</CardTitle>
+                <CardTitle className="text-2xl font-bold font-headline text-dark-card-foreground">Quiz Interativo</CardTitle>
               </CardHeader>
               <CardContent className="p-0 flex-grow mt-2">
-                <p className="text-muted-foreground">Desafie seu conhecimento em 12 categorias diferentes e veja quem sabe mais!</p>
+                <p className="text-gray-400">Desafie seu conhecimento em 12 categorias diferentes e veja quem sabe mais!</p>
               </CardContent>
             </Card>
           </Link>
         </div>
       </main>
 
-      <footer className="text-center mt-16 text-muted-foreground text-sm">
+      <footer className="text-center mt-16 text-gray-500 text-sm">
         <p>Desenvolvido com ❤️ para criar momentos inesquecíveis.</p>
       </footer>
     </div>

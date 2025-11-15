@@ -19,9 +19,8 @@ export default function QuizPage() {
 
   const handleCategorySelect = (category: QuizCategory) => {
     const shuffledQuestions = [...category.questions].sort(() => 0.5 - Math.random());
-    const gameQuestions = shuffledQuestions.slice(0, 10); // 10 questions per quiz
-    
-    setSelectedCategory({ ...category, questions: gameQuestions });
+    // Using all 30 questions now
+    setSelectedCategory({ ...category, questions: shuffledQuestions });
     setGameState('playing');
     setScore(0);
   };
