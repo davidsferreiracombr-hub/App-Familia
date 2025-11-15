@@ -80,7 +80,7 @@ export default function BrincadeirasPage() {
     return (
         <div className={cn(
             "min-h-screen text-foreground font-body flex flex-col items-center justify-center p-4 relative",
-            "bg-background"
+            "quiz-dark bg-background"
         )}>
              <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full max-w-4xl mx-auto">
                 <Link href="/home" passHref>
