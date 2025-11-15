@@ -33,8 +33,8 @@ export function CategorySelection({ categories, onSelectCategory }: CategorySele
   return (
     <div className="w-full max-w-4xl mx-auto px-4 py-8">
       <div className='flex justify-between items-center mb-6 px-2'>
-        <h2 className="text-2xl font-bold text-white">Top Quiz Categories</h2>
-        <button className='text-sm font-semibold text-gray-300 hover:underline'>Ver Todos</button>
+        <h2 className="text-2xl font-bold text-foreground">Top Quiz Categories</h2>
+        <button className='text-sm font-semibold text-muted-foreground hover:underline'>Ver Todos</button>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -44,12 +44,12 @@ export function CategorySelection({ categories, onSelectCategory }: CategorySele
               <button
                   key={category.id}
                   onClick={() => onSelectCategory(category)}
-                  className="bg-white/10 backdrop-blur-sm p-4 rounded-2xl shadow-md hover:bg-white/20 hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-3 text-center"
+                  className="bg-card/80 p-4 rounded-2xl shadow-md hover:bg-card hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-3 text-center border"
               >
-                  <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center">
-                    <Icon className="w-10 h-10 text-white" />
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-background flex items-center justify-center">
+                    <Icon className="w-8 h-8 md:w-10 md:h-10 text-foreground" />
                   </div>
-                  <span className="font-semibold text-md text-white">{category.title}</span>
+                  <span className="font-semibold text-md text-foreground">{category.title}</span>
               </button>
           );
         })}

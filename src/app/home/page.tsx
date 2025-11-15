@@ -21,18 +21,18 @@ export default function HomePage() {
         getThemeClass(),
         "bg-background text-foreground"
       )}>
-        <Link href="/" passHref>
-          <Button variant="ghost" className="absolute top-8 left-8 flex items-center gap-2 text-muted-foreground hover:text-primary">
-            <ArrowLeft className="w-5 h-5" />
-            Voltar
-          </Button>
-        </Link>
-        <div className="absolute top-8 right-8">
-            <ThemeToggle />
-        </div>
+        <header className="w-full absolute top-0 left-0 flex justify-between items-center py-4 px-4 sm:px-8">
+          <Link href="/" passHref>
+            <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
+              <ArrowLeft className="w-5 h-5" />
+              <span className="hidden sm:inline">Voltar</span>
+            </Button>
+          </Link>
+          <ThemeToggle />
+        </header>
 
       <header className="text-center mb-12">
-        <h1 className="text-5xl font-bold font-headline text-foreground tracking-tight">
+        <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground tracking-tight">
           Momentos em Família
         </h1>
         <p className="text-muted-foreground mt-2 text-lg">

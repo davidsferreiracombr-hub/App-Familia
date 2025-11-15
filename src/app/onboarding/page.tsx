@@ -165,12 +165,12 @@ export default function OnboardingPage() {
       )}>
       <div className="w-full max-w-5xl mx-auto text-center">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12 md:mb-16">
           {onboardingSteps.map((step, index) => (
             <Card key={index} className="bg-dark-card border-none shadow-xl text-center p-6 flex flex-col items-center rounded-2xl">
               <CardHeader className="p-0">
                 <div className="mb-6">{step.icon}</div>
-                <h2 className="text-2xl font-bold font-headline text-dark-card-foreground mb-2">
+                <h2 className="text-xl md:text-2xl font-bold font-headline text-dark-card-foreground mb-2">
                   {step.title}
                 </h2>
               </CardHeader>

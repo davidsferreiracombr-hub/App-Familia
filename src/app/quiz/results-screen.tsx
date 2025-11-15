@@ -20,8 +20,8 @@ export function ResultsScreen({ score, totalQuestions, onPlayAgain, onGoHome, mo
   const winnerScore = sortedScores.length > 0 ? sortedScores[0][1] : 0;
 
   return (
-    <div className="w-full text-center flex flex-col items-center justify-center p-6">
-      <div className="bg-card rounded-2xl p-8 shadow-xl w-full max-w-md">
+    <div className="w-full text-center flex flex-col items-center justify-center p-4 sm:p-6">
+      <div className="bg-card rounded-2xl p-6 sm:p-8 shadow-xl w-full max-w-md">
         <header className='mb-6'>
           <h1 className="text-2xl font-bold text-card-foreground">Resultados</h1>
         </header>

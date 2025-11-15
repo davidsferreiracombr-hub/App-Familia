@@ -85,17 +85,15 @@ export default function BrincadeirasPage() {
             getThemeClass(),
             "bg-background text-foreground"
         )}>
-            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen">
-                 <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen p-4">
+                <header className="w-full flex justify-between items-center py-4 px-2">
                     <Link href="/home" passHref>
-                        <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                        <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                             <ArrowLeft className="w-5 h-5" />
-                            Voltar
+                            <span className="hidden sm:inline">Voltar</span>
                         </Button>
                     </Link>
-                    <div className="absolute top-8 right-8">
-                        <ThemeToggle />
-                    </div>
+                    <ThemeToggle />
                 </header>
                 <div className='flex-grow flex items-center justify-center w-full'>
                     <IntroCard
@@ -119,17 +117,15 @@ export default function BrincadeirasPage() {
         "bg-background text-foreground"
       )}>
         <div className="container mx-auto px-4 py-8">
-          <header className="relative flex justify-between items-center mb-8">
+          <header className="flex justify-between items-center mb-8">
              <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary" onClick={() => setView('intro')}>
                 <ArrowLeft className="w-5 h-5" />
-                Voltar
+                <span className="hidden sm:inline">Voltar</span>
             </Button>
-            <div className="text-center absolute left-1/2 -translate-x-1/2">
-              <h1 className="text-2xl font-bold font-headline text-foreground">
-                Brincadeiras
-              </h1>
-            </div>
-             <div className="flex items-center gap-4">
+            <h1 className="text-xl md:text-2xl font-bold font-headline text-foreground">
+              Brincadeiras
+            </h1>
+             <div className="flex items-center gap-2">
                 <Link href="/favoritos" passHref>
                 <Button variant="ghost" size="icon">
                     <Heart className="w-6 h-6 text-muted-foreground" />

@@ -14,53 +14,51 @@ interface ModeSelectionProps {
 export function ModeSelection({ onSelect, onBack }: ModeSelectionProps) {
     return (
         <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen p-4">
-             <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
-                <Button variant="ghost" onClick={onBack} className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+             <header className="w-full flex justify-between items-center py-4 px-2">
+                <Button variant="ghost" onClick={onBack} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                     <ArrowLeft className="w-5 h-5" />
-                    Voltar
+                    <span className="hidden sm:inline">Voltar</span>
                 </Button>
-                <div className="absolute top-8 right-8">
-                    <ThemeToggle />
-                </div>
+                <ThemeToggle />
             </header>
-            <div className="text-center mb-12">
-                <h1 className="text-4xl font-bold font-headline">Escolha um Modo de Jogo</h1>
+            <div className="text-center mb-12 flex-grow flex flex-col justify-center">
+                <h1 className="text-3xl md:text-4xl font-bold font-headline">Escolha um Modo de Jogo</h1>
                 <p className="text-muted-foreground mt-2">Jogue com amigos no mesmo lugar ou online.</p>
             </div>
-            <main className="w-full max-w-2xl">
+            <main className="w-full max-w-2xl mb-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <Card
                         onClick={() => onSelect('family')}
-                        className="bg-dark-card border-none shadow-xl text-center p-8 flex flex-col items-center rounded-2xl cursor-pointer transition-transform hover:scale-105"
+                        className="bg-card border-border shadow-xl text-center p-8 flex flex-col items-center rounded-2xl cursor-pointer transition-transform hover:scale-105"
                     >
                         <CardHeader className="p-0 flex flex-col items-center">
-                            <div className="mb-6 bg-dark-background p-5 rounded-full inline-flex items-center justify-center">
-                                <Users className="w-12 h-12 text-white" />
+                            <div className="mb-6 bg-background p-5 rounded-full inline-flex items-center justify-center">
+                                <Users className="w-12 h-12 text-foreground" />
                             </div>
-                            <CardTitle className="text-2xl font-bold font-headline text-dark-card-foreground mb-2">
+                            <CardTitle className="text-2xl font-bold font-headline text-card-foreground mb-2">
                                 Modo Família
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-0">
-                            <p className="text-gray-400">
+                            <p className="text-muted-foreground">
                                 Joguem juntos no mesmo dispositivo. Perfeito para diversão local!
                             </p>
                         </CardContent>
                     </Card>
                     <Card
                         onClick={() => onSelect('room')}
-                        className="bg-dark-card border-none shadow-xl text-center p-8 flex flex-col items-center rounded-2xl cursor-pointer transition-transform hover:scale-105"
+                        className="bg-card border-border shadow-xl text-center p-8 flex flex-col items-center rounded-2xl cursor-pointer transition-transform hover:scale-105"
                     >
                         <CardHeader className="p-0 flex flex-col items-center">
-                            <div className="mb-6 bg-dark-background p-5 rounded-full inline-flex items-center justify-center">
-                                <Wifi className="w-12 h-12 text-white" />
+                            <div className="mb-6 bg-background p-5 rounded-full inline-flex items-center justify-center">
+                                <Wifi className="w-12 h-12 text-foreground" />
                             </div>
-                             <CardTitle className="text-2xl font-bold font-headline text-dark-card-foreground mb-2">
+                             <CardTitle className="text-2xl font-bold font-headline text-card-foreground mb-2">
                                 Modo Sala
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-0">
-                            <p className="text-gray-400">
+                            <p className="text-muted-foreground">
                                 Crie ou entre em uma sala para jogar com amigos de qualquer lugar.
                             </p>
                         </CardContent>

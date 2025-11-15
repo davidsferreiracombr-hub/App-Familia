@@ -104,17 +104,15 @@ export default function QuizPage() {
     switch (gameState) {
       case 'intro':
         return (
-            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen">
-                <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen p-4">
+                 <header className="w-full flex justify-between items-center py-4 px-2">
                     <Link href="/home" passHref>
-                        <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                        <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                             <ArrowLeft className="w-5 h-5" />
-                            Voltar
+                            <span className="hidden sm:inline">Voltar</span>
                         </Button>
                     </Link>
-                    <div className="absolute top-8 right-8">
-                        <ThemeToggle />
-                    </div>
+                    <ThemeToggle />
                 </header>
                 <div className='flex-grow flex items-center justify-center w-full'>
                     <IntroCard 
@@ -153,14 +151,12 @@ export default function QuizPage() {
       case 'category_selection':
         return (
             <div className="w-full max-w-4xl mx-auto">
-                <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
-                    <Button variant="ghost" onClick={handleQuit} className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                 <header className="w-full flex justify-between items-center py-4 px-2">
+                    <Button variant="ghost" onClick={handleQuit} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                         <ArrowLeft className="w-5 h-5" />
-                        Voltar
+                        <span className="hidden sm:inline">Voltar</span>
                     </Button>
-                    <div className="absolute top-8 right-8">
-                        <ThemeToggle />
-                    </div>
+                    <ThemeToggle />
                 </header>
                 <CategorySelection categories={categories} onSelectCategory={handleCategorySelect} />
             </div>

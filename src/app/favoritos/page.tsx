@@ -58,31 +58,27 @@ export default function FavoritosPage() {
         "bg-background text-foreground"
       )}>
         <div className="container mx-auto px-4 py-8">
-          <header className="relative flex justify-between items-center mb-8">
+          <header className="flex justify-between items-center mb-8">
             <Link href="/brincadeiras" passHref>
                 <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
                     <ArrowLeft className="w-5 h-5" />
-                    Voltar
+                    <span className="hidden sm:inline">Voltar</span>
                 </Button>
             </Link>
-            <div className="text-center absolute left-1/2 -translate-x-1/2">
-              <h1 className="text-4xl font-bold font-headline text-primary">
-                Minhas Favoritas
-              </h1>
-            </div>
+            <h1 className="text-2xl md:text-3xl font-bold font-headline text-primary text-center">
+              Minhas Favoritas
+            </h1>
             <ThemeToggle />
           </header>
 
           <main>
             {favoriteActivities.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-fade-in-up">
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 animate-fade-in-up">
                 {favoriteActivities.map((b, index) => (
                   <ActivityCard 
                     key={b.id} 
                     brincadeira={b} 
                     onOpen={handleOpenModal} 
-                    isFavorited={favoriteIds.has(b.id)}
-                    toggleFavorite={toggleFavorite}
                     style={{ animationDelay: `${index * 50}ms` }}
                   />
                 ))}

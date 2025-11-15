@@ -73,7 +73,6 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
     try {
       const docRef = await addDoc(roomCollection, newRoom);
       setActiveRoomId(docRef.id);
-      // No need to call onRoomJoined here, the useDoc hook will trigger it
     } catch (error) {
       console.error("Error creating room:", error);
       toast({ title: 'Erro ao criar a sala.', variant: 'destructive' });
@@ -99,7 +98,6 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
           }, { merge: true });
         }
         setActiveRoomId(roomId);
-        // No need to call onRoomJoined here, the useDoc hook will trigger it
       } else {
         toast({ title: 'Sala não encontrada.', variant: 'destructive' });
       }
@@ -118,16 +116,16 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
   if (roomData && user) {
     return (
       <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center justify-center min-h-screen">
-          <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
-              <Button variant="ghost" onClick={onBack} className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+          <header className="w-full flex justify-between items-center py-4 px-2">
+              <Button variant="ghost" onClick={onBack} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                   <ArrowLeft className="w-5 h-5" />
-                  Voltar
+                  <span className="hidden sm:inline">Voltar</span>
               </Button>
-              <div className="absolute top-8 right-8 flex items-center gap-4">
+              <div className="flex items-center gap-2 sm:gap-4">
                     {roomData.hostId === user.uid && (
-                        <Button onClick={copyRoomId} variant="outline" className="bg-white/10 text-white hover:bg-white/20 hover:text-white">
+                        <Button onClick={copyRoomId} variant="outline" className="bg-card/80 text-foreground hover:bg-card">
                             <Copy className="mr-2 h-4 w-4" />
-                            Copiar Código
+                            <span className="hidden sm:inline">Copiar Código</span>
                         </Button>
                     )}
                     <ThemeToggle />
@@ -136,13 +134,12 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
         {roomData.status === 'waiting' && (
           <div className="flex-grow w-full flex flex-col items-center justify-center">
             {roomData.hostId === user.uid ? (
-              // Host View: Category Selection
               <div className="w-full">
                 <div className="text-center mb-8">
                      <h2 className="text-2xl font-semibold mb-4">Jogadores na Sala:</h2>
                      <ul className="flex flex-wrap justify-center gap-4">
                         {roomData.players.map(uid => (
-                            <li key={uid} className="bg-white/10 p-3 px-6 rounded-lg text-white font-semibold">
+                            <li key={uid} className="bg-card p-3 px-6 rounded-lg text-foreground font-semibold border">
                                 {roomData.playerNames[uid]}
                             </li>
                         ))}
@@ -151,15 +148,14 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
                 <CategorySelection categories={categories} onSelectCategory={onStartGame} />
               </div>
             ) : (
-              // Player View: Waiting for host
               <div className='text-center'>
-                 <h1 className="text-4xl font-bold font-headline mb-4">Aguardando...</h1>
-                 <p className="text-gray-400 text-lg">O anfitrião escolherá uma categoria para começar o jogo.</p>
+                 <h1 className="text-3xl md:text-4xl font-bold font-headline mb-4">Aguardando...</h1>
+                 <p className="text-muted-foreground text-lg">O anfitrião escolherá uma categoria para começar o jogo.</p>
                  <div className="mt-8">
                      <h2 className="text-2xl font-semibold mb-4">Jogadores na Sala</h2>
                      <ul className="space-y-2">
                         {roomData.players.map(uid => (
-                            <li key={uid} className="bg-white/10 p-3 rounded-lg text-white font-semibold">
+                            <li key={uid} className="bg-card p-3 rounded-lg text-foreground font-semibold border">
                                 {roomData.playerNames[uid]}
                             </li>
                         ))}
@@ -175,35 +171,33 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
 
   return (
     <div className="w-full max-w-md mx-auto p-4 flex flex-col items-center justify-center min-h-screen">
-       <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
-            <Button variant="ghost" onClick={onBack} className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+       <header className="w-full flex justify-between items-center py-4 px-2">
+            <Button variant="ghost" onClick={onBack} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <ArrowLeft className="w-5 h-5" />
-                Voltar
+                <span className="hidden sm:inline">Voltar</span>
             </Button>
-            <div className="absolute top-8 right-8">
-                <ThemeToggle />
-            </div>
+            <ThemeToggle />
         </header>
 
       <div className="w-full space-y-8 flex-grow flex flex-col justify-center">
         <div>
-          <h2 className="text-3xl font-bold text-center mb-4">Identifique-se</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">Identifique-se</h2>
           <Input 
             placeholder="Seu nome"
             value={playerName}
             onChange={e => setPlayerName(e.target.value)}
-            className="bg-white/10 border-0 text-white text-center text-lg h-12"
+            className="bg-card border-border text-foreground text-center text-lg h-12"
           />
         </div>
 
         <div className="space-y-4 text-center">
-            <h2 className="text-3xl font-bold">Entrar em uma Sala</h2>
+            <h2 className="text-2xl md:text-3xl font-bold">Entrar em uma Sala</h2>
             <div className='flex flex-col sm:flex-row gap-2'>
                  <Input 
                     placeholder="Código da sala"
                     value={roomId}
                     onChange={e => setRoomId(e.target.value)}
-                    className="bg-white/10 border-0 text-white text-center text-lg h-12 flex-grow"
+                    className="bg-card border-border text-foreground text-center text-lg h-12 flex-grow"
                 />
                 <Button onClick={handleJoinRoom} className="h-12">Entrar</Button>
             </div>
@@ -211,15 +205,15 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps)
 
         <div className="relative flex items-center justify-center">
             <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-white/20"></div>
+                <div className="w-full border-t border-border"></div>
             </div>
-            <div className="relative px-4 bg-background text-white/50">OU</div>
+            <div className="relative px-4 bg-background text-muted-foreground">OU</div>
         </div>
         
         <Button 
             onClick={handleCreateRoom} 
             variant="outline" 
-            className="w-full h-12 bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white"
+            className="w-full h-12"
             disabled={isCreating}
         >
             {isCreating ? "Criando..." : "Criar Nova Sala"}
