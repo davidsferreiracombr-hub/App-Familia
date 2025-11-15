@@ -20,6 +20,7 @@ import { BackToTopButton } from '@/components/back-to-top-button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { IntroCard } from '@/components/intro-card';
 import { cn } from '@/lib/utils';
+import { ThemeToggle, useTheme } from '@/components/theme-toggle';
 
 const brincadeiras: Brincadeira[] = brincadeirasData;
 
@@ -35,6 +36,7 @@ export default function BrincadeirasPage() {
     return saved ? new Set(JSON.parse(saved)) : new Set();
   });
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const { theme, getThemeClass } = useTheme();
 
   const activities = useMemo(() => {
     return brincadeiras
@@ -79,25 +81,31 @@ export default function BrincadeirasPage() {
   if (view === 'intro') {
     return (
         <div className={cn(
-            "min-h-screen text-foreground font-body flex flex-col items-center justify-center p-4 relative",
-            "quiz-dark bg-background"
+            "min-h-screen font-body flex flex-col items-center transition-colors duration-500",
+            getThemeClass(),
+            "bg-background text-foreground"
         )}>
-             <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full max-w-4xl mx-auto">
-                <Link href="/home" passHref>
-                    <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                        <ArrowLeft className="w-5 h-5" />
-                        Voltar
-                    </Button>
-                </Link>
-             </header>
-            <div className='flex-grow flex items-center justify-center w-full'>
-                <IntroCard
-                    icon={Gamepad2}
-                    title="Brincadeiras em Família"
-                    description="Explore +100 atividades para todas as idades, da criatividade ao movimento, e fortaleça os laços familiares."
-                    buttonText="Explorar Brincadeiras"
-                    onButtonClick={() => setView('list')}
-                />
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen">
+                 <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
+                    <Link href="/home" passHref>
+                        <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                            <ArrowLeft className="w-5 h-5" />
+                            Voltar
+                        </Button>
+                    </Link>
+                    <div className="absolute top-8 right-8">
+                        <ThemeToggle />
+                    </div>
+                </header>
+                <div className='flex-grow flex items-center justify-center w-full'>
+                    <IntroCard
+                        icon={Gamepad2}
+                        title="Brincadeiras em Família"
+                        description="Explore +100 atividades para todas as idades, da criatividade ao movimento, e fortaleça os laços familiares."
+                        buttonText="Explorar Brincadeiras"
+                        onButtonClick={() => setView('list')}
+                    />
+                </div>
             </div>
         </div>
     )
@@ -105,7 +113,11 @@ export default function BrincadeirasPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-background text-foreground font-body">
+      <div className={cn(
+        "min-h-screen font-body transition-colors duration-500",
+        getThemeClass(),
+        "bg-background text-foreground"
+      )}>
         <div className="container mx-auto px-4 py-8">
           <header className="relative flex justify-between items-center mb-8">
              <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary" onClick={() => setView('intro')}>
@@ -117,12 +129,15 @@ export default function BrincadeirasPage() {
                 Brincadeiras
               </h1>
             </div>
-             <Link href="/favoritos" passHref>
-               <Button variant="ghost" size="icon">
-                  <Heart className="w-6 h-6 text-muted-foreground" />
-                  <span className="sr-only">Favoritos</span>
-               </Button>
-            </Link>
+             <div className="flex items-center gap-4">
+                <Link href="/favoritos" passHref>
+                <Button variant="ghost" size="icon">
+                    <Heart className="w-6 h-6 text-muted-foreground" />
+                    <span className="sr-only">Favoritos</span>
+                </Button>
+                </Link>
+                <ThemeToggle />
+             </div>
           </header>
 
           <Collapsible open={isFiltersOpen} onOpenChange={setIsFiltersOpen} className="mb-8">

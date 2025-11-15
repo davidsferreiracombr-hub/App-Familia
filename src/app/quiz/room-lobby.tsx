@@ -12,6 +12,7 @@ import { ArrowLeft, Copy } from 'lucide-react';
 import quizData from '@/data/quiz.json';
 import { CategorySelection } from './category-selection';
 import { useToast } from '@/hooks/use-toast';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const categories: QuizCategory[] = quizData.categories;
 
@@ -19,10 +20,9 @@ interface RoomLobbyProps {
   onRoomJoined: (room: QuizRoom, playerName: string) => void;
   onStartGame: (category: QuizCategory) => void;
   onBack: () => void;
-  themeToggle: ReactNode;
 }
 
-export function RoomLobby({ onRoomJoined, onStartGame, onBack, themeToggle }: RoomLobbyProps) {
+export function RoomLobby({ onRoomJoined, onStartGame, onBack }: RoomLobbyProps) {
   const [roomId, setRoomId] = useState('');
   const [playerName, setPlayerName] = useState('');
   const [activeRoomId, setActiveRoomId] = useState<string | null>(null);
@@ -104,19 +104,19 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack, themeToggle }: Ro
     return (
       <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center justify-center min-h-screen">
           <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
-              <Button variant="ghost" onClick={onBack} className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+              <Button variant="ghost" onClick={onBack} className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                   <ArrowLeft className="w-5 h-5" />
                   Voltar
               </Button>
-              {themeToggle}
-               {roomData.hostId === user.uid && (
-                 <div className="absolute right-24">
-                    <Button onClick={copyRoomId} variant="outline" className="bg-white/10 text-white hover:bg-white/20 hover:text-white">
-                        <Copy className="mr-2 h-4 w-4" />
-                        Copiar Código
-                    </Button>
-                 </div>
-               )}
+              <div className="absolute top-8 right-8 flex items-center gap-4">
+                    {roomData.hostId === user.uid && (
+                        <Button onClick={copyRoomId} variant="outline" className="bg-white/10 text-white hover:bg-white/20 hover:text-white">
+                            <Copy className="mr-2 h-4 w-4" />
+                            Copiar Código
+                        </Button>
+                    )}
+                    <ThemeToggle />
+              </div>
           </header>
         {roomData.status === 'waiting' && (
           <div className="flex-grow w-full flex flex-col items-center justify-center">
@@ -161,11 +161,13 @@ export function RoomLobby({ onRoomJoined, onStartGame, onBack, themeToggle }: Ro
   return (
     <div className="w-full max-w-md mx-auto p-4 flex flex-col items-center justify-center min-h-screen">
        <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
-            <Button variant="ghost" onClick={onBack} className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+            <Button variant="ghost" onClick={onBack} className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <ArrowLeft className="w-5 h-5" />
                 Voltar
             </Button>
-            {themeToggle}
+            <div className="absolute top-8 right-8">
+                <ThemeToggle />
+            </div>
         </header>
 
       <div className="w-full space-y-8 flex-grow flex flex-col justify-center">

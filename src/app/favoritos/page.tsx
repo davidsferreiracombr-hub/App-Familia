@@ -9,6 +9,8 @@ import Link from 'next/link';
 import { ArrowLeft, Heart } from 'lucide-react';
 import { BackToTopButton } from '@/components/back-to-top-button';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle, useTheme } from '@/components/theme-toggle';
+import { cn } from '@/lib/utils';
 
 const todasBrincadeiras: Brincadeira[] = brincadeirasData;
 
@@ -19,6 +21,7 @@ export default function FavoritosPage() {
     const saved = localStorage.getItem('favorite_brincadeiras');
     return saved ? new Set(JSON.parse(saved)) : new Set();
   });
+  const { theme, getThemeClass } = useTheme();
 
   const favoriteActivities = useMemo(() => {
     return todasBrincadeiras.filter(b => favoriteIds.has(b.id));
@@ -49,20 +52,25 @@ export default function FavoritosPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-background text-foreground font-body">
+      <div className={cn(
+        "min-h-screen font-body transition-colors duration-500",
+        getThemeClass(),
+        "bg-background text-foreground"
+      )}>
         <div className="container mx-auto px-4 py-8">
-          <header className="relative flex justify-center items-center mb-8">
+          <header className="relative flex justify-between items-center mb-8">
             <Link href="/brincadeiras" passHref>
-                <Button variant="ghost" className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-2 text-muted-foreground hover:text-primary">
+                <Button variant="ghost" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
                     <ArrowLeft className="w-5 h-5" />
                     Voltar
                 </Button>
             </Link>
-            <div className="text-center">
+            <div className="text-center absolute left-1/2 -translate-x-1/2">
               <h1 className="text-4xl font-bold font-headline text-primary">
                 Minhas Favoritas
               </h1>
             </div>
+            <ThemeToggle />
           </header>
 
           <main>

@@ -16,8 +16,8 @@ export function IntroCard({ icon: Icon, title, description, buttonText, onButton
     return (
         <div className="w-full max-w-sm mx-auto text-center">
             <Card className="bg-card border-none shadow-xl text-center p-8 flex flex-col items-center rounded-2xl">
-                <CardHeader className="p-0">
-                    <div className="mb-6 bg-background p-5 rounded-full inline-block">
+                <CardHeader className="p-0 flex flex-col items-center">
+                    <div className="mb-6 bg-background p-5 rounded-full flex items-center justify-center">
                         <Icon className="w-12 h-12 text-foreground" />
                     </div>
                     <h2 className="text-3xl font-bold font-headline text-card-foreground mb-3">

@@ -10,6 +10,7 @@ import {
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function HomePage() {
   return (
@@ -23,6 +24,10 @@ export default function HomePage() {
             Voltar
           </Button>
         </Link>
+        <div className="absolute top-8 right-8">
+            <ThemeToggle />
+        </div>
+
       <header className="text-center mb-12">
         <h1 className="text-5xl font-bold font-headline text-dark-card-foreground tracking-tight">
           Momentos em Família

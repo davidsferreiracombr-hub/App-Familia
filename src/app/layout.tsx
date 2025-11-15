@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Inter, Poppins } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { GlobalThemeProvider } from '@/components/theme-toggle';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const poppins = Poppins({ 
@@ -26,9 +27,11 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body className={cn('font-body antialiased', inter.variable, poppins.variable)}>
-        <FirebaseClientProvider>
-            {children}
-        </FirebaseClientProvider>
+        <GlobalThemeProvider>
+            <FirebaseClientProvider>
+                {children}
+            </FirebaseClientProvider>
+        </GlobalThemeProvider>
         <Toaster />
       </body>
     </html>

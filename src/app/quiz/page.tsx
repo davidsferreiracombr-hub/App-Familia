@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import type { QuizCategory, QuizRoom } from '@/types';
 import Link from 'next/link';
-import { ArrowLeft, Brain, Sun, Moon } from 'lucide-react';
+import { ArrowLeft, Brain } from 'lucide-react';
 import quizData from '@/data/quiz.json';
 import { CategorySelection } from './category-selection';
 import { GameScreen } from './game-screen';
@@ -18,11 +18,11 @@ import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { useAuth } from '@/firebase/provider';
 import { doc, setDoc } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
+import { ThemeToggle, useTheme } from '@/components/theme-toggle';
 
 const categories: QuizCategory[] = quizData.categories;
 
 type GameState = 'intro' | 'mode_selection' | 'room_lobby' | 'category_selection' | 'playing' | 'results';
-type Theme = 'light' | 'dark';
 
 export default function QuizPage() {
   const [gameState, setGameState] = useState<GameState>('intro');
@@ -31,7 +31,7 @@ export default function QuizPage() {
   const [quizMode, setQuizMode] = useState<'family' | 'room' | null>(null);
   const [room, setRoom] = useState<QuizRoom | null>(null);
   const [playerName, setPlayerName] = useState('');
-  const [theme, setTheme] = useState<Theme>('dark');
+  const { theme, getThemeClass } = useTheme();
 
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
@@ -42,10 +42,6 @@ export default function QuizPage() {
       initiateAnonymousSignIn(auth);
     }
   }, [user, isUserLoading, auth]);
-
-  const toggleTheme = () => {
-    setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
-  };
 
   const handleModeSelect = (mode: 'family' | 'room') => {
     setQuizMode(mode);
@@ -104,29 +100,21 @@ export default function QuizPage() {
     setRoom(null);
   }
   
-  const getThemeClass = () => {
-    return theme === 'light' ? 'quiz-light' : 'quiz-dark';
-  }
-
   const renderContent = () => {
-    const themeToggle = (
-        <Button onClick={toggleTheme} variant="ghost" size="icon" className="absolute top-8 right-8 text-gray-300 hover:text-white">
-            {theme === 'light' ? <Moon className="w-6 h-6" /> : <Sun className="w-6 h-6" />}
-        </Button>
-    )
-
     switch (gameState) {
       case 'intro':
         return (
             <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-screen">
                 <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
                     <Link href="/home" passHref>
-                        <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                        <Button variant="ghost" className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                             <ArrowLeft className="w-5 h-5" />
                             Voltar
                         </Button>
                     </Link>
-                    {themeToggle}
+                    <div className="absolute top-8 right-8">
+                        <ThemeToggle />
+                    </div>
                 </header>
                 <div className='flex-grow flex items-center justify-center w-full'>
                     <IntroCard 
@@ -140,7 +128,7 @@ export default function QuizPage() {
             </div>
         );
       case 'mode_selection':
-        return <ModeSelection onSelect={handleModeSelect} onBack={() => setGameState('intro')} themeToggle={themeToggle} />;
+        return <ModeSelection onSelect={handleModeSelect} onBack={() => setGameState('intro')} />;
       
       case 'room_lobby':
          return <RoomLobby 
@@ -157,18 +145,19 @@ export default function QuizPage() {
                     }} 
                     onStartGame={handleCategorySelect}
                     onBack={() => setGameState('mode_selection')}
-                    themeToggle={themeToggle}
                 />;
 
       case 'category_selection':
         return (
             <div className="w-full max-w-4xl mx-auto">
                 <header className="relative flex justify-center items-center my-8 h-10 px-4 w-full">
-                    <Button variant="ghost" onClick={handleQuit} className="absolute left-4 flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                    <Button variant="ghost" onClick={handleQuit} className="absolute left-4 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                         <ArrowLeft className="w-5 h-5" />
                         Voltar
                     </Button>
-                    {themeToggle}
+                    <div className="absolute top-8 right-8">
+                        <ThemeToggle />
+                    </div>
                 </header>
                 <CategorySelection categories={categories} onSelectCategory={handleCategorySelect} />
             </div>
