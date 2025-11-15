@@ -101,7 +101,7 @@
         { "id": 20, "question": "O que significa a sigla 'VAR' no futebol?", "options": ["Video Assistant Referee", "Video Analogic Replay", "Visual Area Review", "Very Accurate Referee"], "answer": "Video Assistant Referee", "difficulty": "easy" },
         { "id": 21, "question": "Qual é a pontuação máxima que um jogador pode alcançar em uma única partida de boliche?", "options": ["100", "150", "200", "300"], "answer": "300", "difficulty": "hard" },
         { "id": 22, "question": "No skate, qual o nome da manobra em que o skatista salta com o skate sem usar as mãos?", "options": ["Flip", "Grind", "Slide", "Ollie"], "answer": "Ollie", "difficulty": "medium" },
-        { "id": 23, "question": "Qual desses esportes não é olímpico?", "options": ["Rugby", "Críquete", "Golfe", "Skate"], "answer": "Críquete", "difficulty": "hard" },
+        { "id": 23, "question": "Qual destes esportes não é olímpico?", "options": ["Rugby", "Críquete", "Golfe", "Skate"], "answer": "Críquete", "difficulty": "hard" },
         { "id": 24, "question": "Qual país sediou a Copa do Mundo de 2014?", "options": ["África do Sul", "Rússia", "Alemanha", "Brasil"], "answer": "Brasil", "difficulty": "easy" },
         { "id": 25, "question": "No boxe, um 'KO' significa o quê?", "options": ["Knockout (Nocaute)", "Keep On (Continue)", "King's Order (Ordem do Rei)", "Kill Offer (Oferta Mortal)"], "answer": "Knockout (Nocaute)", "difficulty": "easy" },
         { "id": 26, "question": "Qual surfista brasileiro é multicampeão mundial?", "options": ["Italo Ferreira", "Gabriel Medina", "Filipe Toledo", "Adriano de Souza"], "answer": "Gabriel Medina", "difficulty": "medium" },

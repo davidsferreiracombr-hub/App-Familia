@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
+import { Timer } from 'lucide-react';
 
 interface GameScreenProps {
   category: QuizCategory;
@@ -75,10 +76,9 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
   };
 
   const progressPercentage = ((currentQuestionIndex + 1) / category.questions.length) * 100;
-  const timerPercentage = (timeLeft / timerDuration) * 100;
-
+  
   return (
-    <Card>
+    <Card className="shadow-2xl">
       <CardHeader>
         <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-bold text-primary">{category.title}</h2>
@@ -88,14 +88,16 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
         </div>
         <Progress value={progressPercentage} className="h-2" />
       </CardHeader>
-      <CardContent className="space-y-6">
-        <div className="text-center relative h-4">
-            <Progress value={timerPercentage} className="h-2 absolute top-0 left-0 right-0" />
-            <p className="text-sm text-muted-foreground mt-3">Tempo restante: {timeLeft}s</p>
+      <CardContent className="space-y-8 py-8">
+        <div className="flex justify-center items-center gap-2 text-muted-foreground font-semibold text-lg">
+          <Timer className="w-6 h-6" />
+          <span>{timeLeft}s</span>
         </div>
-        <CardTitle className="text-center text-xl sm:text-2xl min-h-[6rem] flex items-center justify-center">
+
+        <CardTitle className="text-center text-xl sm:text-2xl min-h-[6rem] flex items-center justify-center px-4">
             {currentQuestion.question}
         </CardTitle>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {currentQuestion.options.map((option) => {
             const isCorrect = option === currentQuestion.answer;
@@ -107,10 +109,11 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
                 onClick={() => handleAnswerClick(option)}
                 disabled={isAnswered}
                 className={cn(
-                  'h-auto py-3 text-wrap',
-                  isAnswered && isCorrect && 'bg-green-600 hover:bg-green-700 text-white',
-                  isAnswered && isSelected && !isCorrect && 'bg-red-600 hover:bg-red-700 text-white',
-                  !isAnswered && 'hover:bg-primary/80'
+                  'h-auto py-4 text-wrap font-semibold text-base transition-all duration-300',
+                  'border-2 border-primary/20',
+                  isAnswered && isCorrect && 'bg-green-500 hover:bg-green-600 text-white border-green-600',
+                  isAnswered && isSelected && !isCorrect && 'bg-red-500 hover:bg-red-600 text-white border-red-600',
+                  !isAnswered && 'hover:bg-primary/10'
                 )}
                 variant="outline"
                 size="lg"
@@ -121,9 +124,6 @@ export function GameScreen({ category, onQuizComplete }: GameScreenProps) {
           })}
         </div>
       </CardContent>
-       <CardFooter className="justify-center">
-          <p className="text-lg font-bold">Pontuação: {score}</p>
-       </CardFooter>
     </Card>
   );
 }
